@@ -1,0 +1,73 @@
+{
+  "experiment": "human_rodentia_five_seed_lr1e4_v1",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "run_root": "runs/human/human_rodentia_five_seed_lr1e4_v1",
+  "score_root": "artifacts/scores/human/human_rodentia_five_seed_lr1e4_v1",
+  "selection_metric": "RefSeq validation arithmetic mean AP over donor, acceptor, start, stop",
+  "test_metric": "exact candidate-level AUPRC on all canonical chr1 plus-strand candidates",
+  "checkpoints": {
+    "42": {
+      "path": "runs/human/human_rodentia_five_seed_lr1e4_v1/seed42/chr1train/best_model.pt",
+      "sha256": "8d7b11fb7068f10888044d36ed1e492ab7fa48942295589cc9500ed4c816f100",
+      "epoch": 7
+    },
+    "43": {
+      "path": "runs/human/human_rodentia_five_seed_lr1e4_v1/seed43/chr1train/best_model.pt",
+      "sha256": "4b5948c0f035f28be6ca211bd36e8f067a35cca5c063d3744273cef305488f9d",
+      "epoch": 9
+    },
+    "44": {
+      "path": "runs/human/human_rodentia_five_seed_lr1e4_v1/seed44/chr1train/best_model.pt",
+      "sha256": "0da8caafb316685fb23842b5d28b34e1eb1f71d10093b0d02b34165fe8df0ad8",
+      "epoch": 4
+    },
+    "45": {
+      "path": "runs/human/human_rodentia_five_seed_lr1e4_v1/seed45/chr1train/best_model.pt",
+      "sha256": "9edc321c7f23839d2257fba23132f0a82f5435b02dd5278d77a66e51fd520950",
+      "epoch": 5
+    },
+    "46": {
+      "path": "runs/human/human_rodentia_five_seed_lr1e4_v1/seed46/chr1train/best_model.pt",
+      "sha256": "5b6be5391519aa1ebc7dbd862800fdd6b47a8ff8753dfe7236aa1022ee295234",
+      "epoch": 17
+    }
+  },
+  "source_results": {
+    "42": {
+      "results_json": "runs/human/human_rodentia_five_seed_lr1e4_v1/seed42/chr1train/results.json",
+      "results_json_sha256": "46835b5c10ee11eb88c06a69042cfa944bd1154c51fc224354467d8de456072c",
+      "candidate_auprc": "artifacts/scores/human/human_rodentia_five_seed_lr1e4_v1/seed42/chr1train/chr1_plus/candidate_auprc.tsv",
+      "candidate_auprc_sha256": "2b3821911c76fd14f6fa59ac0bb257251351ff92a328d87cdc96d887fbc16309"
+    },
+    "43": {
+      "results_json": "runs/human/human_rodentia_five_seed_lr1e4_v1/seed43/chr1train/results.json",
+      "results_json_sha256": "9bac9a7f469bcbd3b4c022ed5cc72654f675f028370ed806d2c8a5e9a7b83f91",
+      "candidate_auprc": "artifacts/scores/human/human_rodentia_five_seed_lr1e4_v1/seed43/chr1train/chr1_plus/candidate_auprc.tsv",
+      "candidate_auprc_sha256": "0a313fecf8dc9cd794f80136c8df442f2b202779ceb90f69644de8fce52709b7"
+    },
+    "44": {
+      "results_json": "runs/human/human_rodentia_five_seed_lr1e4_v1/seed44/chr1train/results.json",
+      "results_json_sha256": "275833b04e736d89c987a00a06b7278788a288fdcad7029d5cfab0c9f34e22ae",
+      "candidate_auprc": "artifacts/scores/human/human_rodentia_five_seed_lr1e4_v1/seed44/chr1train/chr1_plus/candidate_auprc.tsv",
+      "candidate_auprc_sha256": "2a51e15817b99d46288ba2bac58a0a944193c6c44286b8b67495e8ff1ae602c5"
+    },
+    "45": {
+      "results_json": "runs/human/human_rodentia_five_seed_lr1e4_v1/seed45/chr1train/results.json",
+      "results_json_sha256": "6a4d0c0d4d9b53902f5fe3883ca3597e5955401bf0c50c44dde879373b83e183",
+      "candidate_auprc": "artifacts/scores/human/human_rodentia_five_seed_lr1e4_v1/seed45/chr1train/chr1_plus/candidate_auprc.tsv",
+      "candidate_auprc_sha256": "b085d3a3a8728e55188ba8ab229cc7e1ea3acaded0458a7fc30061d4dd2416e4"
+    },
+    "46": {
+      "results_json": "runs/human/human_rodentia_five_seed_lr1e4_v1/seed46/chr1train/results.json",
+      "results_json_sha256": "fe205604ce7cc367511ea5c83bd0299a4126eede8fdc21c2461700edf89ab4f8",
+      "candidate_auprc": "artifacts/scores/human/human_rodentia_five_seed_lr1e4_v1/seed46/chr1train/chr1_plus/candidate_auprc.tsv",
+      "candidate_auprc_sha256": "e80e63eb70786624167797450023653f22b03e00688809867af059334739a898"
+    }
+  }
+}

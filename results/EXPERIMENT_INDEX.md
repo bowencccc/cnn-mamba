@@ -21,6 +21,9 @@ external.
 - `joint_frame_grid_v1/`: four-state `non_CDS/frame0/frame1/frame2` auxiliary
   head with noncoding weights 0.03, 0.10 and 0.30.
 - `human_cnn_mamba_k7/`: current Human pipeline results.
+- `human_rodentia_five_seed_lr1e4_v1/`: five-seed Human Rodentia training at
+  peak LR `1e-4`, including per-epoch diagnostics, chr1 candidate AUPRC,
+  checkpoint hashes, and analysis of the seed-44 codon-branch failure.
 - `droso_human_pretrain_comparison_v1/`: random initialization versus Human
   MLM-pretrained initialization on the matched Drosophila task.
 - `mlm_transfer_v1/` and `mlm_transfer_regularization_v1/`: Human MLM transfer
