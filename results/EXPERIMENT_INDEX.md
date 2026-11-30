@@ -24,6 +24,10 @@ external.
 - `human_rodentia_five_seed_lr1e4_v1/`: five-seed Human Rodentia training at
   peak LR `1e-4`, including per-epoch diagnostics, chr1 candidate AUPRC,
   checkpoint hashes, and analysis of the seed-44 codon-branch failure.
+- `human_rodentia_seed44_continue_noes_to20_v1/`: seed 44 resumed from epoch 7
+  through epoch 20 with early stopping disabled. The best validation mean AP
+  improved only from 0.5768 to 0.5781 and stop AP remained poor, ruling out
+  early stopping as the main explanation for the failed seed.
 - `droso_human_pretrain_comparison_v1/`: random initialization versus Human
   MLM-pretrained initialization on the matched Drosophila task.
 - `mlm_transfer_v1/` and `mlm_transfer_regularization_v1/`: Human MLM transfer

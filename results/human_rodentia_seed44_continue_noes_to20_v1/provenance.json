@@ -1,0 +1,44 @@
+{
+  "experiment": "human_rodentia_seed44_continue_noes_to20_v1",
+  "purpose": "test whether patience-3 early stopping caused seed 44's poor result",
+  "resume_epoch": 7,
+  "continued_epochs": [
+    8,
+    20
+  ],
+  "early_stopping_patience": 0,
+  "selection_metric": "RefSeq validation arithmetic mean AP over donor, acceptor, start, stop",
+  "source_results": {
+    "original": {
+      "path": "runs/human/human_rodentia_five_seed_lr1e4_v1/seed44/chr1train/results.json",
+      "sha256": "275833b04e736d89c987a00a06b7278788a288fdcad7029d5cfab0c9f34e22ae"
+    },
+    "continued": {
+      "path": "runs/human/human_rodentia_seed44_continue_noes_to20_v1/seed44/chr1train/results.json",
+      "sha256": "94170c6d9d3c184ab9229b5fa48b1ecc22b0d329c5feddbd49c4f5f8b04b445c"
+    }
+  },
+  "checkpoints": {
+    "original_best": {
+      "path": "runs/human/human_rodentia_five_seed_lr1e4_v1/seed44/chr1train/best_model.pt",
+      "sha256": "0da8caafb316685fb23842b5d28b34e1eb1f71d10093b0d02b34165fe8df0ad8"
+    },
+    "extended_best": {
+      "path": "runs/human/human_rodentia_seed44_continue_noes_to20_v1/seed44/chr1train/best_model.pt",
+      "sha256": "43ae924f4911d77090544c932af91cfbb1b229db1795cc48c335fd6e3ff0dde6"
+    },
+    "extended_epoch15": {
+      "path": "runs/human/human_rodentia_seed44_continue_noes_to20_v1/seed44/chr1train/epoch_checkpoints/epoch_015.pt",
+      "sha256": "e730a70c71d554ca69f540e38ebd06978113de54e37ba22bceabb0d631ea3590"
+    },
+    "extended_final": {
+      "path": "runs/human/human_rodentia_seed44_continue_noes_to20_v1/seed44/chr1train/last_model.pt",
+      "sha256": "c02e6692c3d0553d0d99c02a0ea70baa6a1ed4cfe1551f5c15290f4611b70db9"
+    }
+  },
+  "selected_epochs": {
+    "original": 4,
+    "extended": 15,
+    "final": 20
+  }
+}
