@@ -16,7 +16,10 @@
 # env: CNN_MAMBA_PYTHON, SOURCE_SWEEP (runs/<sweep> with epoch_checkpoints),
 #      OUTPUT_TAG, SEEDS, EPOCHS, UNIANN_ROOT (already built; not refreshed here),
 #      PROCESSED_ROOT (training windows; val split used for vector scaling),
-#      UNIANN_JOBS (max concurrent UniAnn runs, default 6)
+#      UNIANN_JOBS (max concurrent UniAnn runs, default 6),
+#      JOBS_TSV (optional: "subtag<TAB>checkpoint" lines evaluated instead of
+#      SEEDS x EPOCHS; outputs under OUTPUT_TAG/subtag),
+#      EVAL_CHROMS (default "chrX chr3L")
 
 set -euo pipefail
 
@@ -28,6 +31,7 @@ out_tag="${OUTPUT_TAG:-coleoptera_w1_gap_selection_perisoform_v1}"
 seeds="${SEEDS:-42 43 44 45 46}"
 epochs="${EPOCHS:-3 4 5 6 7 8 9 10}"
 uniann_jobs="${UNIANN_JOBS:-6}"
+eval_chroms="${EVAL_CHROMS:-chrX chr3L}"
 data_root="$repo_dir/${PROCESSED_ROOT:-data/processed/coleoptera_eviann_w1_perisoform_v1}/w1"
 fasta="$repo_dir/data/raw/dmel_genome.fa"
 eval3l="$repo_dir/data/processed/dmel_3l_plus_eval_v1"
@@ -47,19 +51,27 @@ chromosomes=(
 
 throttle() { while (( $(jobs -rp | wc -l) >= uniann_jobs )); do wait -n || true; done; }
 
-for seed in $seeds; do
-    for epoch in $epochs; do
+if [[ -n "${JOBS_TSV:-}" ]]; then
+    jobs_list="$(cat "$JOBS_TSV")"
+else
+    jobs_list="$(for seed in $seeds; do for epoch in $epochs; do
         ep="$(printf '%03d' "$epoch")"
-        checkpoint="runs/$source_sweep/seed$seed/chrxtrain/w1/epoch_checkpoints/epoch_$ep.pt"
+        printf 'seed%s/epoch%s\truns/%s/seed%s/chrxtrain/w1/epoch_checkpoints/epoch_%s.pt\n' \
+            "$seed" "$ep" "$source_sweep" "$seed" "$ep"
+    done; done)"
+fi
+
+while IFS=$'\t' read -r -u 3 subtag checkpoint; do
+        [[ -n "$subtag" ]] || continue
         [[ -s "$checkpoint" ]] || { log "missing $checkpoint"; exit 1; }
-        tag="$out_tag/seed$seed/epoch$ep"
+        tag="$out_tag/$subtag"
         result_dir="results/$tag"
         calibration_dir="artifacts/joint_frame_predictions/$tag/calibration"  # ZFS; samples are ~15 MB
         vector_dir="$result_dir/vector_scaling"
         mkdir -p "$result_dir"
 
         if [[ ! -s "$vector_dir/vector_scaling.json" ]]; then
-            log "seed $seed epoch $epoch: vector scaling (3L validation windows)"
+            log "$subtag: vector scaling (3L validation windows)"
             "$python_bin" -m cnn_mamba.calibrate_joint_frame \
                 --checkpoint "$checkpoint" --data-root "$data_root" --split val \
                 --output-dir "$calibration_dir" --batch-size "$batch_size" --workers 4 \
@@ -72,6 +84,7 @@ for seed in $seeds; do
 
         for spec in "${chromosomes[@]}"; do
             read -r name acc display uchrom cfasta reference eviann <<< "$spec"
+            [[ " $eval_chroms " == *" $name "* ]] || continue
             score_dir="artifacts/scores/$tag/$name"
             prediction_dir="artifacts/joint_frame_predictions/$tag/${name}_plus_vector_scaled"
             coding_tsv="$prediction_dir/${name}_plus_joint_frame_probabilities_vector.tsv"
@@ -79,7 +92,7 @@ for seed in $seeds; do
             [[ -s "$work_dir/gap_locus_metrics.tsv" ]] && continue
 
             if [[ ! -s "$score_dir/${name}_plus_scores.tsv" ]]; then
-                log "seed $seed epoch $epoch $name: site scores"
+                log "$subtag $name: site scores"
                 "$python_bin" -m cnn_mamba.score_chromosome --checkpoint "$checkpoint" \
                     --output-dir "$score_dir" --fasta "$fasta" --chrom "$acc" \
                     --display-chrom "$display" --batch-size "$batch_size" > "$result_dir/score_$name.log" 2>&1
@@ -91,7 +104,7 @@ for seed in $seeds; do
                     --fasta "$fasta" --accession "$acc" >> "$result_dir/score_$name.log" 2>&1
             fi
             if [[ ! -s "$prediction_dir/joint_frame_probabilities.npy" ]]; then
-                log "seed $seed epoch $epoch $name: joint-frame scores"
+                log "$subtag $name: joint-frame scores"
                 "$python_bin" -m cnn_mamba.score_joint_frame_chromosome --checkpoint "$checkpoint" \
                     --fasta "$fasta" --chrom "$acc" --display-chrom "$display" \
                     --output-dir "$prediction_dir" --batch-size "$batch_size" \
@@ -107,18 +120,17 @@ for seed in $seeds; do
             fi
 
             throttle
-            log "seed $seed epoch $epoch $name: UniAnn (background)"
+            log "$subtag $name: UniAnn (background)"
             (
                 "$python_bin" -m cnn_mamba.uniann_evaluate --uniann-root "$uniann_root" \
                     --fasta "$cfasta" --coding-frame "$coding_tsv" --require-cnn-mamba-tsv-header \
                     --scores "$score_dir/${name}_plus_scores.tsv" --reference-gtf "$reference" \
                     --eviann-gff "$eviann" --output-dir "$work_dir" > "$result_dir/uniann_$name.log" 2>&1 \
                     && echo "$uniann_commit" > "$work_dir/uniann_commit.txt" \
-                    && log "seed $seed epoch $epoch $name: UniAnn done" \
-                    || log "seed $seed epoch $epoch $name: UniAnn FAILED (see $result_dir/uniann_$name.log)"
+                    && log "$subtag $name: UniAnn done" \
+                    || log "$subtag $name: UniAnn FAILED (see $result_dir/uniann_$name.log)"
             ) &
         done
-    done
-done
+done 3<<< "$jobs_list"
 wait
 log "gap selection evaluation complete"

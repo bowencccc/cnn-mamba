@@ -283,7 +283,7 @@ def write_tsv(path: Path, rows):
         writer.writerows(rows)
 
 
-def plot_start_stop(rows, output_stem: Path):
+def plot_start_stop(rows, output_stem: Path, methods=PLOT_METHODS):
     selected = {
         (row["selection"], row["task"]): row
         for row in rows
@@ -297,12 +297,12 @@ def plot_start_stop(rows, output_stem: Path):
     for ax, metric, title in zip(
         axes, ("precision", "sensitivity", "f1"), ("Precision", "Sensitivity", "F1")
     ):
-        for index, strategy in enumerate(PLOT_METHODS):
+        for index, strategy in enumerate(methods):
             values = np.array([
                 100 * selected[strategy, task][metric] for task in ("start", "stop")
             ])
             bars = ax.bar(
-                x + (index - (len(PLOT_METHODS) - 1) / 2) * width,
+                x + (index - (len(methods) - 1) / 2) * width,
                 values,
                 width,
                 color=COLORS[strategy],
@@ -333,6 +333,10 @@ def main():
     parser.add_argument("--fasta", type=Path, default=FASTA)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--lightgbm-dir", type=Path, default=DEFAULT_LIGHTGBM)
+    parser.add_argument(
+        "--skip-lightgbm", action="store_true",
+        help="omit the LightGBM row, e.g. for an annotation the model was not fitted on",
+    )
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -378,12 +382,15 @@ def main():
         strategy_sites[strategy] = sites
         rows.extend(metric_rows(strategy, sites, reference, rejected, "selection"))
 
-    lightgbm_rows, lightgbm_thresholds = lightgbm_chr1_plus_rows(
-        args.lightgbm_dir,
-        strategy_sites["all_transcripts_union"],
-        reference,
-    )
-    rows.extend(lightgbm_rows)
+    if args.skip_lightgbm:
+        lightgbm_thresholds = None
+    else:
+        lightgbm_rows, lightgbm_thresholds = lightgbm_chr1_plus_rows(
+            args.lightgbm_dir,
+            strategy_sites["all_transcripts_union"],
+            reference,
+        )
+        rows.extend(lightgbm_rows)
 
     # Class-code-specific site quality, without per-locus transcript selection.
     for class_code in sorted(class_counts, key=lambda x: (-class_counts[x], x)):
@@ -408,7 +415,7 @@ def main():
         "evidence_counts": dict(evidence_counts),
         "class_code_counts": dict(class_counts),
         "selection_transcript_counts": {key: len(value) for key, value in selections.items()},
-        "lightgbm_evaluation": {
+        "lightgbm_evaluation": None if args.skip_lightgbm else {
             "model_directory": str(args.lightgbm_dir.resolve()),
             "score_type": "chr1 held-fold OOF",
             "threshold_selection": "P90 threshold fitted without chr1 fold",
@@ -424,7 +431,10 @@ def main():
         ),
     }
     (args.output_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-    plot_start_stop(rows, args.output_dir / "chr1_plus_start_stop_selection_prsn")
+    plot_start_stop(
+        rows, args.output_dir / "chr1_plus_start_stop_selection_prsn",
+        methods=STRATEGIES if args.skip_lightgbm else PLOT_METHODS,
+    )
     print(json.dumps(summary, indent=2), flush=True)
 
 

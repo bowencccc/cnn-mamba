@@ -109,6 +109,19 @@ def build_coding_regions(tx_meta, exons, cds):
     return regions
 
 
+def union_coding_regions(*region_sets):
+    """Strand-aware merged union of several build_coding_regions results."""
+    union = defaultdict(lambda: {"+": [], "-": []})
+    for regions in region_sets:
+        for chrom, strands in regions.items():
+            for strand in ("+", "-"):
+                union[chrom][strand].extend(strands[strand])
+    for chrom in union:
+        for strand in ("+", "-"):
+            union[chrom][strand] = merge_intervals(union[chrom][strand])
+    return union
+
+
 def index_sites(sites):
     indexed = {
         name: defaultdict(lambda: {"+": set(), "-": set()}) for name in SITE_TYPES
@@ -453,6 +466,15 @@ def main():
         ),
     )
     parser.add_argument(
+        "--region-source", choices=("eviann", "reference", "union"),
+        default="eviann",
+        help=(
+            "Coding-transcript spans that select windows. eviann keeps the "
+            "historical windows; union adds RefSeq coding spans so one window "
+            "set can train both EviAnn- and RefSeq-supervised models."
+        ),
+    )
+    parser.add_argument(
         "--include-phase-labels", action="store_true",
         help=(
             "Store EviAnn training and reference CDS phase/CDS tracks "
@@ -492,6 +514,12 @@ def main():
     e_meta, e_exons, e_cds = parse_eviann(args.eviann_gff)
     c_meta, c_exons, c_cds = parse_reference(args.reference_annotation)
     regions = build_coding_regions(e_meta, e_exons, e_cds)
+    if args.region_source != "eviann":
+        reference_regions = build_coding_regions(c_meta, c_exons, c_cds)
+        regions = (
+            reference_regions if args.region_source == "reference"
+            else union_coding_regions(regions, reference_regions)
+        )
     print("Extracting canonical CDS sites...", flush=True)
     all_e_sites, e_rejected = extract_sites(
         e_meta, e_exons, e_cds, args.fasta
@@ -693,10 +721,13 @@ def main():
         "window_size": WINDOW_SIZE,
         "stride": STRIDE,
         "region_policy": (
-            "owned_center_intersects_EviAnn_transcript_span_with_CDS"
-            if args.region_overlap_bp == STRIDE
-            else "full_window_intersects_EviAnn_transcript_span_with_CDS"
+            ("owned_center" if args.region_overlap_bp == STRIDE else "full_window")
+            + "_intersects_"
+            + {"eviann": "EviAnn", "reference": "RefSeq",
+               "union": "EviAnn_or_RefSeq"}[args.region_source]
+            + "_transcript_span_with_CDS"
         ),
+        "region_source": args.region_source,
         "region_overlap_bp": args.region_overlap_bp,
         "max_windows_per_chrom_strand": args.max_windows_per_chrom_strand,
         "phase_labels": (

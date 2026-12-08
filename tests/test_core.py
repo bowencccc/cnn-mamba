@@ -471,6 +471,55 @@ class CoreTests(unittest.TestCase):
         loss.backward()
         self.assertIsNotNone(model.cds_head.weight.grad)
 
+    def test_reference_training_labels_swap_only_training_slots(self):
+        length = 12
+        rng = np.random.default_rng(0)
+        arrays = {
+            "sequence": np.asarray([0, 3, 2, 3] * 3, dtype=np.uint8),
+            "labels": rng.integers(0, 3, length).astype(np.int8),
+            "start_stop_labels": rng.integers(0, 3, length).astype(np.int8),
+            "splice_ignore": np.ones(length, dtype=bool),
+            "start_stop_ignore": np.ones(length, dtype=bool),
+            "reference_labels": rng.integers(0, 3, length).astype(np.int8),
+            "reference_start_stop_labels": rng.integers(0, 3, length).astype(np.int8),
+            "phase_labels": rng.integers(0, 3, length).astype(np.int8),
+            "phase_mask": rng.integers(0, 2, length).astype(bool),
+            "reference_phase_labels": rng.integers(0, 3, length).astype(np.int8),
+            "reference_phase_mask": rng.integers(0, 2, length).astype(bool),
+            "cds_labels": rng.integers(0, 2, length).astype(bool),
+            "reference_cds_labels": rng.integers(0, 2, length).astype(bool),
+            "joint_frame_mask": rng.integers(0, 2, length).astype(bool),
+            "reference_joint_frame_mask": rng.integers(0, 2, length).astype(bool),
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            np.savez_compressed(Path(directory) / "sample.npz", **arrays)
+            kwargs = dict(require_phase=True, require_cds=True)
+            eviann = PUDataset(Path(directory), **kwargs)[0]
+            reference = PUDataset(
+                Path(directory), training_labels="reference", **kwargs
+            )[0]
+            with self.assertRaises(ValueError):
+                PUDataset(Path(directory), training_labels="reference",
+                          require_start_stop_weights=True, **kwargs)
+        self.assertEqual(len(reference), 15)
+        # training slot -> stored reference slot
+        for train_slot, reference_slot in ((1, 5), (2, 6), (7, 9), (8, 10), (11, 12), (13, 14)):
+            self.assertTrue(torch.equal(reference[train_slot], eviann[reference_slot]))
+            self.assertTrue(torch.equal(reference[reference_slot], eviann[reference_slot]))
+        self.assertFalse(torch.equal(eviann[1], eviann[5]))
+        self.assertEqual(int(reference[3].sum()), 0)
+        self.assertEqual(int(reference[4].sum()), 0)
+        self.assertEqual(int(eviann[3].sum()), length)
+
+    def test_union_coding_regions_merges_per_strand(self):
+        from cnn_mamba.prepare_human import union_coding_regions
+        a = {"chr1": {"+": [(0, 10), (50, 60)], "-": [(5, 8)]}}
+        b = {"chr1": {"+": [(8, 20)], "-": []}, "chr2": {"+": [], "-": [(1, 2)]}}
+        union = union_coding_regions(a, b)
+        self.assertEqual(union["chr1"]["+"], [(0, 20), (50, 60)])
+        self.assertEqual(union["chr1"]["-"], [(5, 8)])
+        self.assertEqual(union["chr2"]["-"], [(1, 2)])
+
     def test_stats_parser(self):
         text = (
             "Reference mRNAs : 120 in 100 loci (90 multi-exon)\n"

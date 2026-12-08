@@ -38,8 +38,17 @@ def main():
     parser.add_argument("--grad-accum", type=int)
     parser.add_argument("--score-batch", type=int)
     parser.add_argument("--gradient-checkpointing", action="store_true")
+    parser.add_argument("--isoform-sampling", action="store_true",
+                        help="per-isoform data: one label version per window position per epoch")
+    parser.add_argument("--training-labels", choices=("eviann", "reference"),
+                        default="eviann",
+                        help="train on EviAnn labels or on the stored RefSeq reference tracks")
     parser.add_argument("--early-stopping-patience", type=int, default=0)
     parser.add_argument("--early-stopping-min-delta", type=float, default=0.0001)
+    parser.add_argument("--seed", type=int,
+                        help="training seed (train.py default when omitted)")
+    parser.add_argument("--splice-unsupervised-prefixes",
+                        help="comma-separated species prefixes with no splice supervision, e.g. mouse,chicken")
     args = parser.parse_args()
     stages = [value.strip() for value in args.stages.split(",") if value.strip()]
     unknown = set(stages) - {"train", "score", "auprc"}
@@ -102,6 +111,14 @@ def main():
             command.extend(("--start-stop-weight-root", args.start_stop_weight_root))
         if args.gradient_checkpointing:
             command.append("--gradient-checkpointing")
+        if args.isoform_sampling:
+            command.append("--isoform-sampling")
+        if args.training_labels != "eviann":
+            command.extend(("--training-labels", args.training_labels))
+        if args.seed is not None:
+            command.extend(("--seed", str(args.seed)))
+        if args.splice_unsupervised_prefixes:
+            command.extend(("--splice-unsupervised-prefixes", args.splice_unsupervised_prefixes))
         if config.get("amp"):
             command.extend(("--amp", "--amp-dtype", config.get("amp_dtype", "bf16")))
         if config.get("dropout") is not None:

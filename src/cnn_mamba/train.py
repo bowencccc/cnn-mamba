@@ -16,7 +16,7 @@ import torch.nn.functional as F
 from torch.amp import GradScaler, autocast
 
 AMP_DTYPE = torch.bfloat16  # set from --amp-dtype in main()
-from torch.utils.data import DataLoader, Dataset
+from torch.utils.data import DataLoader, Dataset, Sampler
 
 from .model import SpliceMamba
 from .common import (
@@ -50,13 +50,88 @@ def cosine_learning_rate(step, base_lr, schedule_steps, warmup_steps):
     return base_lr * (0.1 + 0.45 * (1 + math.cos(math.pi * progress)))
 
 
+class IsoformGroupSampler(Sampler):
+    """One random label version per window position per epoch.
+
+    Files named ``<chrom>_<strand>_<start>_<k>.npz`` (prepare_*_per_isoform)
+    are grouped by ``<chrom>_<strand>_<start>``; any other name is a group of
+    its own. Each epoch visits the groups in random order and picks one member
+    uniformly, using the training generator (so --resume restores it).
+    """
+
+    def __init__(self, files, generator):
+        groups = {}
+        for index, path in enumerate(files):
+            stem = os.path.basename(path)[:-4]
+            parts = stem.split("_")
+            key = "_".join(parts[:3]) if len(parts) == 4 and parts[3].isdigit() else stem
+            groups.setdefault((os.path.dirname(path), key), []).append(index)
+        self.groups = [torch.tensor(members) for members in groups.values()]
+        self.generator = generator
+
+    def __len__(self):
+        return len(self.groups)
+
+    def __iter__(self):
+        order = torch.randperm(len(self.groups), generator=self.generator)
+        for g in order.tolist():
+            members = self.groups[g]
+            if len(members) == 1:
+                yield int(members[0])
+            else:
+                yield int(members[torch.randint(len(members), (1,), generator=self.generator)])
+
+
+REFERENCE_TRAINING_KEYS = {
+    "labels": ("reference_labels", "chess_labels"),
+    "start_stop_labels": ("reference_start_stop_labels", "chess_start_stop_labels"),
+    "phase_labels": ("reference_phase_labels",),
+    "phase_mask": ("reference_phase_mask",),
+    "cds_labels": ("reference_cds_labels",),
+    "joint_frame_mask": ("reference_joint_frame_mask",),
+    "cds_boundary_mask": ("reference_cds_boundary_mask",),
+}
+
+
+def reference_training_view(data):
+    """Expose the stored reference tracks in the EviAnn training-label slots.
+
+    Validation arrays (reference_*) are unchanged, so model selection still
+    uses the reference. PU-ignore masks describe EviAnn-vs-reference
+    disagreement and are meaningless for reference supervision: drop them so
+    the loader materializes all-false masks.
+    """
+    view = {key: data[key] for key in data.files}
+    for target, sources in REFERENCE_TRAINING_KEYS.items():
+        source = next((name for name in sources if name in view), None)
+        if source is not None:
+            view[target] = view[source]
+        elif target in view:
+            raise KeyError(f"no reference counterpart for training array {target!r}")
+    view.pop("splice_ignore", None)
+    view.pop("start_stop_ignore", None)
+    return view
+
+
 class PUDataset(Dataset):
     def __init__(
         self, directory, require_phase=False, require_cds=False,
         require_cds_boundary=False, require_start_stop_weights=False,
         start_stop_weight_root=None,
         propensity_root=None,
+        training_labels="eviann",
+        splice_unsupervised_prefixes=(),
     ):
+        if training_labels not in {"eviann", "reference"}:
+            raise ValueError(f"unknown training_labels: {training_labels!r}")
+        if training_labels == "reference" and (
+            require_start_stop_weights or propensity_root is not None
+        ):
+            raise ValueError(
+                "start/stop weights and propensity sidecars are EviAnn-specific; "
+                "they cannot be combined with reference training labels"
+            )
+        self.training_labels = training_labels
         directories = directory if isinstance(directory, (list, tuple)) else [directory]
         self.files = sorted(
             str(Path(item) / name)
@@ -77,12 +152,30 @@ class PUDataset(Dataset):
         )
         if require_cds_boundary and not require_cds:
             raise ValueError("CDS boundary masks require CDS labels")
+        # Files whose species prefix (the basename text before the first "-",
+        # e.g. "mouse" in "mouse-chr2_plus_...npz") is listed here contribute
+        # no splice-site supervision: their training splice labels are zeroed
+        # and every position is splice-ignored, so candidate_loss selects none
+        # of them. All other files get an all-false splice-ignore mask, so
+        # EviAnn PU masks are not used together with this option. Reference
+        # (validation) tracks are never changed.
+        self.splice_unsupervised_prefixes = frozenset(splice_unsupervised_prefixes)
+
+    def splice_unsupervised(self, path):
+        return (
+            os.path.basename(path).split("-", 1)[0]
+            in self.splice_unsupervised_prefixes
+        )
 
     def __len__(self):
         return len(self.files)
 
     def __getitem__(self, index):
-        with np.load(self.files[index]) as data:
+        with np.load(self.files[index]) as raw_data:
+            data = (
+                reference_training_view(raw_data)
+                if self.training_labels == "reference" else raw_data
+            )
             keys = (
                 "sequence",
                 "labels",
@@ -111,6 +204,11 @@ class PUDataset(Dataset):
                 else:
                     raise KeyError(f"missing required array {key!r} in {self.files[index]}")
                 arrays.append(torch.from_numpy(value.astype(np.int64, copy=False)))
+            if self.splice_unsupervised_prefixes:
+                masked = self.splice_unsupervised(self.files[index])
+                if masked:
+                    arrays[1] = torch.zeros_like(arrays[1])
+                arrays[3] = torch.full_like(arrays[3], int(masked))
             if self.require_phase:
                 for key in (
                     "phase_labels", "phase_mask",
@@ -709,7 +807,39 @@ def main():
             "validation folder for model selection. No test evaluation is run."
         ),
     )
+    parser.add_argument(
+        "--training-labels", choices=("eviann", "reference"), default="eviann",
+        help=(
+            "Supervision for the training split. reference trains on the stored "
+            "reference (RefSeq) tracks, e.g. an annotation-quality ceiling; "
+            "validation and test always use the reference tracks."
+        ),
+    )
+    parser.add_argument(
+        "--isoform-sampling",
+        action="store_true",
+        help=(
+            "Per-isoform datasets (files <chrom>_<strand>_<start>_<k>.npz): each "
+            "epoch draws one label version per window position, so an epoch has "
+            "as many windows as the union dataset. Other file names are their "
+            "own group."
+        ),
+    )
+    parser.add_argument(
+        "--splice-unsupervised-prefixes",
+        type=lambda text: tuple(sorted({p.strip() for p in text.split(",") if p.strip()})),
+        default=(),
+        help=(
+            "Comma-separated species prefixes (training file basename before "
+            "the first '-', e.g. mouse,chicken) whose windows give no splice-"
+            "site supervision; their start/stop and frame/CDS losses are kept. "
+            "Training only: validation and test are unchanged. Requires "
+            "--mode baseline."
+        ),
+    )
     args = parser.parse_args()
+    if args.splice_unsupervised_prefixes and args.mode != "baseline":
+        parser.error("--splice-unsupervised-prefixes requires --mode baseline")
     if args.all_splits_as_train and args.include_test_in_train:
         parser.error(
             "--all-splits-as-train and --include-test-in-train are mutually exclusive"
@@ -833,6 +963,8 @@ def main():
             require_start_stop_weights=args.use_start_stop_weights,
             start_stop_weight_root=args.start_stop_weight_root,
             propensity_root=args.candidate_propensity_root,
+            training_labels=args.training_labels,
+            splice_unsupervised_prefixes=args.splice_unsupervised_prefixes,
         )
         val_data = test_data = None
     elif args.include_test_in_train:
@@ -844,6 +976,8 @@ def main():
             require_start_stop_weights=args.use_start_stop_weights,
             start_stop_weight_root=args.start_stop_weight_root,
             propensity_root=args.candidate_propensity_root,
+            training_labels=args.training_labels,
+            splice_unsupervised_prefixes=args.splice_unsupervised_prefixes,
         )
         val_data = PUDataset(
             args.data_root / "val", require_phase=require_phase,
@@ -859,6 +993,8 @@ def main():
             require_start_stop_weights=args.use_start_stop_weights,
             start_stop_weight_root=args.start_stop_weight_root,
             propensity_root=args.candidate_propensity_root,
+            training_labels=args.training_labels,
+            splice_unsupervised_prefixes=args.splice_unsupervised_prefixes,
         )
         val_data = PUDataset(
             args.data_root / "val", require_phase=require_phase,
@@ -870,6 +1006,22 @@ def main():
             require_cds=require_cds,
             require_cds_boundary=args.cds_boundary_radius > 0,
         )
+    if args.splice_unsupervised_prefixes:
+        matched = {prefix: 0 for prefix in args.splice_unsupervised_prefixes}
+        for path in train_data.files:
+            prefix = os.path.basename(path).split("-", 1)[0]
+            if prefix in matched:
+                matched[prefix] += 1
+        missing = [prefix for prefix, count in matched.items() if count == 0]
+        if missing:
+            raise ValueError(
+                f"--splice-unsupervised-prefixes {missing} match no training file"
+            )
+        logger.info(
+            "splice supervision disabled for training files: "
+            + " ".join(f"{prefix}={count:,}" for prefix, count in matched.items())
+            + f" of {len(train_data):,}"
+        )
     generator = torch.Generator().manual_seed(args.seed)
     loader_kwargs = dict(
         num_workers=args.workers,
@@ -877,10 +1029,18 @@ def main():
         persistent_workers=args.workers > 0,
         prefetch_factor=2 if args.workers > 0 else None,
     )
-    train_loader = DataLoader(
-        train_data, batch_size=args.batch_size, shuffle=True, generator=generator,
-        drop_last=True, **loader_kwargs
-    )
+    if args.isoform_sampling:
+        train_sampler = IsoformGroupSampler(train_data.files, generator)
+        train_loader = DataLoader(
+            train_data, batch_size=args.batch_size, sampler=train_sampler,
+            drop_last=True, **loader_kwargs
+        )
+    else:
+        train_sampler = None
+        train_loader = DataLoader(
+            train_data, batch_size=args.batch_size, shuffle=True, generator=generator,
+            drop_last=True, **loader_kwargs
+        )
     val_loader = None if val_data is None else DataLoader(
         val_data, batch_size=args.batch_size * 2, shuffle=False, **loader_kwargs
     )
@@ -898,8 +1058,13 @@ def main():
             require_start_stop_weights=args.use_start_stop_weights,
             start_stop_weight_root=args.start_stop_weight_root,
             propensity_root=args.candidate_propensity_root,
+            training_labels=args.training_labels,
+            splice_unsupervised_prefixes=args.splice_unsupervised_prefixes,
         )
         for probe_index in range(len(probe_data)):
+            # A splice-masked window would make the splice gradient norm 0.
+            if probe_data.splice_unsupervised(probe_data.files[probe_index]):
+                continue
             candidate = probe_data[probe_index]
             phase_bases = int(candidate[8].sum()) if require_phase else 1
             cds_index = 11 if require_phase else 7
@@ -1097,6 +1262,9 @@ def main():
 
     logger.info(
         f"mode={args.mode} device={torch.cuda.get_device_name(0)} train={len(train_data):,} "
+        f"isoform_sampling={args.isoform_sampling} "
+        f"training_labels={args.training_labels} "
+        f"train_per_epoch={len(train_sampler) if train_sampler is not None else len(train_data):,} "
         f"val={len(val_data) if val_data is not None else 0:,} "
         f"test={len(test_data) if test_data is not None else 0:,} epochs={args.epochs} "
         f"scheduler_epochs={scheduler_epochs} scheduler_steps={scheduler_steps} "
@@ -1187,7 +1355,7 @@ def main():
                     probe_joint_loss = probe_splice.sum() * 0.0
                 probe_splice_loss = candidate_loss(
                     probe_splice, probe_batch[1], probe_sequence, "splice",
-                    probe_batch[3] if use_ignore else None,
+                    probe_batch[3] if use_ignore or args.splice_unsupervised_prefixes else None,
                     args.candidate_negative_weight,
                     probe_batch[-2] if args.candidate_propensity_root else None,
                     args.candidate_propensity_negative_weight,
@@ -1347,7 +1515,7 @@ def main():
                     joint_frame_loss = splice_logits.sum() * 0.0
                 splice_loss = candidate_loss(
                     splice_logits, splice_labels, sequence, "splice",
-                    splice_ignore if use_ignore else None,
+                    splice_ignore if use_ignore or args.splice_unsupervised_prefixes else None,
                     args.candidate_negative_weight,
                     splice_propensity,
                     args.candidate_propensity_negative_weight,

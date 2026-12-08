@@ -87,6 +87,11 @@ def main() -> None:
     parser.add_argument("--chrom", required=True, help="FASTA accession/sequence name")
     parser.add_argument("--display-chrom", default="chrX")
     parser.add_argument("--batch-size", type=int)
+    parser.add_argument(
+        "--save-log-probs", action="store_true",
+        help="Also write <task>_log_probs.npy: float32 [candidates, 3] log-softmax of the "
+             "task head (logits up to a per-position constant), for logit averaging",
+    )
     args = parser.parse_args()
     if (args.output_dir / ".complete.json").is_file():
         print(f"already complete: {args.output_dir}", flush=True)
@@ -109,6 +114,8 @@ def main() -> None:
             "positions": np.lib.format.open_memmap(args.output_dir / f"{name}_positions0.npy", mode="w+", dtype=np.uint32, shape=(count,)),
             "scores": np.lib.format.open_memmap(args.output_dir / f"{name}_scores.npy", mode="w+", dtype=np.float32, shape=(count,)),
         }
+        if args.save_log_probs:
+            arrays[name]["log_probs"] = np.lib.format.open_memmap(args.output_dir / f"{name}_log_probs.npy", mode="w+", dtype=np.float32, shape=(count, 3))
     arrays["stop"]["motif_code"] = np.lib.format.open_memmap(args.output_dir / "stop_motif_codes.npy", mode="w+", dtype=np.uint8, shape=(counts["stop"],))
     offsets = {name: 0 for name in TASKS}
     starts = list(range(0, chrom_len, stride))
@@ -122,8 +129,11 @@ def main() -> None:
         encoded = np.stack(encoded)
         tensor = torch.from_numpy(encoded).long().to(device)
         with torch.inference_mode():
-            splice, start_stop = model(tensor)
-            splice, start_stop = splice.softmax(-1).float().cpu().numpy(), start_stop.softmax(-1).float().cpu().numpy()
+            splice_logits, start_stop_logits = model(tensor)
+            splice, start_stop = splice_logits.softmax(-1).float().cpu().numpy(), start_stop_logits.softmax(-1).float().cpu().numpy()
+            if args.save_log_probs:
+                splice_log = splice_logits.float().log_softmax(-1).cpu().numpy()
+                start_stop_log = start_stop_logits.float().log_softmax(-1).cpu().numpy()
         for local_index, (start, sequence) in enumerate(zip(batch_starts, encoded)):
             index = batch_start + local_index
             left, right = keep_bounds(index, len(starts), window, stride)
@@ -141,6 +151,9 @@ def main() -> None:
                 probs = splice if name in ("donor", "acceptor") else start_stop
                 cls = 1 if name in ("donor", "start") else 2
                 arrays[name]["scores"][destination] = probs[local_index, positions, cls]
+                if args.save_log_probs:
+                    log_probs = splice_log if name in ("donor", "acceptor") else start_stop_log
+                    arrays[name]["log_probs"][destination] = log_probs[local_index, positions]
                 if name == "stop":
                     middle, last = sequence[positions + 1], sequence[positions + 2]
                     arrays[name]["motif_code"][destination] = np.where(middle == G, 2, np.where(last == G, 1, 0)).astype(np.uint8)
@@ -167,6 +180,7 @@ def main() -> None:
         "position_convention": "zero-based genomic start of motif",
         "candidate_counts": counts, "written_counts": offsets,
         "regime": checkpoint["config"].get("regime", "unspecified"),
+        "log_probs_saved": bool(args.save_log_probs),
         "elapsed_seconds": time.time() - started,
     }
     atomic_json(args.output_dir / "metadata.json", metadata)

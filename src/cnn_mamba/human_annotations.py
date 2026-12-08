@@ -69,10 +69,22 @@ def open_text(path):
     return gzip.open(path, "rt") if path.suffix == ".gz" else path.open()
 
 
-def normalize_chromosome(value):
-    if value in NC_TO_CHR:
-        return NC_TO_CHR[value]
-    return value if value in CHR_TO_NC else None
+def normalize_chromosome(value, chr_to_nc=None):
+    """Map a sequence accession or chromosome name to its chromosome name.
+
+    ``chr_to_nc`` defaults to the Human primary chromosomes; pass another
+    species' {chromosome: accession} map to use the same parsers for it.
+    """
+    if chr_to_nc is None:
+        if value in NC_TO_CHR:
+            return NC_TO_CHR[value]
+        return value if value in CHR_TO_NC else None
+    if value in chr_to_nc:
+        return value
+    for chrom, accession in chr_to_nc.items():
+        if accession == value:
+            return chrom
+    return None
 
 
 def parse_eviann(path):
@@ -137,13 +149,18 @@ def parse_chess(path):
     return tx_meta, exons, cds
 
 
-def parse_reference(path):
+def parse_reference(path, chr_to_nc=None):
     """Parse a primary-chromosome GTF or GFF3 coding reference.
 
     GTF records use ``transcript_id`` while NCBI RefSeq GFF3 records use an
     mRNA ``ID`` and exon/CDS ``Parent`` links. Sequence accessions and ``chrN``
     names are both normalized to ``chrN`` for the rest of the Human pipeline.
+    ``chr_to_nc`` replaces the Human primary-chromosome map for other species.
     """
+    accession_to_chrom = None
+    if chr_to_nc is not None:
+        accession_to_chrom = {accession: chrom for chrom, accession in chr_to_nc.items()}
+        accession_to_chrom.update({chrom: chrom for chrom in chr_to_nc})
     tx_meta = {}
     exons = defaultdict(list)
     cds = defaultdict(list)
@@ -154,7 +171,10 @@ def parse_reference(path):
             fields = line.rstrip("\n").split("\t")
             if len(fields) < 9:
                 continue
-            chrom = normalize_chromosome(fields[0])
+            chrom = (
+                normalize_chromosome(fields[0]) if accession_to_chrom is None
+                else accession_to_chrom.get(fields[0])
+            )
             if chrom is None or fields[6] not in {"+", "-"}:
                 continue
             feature = fields[2]
@@ -185,7 +205,8 @@ def parse_reference(path):
     return tx_meta, exons, cds
 
 
-def extract_sites(tx_meta, exons, cds, fasta_path):
+def extract_sites(tx_meta, exons, cds, fasta_path, chr_to_nc=None):
+    chr_to_nc = CHR_TO_NC if chr_to_nc is None else chr_to_nc
     sites = {name: set() for name in SITE_TYPES}
     fasta = pysam.FastaFile(str(fasta_path))
     rejected = defaultdict(int)
@@ -193,7 +214,7 @@ def extract_sites(tx_meta, exons, cds, fasta_path):
         if not cds_segments or tid not in tx_meta or tid not in exons:
             continue
         chrom, strand = tx_meta[tid]
-        accession = CHR_TO_NC[chrom]
+        accession = chr_to_nc[chrom]
         chrom_len = fasta.get_reference_length(accession)
         cds_lo = min(start for start, _ in cds_segments)
         cds_hi = max(end for _, end in cds_segments)

@@ -155,8 +155,12 @@ def parse_eviann(path: Path) -> tuple[dict[str, Transcript], dict[str, GeneLocus
                     start=start,
                     end=end,
                     gene=gene,
-                    evidence=attrs.get("Evidence", "missing"),
-                    low_quality="LOW_QUALITY_PROTEIN" in attrs.get("EvidenceProteinID", ""),
+                    # Older EviAnn releases capitalize these keys; current ones
+                    # (e.g. the Rodentia-evidence GFF) use lower case.
+                    evidence=attrs.get("Evidence", attrs.get("evidence", "missing")),
+                    low_quality="LOW_QUALITY_PROTEIN" in attrs.get(
+                        "EvidenceProteinID", attrs.get("evidence_protein_id", "")
+                    ),
                 )
             elif feature in {"exon", "CDS"}:
                 for tid in attrs.get("Parent", "").split(","):
