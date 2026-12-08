@@ -17,6 +17,30 @@ import torch
 
 from .model import model_from_checkpoint
 
+def add_precision_argument(parser):
+    parser.add_argument(
+        "--precision", choices=("fp32", "bf16"), default="fp32",
+        help="Forward-pass precision (default: fp32); bf16 uses CUDA autocast.",
+    )
+
+
+def forward_precision(precision):
+    return torch.autocast("cuda", dtype=torch.bfloat16, enabled=precision == "bf16")
+
+
+def check_complete_precision(output_dir, precision):
+    if not (output_dir / ".complete.json").is_file():
+        return False
+    metadata = json.loads((output_dir / "metadata.json").read_text())
+    previous = metadata.get("precision", "fp32")
+    if previous != precision:
+        raise SystemExit(
+            f"{output_dir} is complete at precision {previous}, not {precision}; "
+            "use another output directory"
+        )
+    return True
+
+
 ENCODE = np.full(256, 4, dtype=np.uint8)
 for _base, _value in (("A", 0), ("C", 1), ("G", 2), ("T", 3)):
     ENCODE[ord(_base)] = _value
@@ -92,8 +116,9 @@ def main() -> None:
         help="Also write <task>_log_probs.npy: float32 [candidates, 3] log-softmax of the "
              "task head (logits up to a per-position constant), for logit averaging",
     )
+    add_precision_argument(parser)
     args = parser.parse_args()
-    if (args.output_dir / ".complete.json").is_file():
+    if check_complete_precision(args.output_dir, args.precision):
         print(f"already complete: {args.output_dir}", flush=True)
         return
     if not torch.cuda.is_available():
@@ -129,8 +154,9 @@ def main() -> None:
         encoded = np.stack(encoded)
         tensor = torch.from_numpy(encoded).long().to(device)
         with torch.inference_mode():
-            splice_logits, start_stop_logits = model(tensor)
-            splice, start_stop = splice_logits.softmax(-1).float().cpu().numpy(), start_stop_logits.softmax(-1).float().cpu().numpy()
+            with forward_precision(args.precision):
+                splice_logits, start_stop_logits = model(tensor)
+            splice, start_stop = splice_logits.float().softmax(-1).cpu().numpy(), start_stop_logits.float().softmax(-1).cpu().numpy()
             if args.save_log_probs:
                 splice_log = splice_logits.float().log_softmax(-1).cpu().numpy()
                 start_stop_log = start_stop_logits.float().log_softmax(-1).cpu().numpy()
@@ -168,6 +194,7 @@ def main() -> None:
         for array in arrays[name].values():
             array.flush()
     metadata = {
+        "precision": args.precision,
         "schema": "droso_chrx_all_candidate_scores_v1", "checkpoint": str(args.checkpoint.resolve()),
         "checkpoint_step": checkpoint["optimizer_step"],
         "checkpoint_epoch": (
