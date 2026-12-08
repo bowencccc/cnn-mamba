@@ -810,6 +810,11 @@ def main():
         help="Recompute CNN-Mamba blocks during backward to reduce activation memory.",
     )
     parser.add_argument(
+        "--concurrent-directions", action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Run the two Mamba scan directions on separate CUDA streams (default: on).",
+    )
+    parser.add_argument(
         "--record-gradient-norms", action="store_true",
         help=(
             "On the first training batch of every epoch, record each loss "
@@ -1141,6 +1146,7 @@ def main():
         joint_frame_auxiliary=args.joint_frame_aux_weight > 0,
     ).to(device)
     model.gradient_checkpointing = args.gradient_checkpointing
+    model.set_concurrent_directions(args.concurrent_directions)
     initialize_like_original(model)
     backbone_prefixes = (
         "embedding.", "input_proj.", "layers.", "norms.", "final_norm.",

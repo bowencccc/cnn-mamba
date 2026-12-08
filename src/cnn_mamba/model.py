@@ -7,14 +7,39 @@ from mamba_ssm import Mamba3
 from torch.utils.checkpoint import checkpoint
 
 
+_DIRECTION_STREAMS = {}
+
+
+def _direction_stream(device):
+    """One side stream per CUDA device, shared by every block."""
+    if device not in _DIRECTION_STREAMS:
+        _DIRECTION_STREAMS[device] = torch.cuda.Stream(device=device)
+    return _DIRECTION_STREAMS[device]
+
+
 class BiMamba3Block(nn.Module):
     def __init__(self, d_model: int, d_state: int, headdim: int):
         super().__init__()
         self.fw = Mamba3(d_model=d_model, d_state=d_state, headdim=headdim)
         self.bw = Mamba3(d_model=d_model, d_state=d_state, headdim=headdim)
+        # Issue the reverse scan on a second CUDA stream so both directions
+        # can occupy the GPU at once. Autograd replays each op's backward on
+        # the stream used in forward, so the backward overlaps as well.
+        self.concurrent_directions = False
 
     def forward(self, x):
-        return self.fw(x) + self.bw(x.flip(1)).flip(1)
+        if not (self.concurrent_directions and x.is_cuda):
+            return self.fw(x) + self.bw(x.flip(1)).flip(1)
+        current = torch.cuda.current_stream(x.device)
+        side = _direction_stream(x.device)
+        side.wait_stream(current)
+        with torch.cuda.stream(side):
+            x.record_stream(side)
+            reverse = self.bw(x.flip(1)).flip(1)
+        forward = self.fw(x)
+        current.wait_stream(side)
+        reverse.record_stream(current)
+        return forward + reverse
 
 
 class CNNBiMamba3Block(nn.Module):
@@ -128,6 +153,13 @@ class SpliceMamba(nn.Module):
         self.joint_frame_head = (
             nn.Linear(d_model, 4) if joint_frame_auxiliary else None
         )
+
+    def set_concurrent_directions(self, enabled=True):
+        """Run each BiMamba block's two scan directions on separate CUDA streams."""
+        for module in self.modules():
+            if isinstance(module, BiMamba3Block):
+                module.concurrent_directions = enabled
+        return self
 
     def encode(self, sequence):
         """Return shared per-base features before task-specific branches."""

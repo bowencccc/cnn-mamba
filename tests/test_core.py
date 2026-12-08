@@ -307,6 +307,35 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(outputs[0].shape, (2, 101, 3))
         self.assertEqual(outputs[1].shape, (2, 101, 3))
 
+    @unittest.skipUnless(torch.cuda.is_available(), "needs CUDA")
+    def test_concurrent_directions_match_single_stream(self):
+        for architecture, checkpointing in (("cnn_mamba", False), ("cnn_mamba", True), ("mamba", False)):
+            with self.subTest(architecture=architecture, checkpointing=checkpointing):
+                torch.manual_seed(0)
+                model = SpliceMamba(d_model=64, d_state=16, n_layers=2, dropout=0.0,
+                                    architecture=architecture).cuda()
+                model.gradient_checkpointing = checkpointing
+                sequence = torch.randint(0, 5, (2, 512), device="cuda")
+                state_keys = set(model.state_dict())
+
+                def run(enabled):
+                    model.zero_grad(set_to_none=True)
+                    model.set_concurrent_directions(enabled)
+                    outputs = model(sequence)
+                    sum(output.float().square().mean() for output in outputs).backward()
+                    grads = {name: p.grad.clone() for name, p in model.named_parameters()
+                             if p.grad is not None}
+                    return [output.detach() for output in outputs], grads
+
+                reference_outputs, reference_grads = run(False)
+                outputs, grads = run(True)
+                self.assertEqual(state_keys, set(model.state_dict()))
+                self.assertEqual(reference_grads.keys(), grads.keys())
+                for a, b in zip(reference_outputs, outputs):
+                    torch.testing.assert_close(a, b, rtol=0, atol=0)
+                for name in reference_grads:
+                    torch.testing.assert_close(reference_grads[name], grads[name], rtol=0, atol=0)
+
     def test_mlm_corruption_masks_only_acgt_and_uses_mask_token(self):
         sequence = torch.tensor([[0, 1, 2, 3, 4] * 200])
         generator = torch.Generator().manual_seed(7)
