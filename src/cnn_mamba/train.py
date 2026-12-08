@@ -1442,10 +1442,13 @@ def main():
     def batch_counts(batch):
         use_ignore = args.mode == "ignore"
         use_propensity = args.candidate_propensity_root is not None
+        # Same splice-ignore condition as the splice candidate_loss call below:
+        # --splice-unsupervised-prefixes windows are fully splice-ignored.
+        splice_ignored = use_ignore or bool(args.splice_unsupervised_prefixes)
         counts = {
             "splice": candidate_count(
                 batch[1], batch[0], "splice",
-                batch[3] if use_ignore else None,
+                batch[3] if splice_ignored else None,
                 args.candidate_negative_weight,
                 batch[-2] if use_propensity else None,
                 args.candidate_propensity_negative_weight,
