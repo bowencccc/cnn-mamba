@@ -21,7 +21,7 @@ from cnn_mamba.mlm_pretrain import CNNMambaMLM, corrupt_for_mlm
 from cnn_mamba.prepare_droso import (
     build_cds_boundary_mask, build_cds_track, build_phase_track,
 )
-from cnn_mamba.score_chromosome import keep_bounds
+from cnn_mamba.score_chromosome import SiteScoreWriter, encode, keep_bounds, masks
 from cnn_mamba.train import (
     PUDataset, accumulation_groups, boundary_weighted_cds_loss,
     candidate_count, candidate_loss,
@@ -632,6 +632,48 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(row["reference_loci"], 100)
         self.assertEqual(row["predicted_loci"], 90)
 
+
+    def test_site_score_writer_takes_each_candidate_from_its_owning_window(self):
+        import pysam
+
+        rng = np.random.default_rng(0)
+        length, window, stride = 1037, 200, 100
+        text = "".join(rng.choice(list("ACGT"), size=length))
+        with tempfile.TemporaryDirectory() as directory:
+            fasta_path = Path(directory) / "toy.fa"
+            fasta_path.write_text(f">toy\n{text}\n")
+            pysam.faidx(str(fasta_path))
+            fasta = pysam.FastaFile(str(fasta_path))
+            output = Path(directory) / "sites"
+            writer = SiteScoreWriter(output, fasta, "toy", length)
+            starts = list(range(0, length, stride))
+            expected = {}
+            for index, start in enumerate(starts):
+                piece = text[start:start + window]
+                sequence = encode(piece + "N" * (window - len(piece)))
+                # Encode the window and genomic position in the probability.
+                splice = np.zeros((window, 3), dtype=np.float32)
+                start_stop = np.zeros((window, 3), dtype=np.float32)
+                splice[:, 1] = splice[:, 2] = start_stop[:, 1] = start_stop[:, 2] = (
+                    index * 10_000 + start + np.arange(window)
+                )
+                left, right = keep_bounds(index, len(starts), window, stride)
+                writer.add(start, sequence, splice, start_stop, left, right)
+                for position in range(start + left, min(start + right, length)):
+                    expected.setdefault(position, index * 10_000 + position)
+            fasta.close()
+            writer.finish({"schema": "test"})
+
+            genome = masks(encode(text))
+            for name, size in (("donor", 2), ("acceptor", 2), ("start", 3), ("stop", 3)):
+                positions = np.load(output / f"{name}_positions0.npy")
+                scores = np.load(output / f"{name}_scores.npy")
+                truth = np.flatnonzero(genome[name][:length - size + 1])
+                np.testing.assert_array_equal(positions, truth)
+                np.testing.assert_array_equal(
+                    scores, [expected[int(position)] for position in positions]
+                )
+            self.assertTrue((output / ".complete.json").is_file())
 
 if __name__ == "__main__":
     unittest.main()
