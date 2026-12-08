@@ -13,7 +13,7 @@ import pysam
 import torch
 
 from .model import model_from_checkpoint
-from .score_chromosome import encode, keep_bounds
+from .score_chromosome import add_precision_argument, check_complete_precision, encode, forward_precision, keep_bounds
 
 
 def main():
@@ -35,6 +35,7 @@ def main():
         "--vector-calibration-json", type=Path, default=None,
         help="JSON containing classwise vector_scale and vector_bias",
     )
+    add_precision_argument(parser)
     args = parser.parse_args()
 
     class_order = ["non_CDS", "frame_0", "frame_1", "frame_2"]
@@ -64,7 +65,7 @@ def main():
         parser.error("temperature must be positive")
 
     sentinel = args.output_dir / ".complete.json"
-    if sentinel.is_file():
+    if check_complete_precision(args.output_dir, args.precision):
         print(f"already complete: {args.output_dir}", flush=True)
         return
     if not torch.cuda.is_available():
@@ -124,7 +125,8 @@ def main():
                 ).upper()
                 encoded.append(encode(text + "N" * (window - len(text))))
             sequence = torch.from_numpy(np.stack(encoded)).long().to(device)
-            outputs = model(sequence, return_joint_frame=True)
+            with forward_precision(args.precision):
+                outputs = model(sequence, return_joint_frame=True)
             raw_logits = outputs[2].float()
             if vector_scale_tensor is not None:
                 calibrated_logits = (
@@ -170,6 +172,7 @@ def main():
     if saved_logits is not None:
         saved_logits.flush()
     metadata = {
+        "precision": args.precision,
         "schema": "joint_frame_probabilities_v1",
         "checkpoint": str(args.checkpoint.resolve()),
         "checkpoint_epoch": int(checkpoint["epoch"]),
