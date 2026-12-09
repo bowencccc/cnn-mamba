@@ -41,6 +41,8 @@ external.
 - `evidence_source_comparison_v1/`: report-ready Drosophila-versus-Coleoptera
   evidence PR--Sn curves, EviAnn operating points, four-state metrics and
   strict locus comparison.
+- Dmel Coleoptera 1 kb per-isoform checkpoint averaging (5 seeds x LR 3e-4,
+  1.5e-4, 1e-4; chrX in training, scored on chrX+). See the section below.
 - `viterbi_current_best/`: explicitly promoted Human Rodentia and Dmel
   Coleoptera checkpoints/metrics used by downstream structured decoders.
 
@@ -89,3 +91,43 @@ locus results are UniAnn Sn 46.4, Pr 42.1, F1 44.146 and EviAnn+UniAnn Sn 90.7,
 Pr 68.8, F1 78.247. EviAnn-only is Sn 88.8, Pr 73.8, F1 80.608. This is a
 deployment diagnostic rather than held-out evaluation, and augmentation does
 not improve Human locus F1.
+
+## Dmel 1 kb checkpoint averaging (Dec 2026)
+
+Seeds 42-46 of the per-isoform fixed-15 sweeps
+(`coleoptera_w1_seed_sweep_fixed15_perisoform{,_lr1p5e4,_lr1e4}_v1`) at peak LR
+3e-4, 1.5e-4 and 1e-4. `b` is each seed's selected (best) epoch. Every averaged
+model is scored on chrX+ (EviAnn+UniAnn and UniAnn-only strict locus F1).
+
+| Directory | What it holds |
+|---|---|
+| `coleoptera_w1_gap_selection_perisoform_lr1p5e4_v1/`, `..._lr1e4_v1/` | per-epoch chrX+ evaluation of every seed (the epoch pool) |
+| `coleoptera_w1_checkpoint_average_perisoform_v1/` | weight averaging over fixed windows around `b` (pm1, pm2, fwd2) |
+| `coleoptera_w1_checkpoint_average_strategies_v1/` | 4-epoch windows (w4f, w4b), even/odd parity, val-loss top-2/3 (vl2, vl3); `summary.tsv`, `paired.tsv`, `seed_ensembles.tsv` |
+| `coleoptera_w1_checkpoint_average_topk_v1/` | top-k epochs by validation mean AP (ap2-ap4) and val-loss top-4 (vl4); `figures/averaging_table.{png,pdf,tsv}` is the combined table of all strategies |
+| `coleoptera_w1_prediction_average_perisoform_v1/` | probability averaging (within seed b+/-1 and 5-seed ensembles) |
+| `coleoptera_w1_logit_average_perisoform_v1/` | pre-softmax logit averaging (within seed and 5-seed ensembles) |
+
+UniAnn-only F1, mean +/- SD over 5 seeds (single checkpoint `b`: 75.79, 76.11,
+75.70 at 3e-4, 1.5e-4, 1e-4):
+
+| Strategy | 3e-4 | 1.5e-4 | 1e-4 |
+|---|---|---|---|
+| weight avg b-1..b+1 (pm1) | 78.88 +/- 0.77 | 77.77 +/- 0.86 | 77.36 +/- 0.94 |
+| weight avg b-2..b+2 (pm2) | 78.89 +/- 0.95 | 78.30 +/- 1.38 | 77.91 +/- 1.10 |
+| top-3 val-AP epochs (ap3) | 78.80 +/- 0.59 | 78.60 +/- 0.64 | 78.28 +/- 0.68 |
+| top-4 val-AP epochs (ap4) | 78.68 +/- 0.67 | 78.66 +/- 0.85 | 78.17 +/- 0.53 |
+| top-4 val-loss epochs (vl4) | 78.81 | 78.45 | 75.88 |
+| probability avg b+/-1 | 78.03 +/- 1.16 | 77.65 +/- 1.09 | 76.07 +/- 1.64 |
+| logit avg b+/-1 | 77.52 +/- 1.12 | 76.82 +/- 1.16 | 74.37 +/- 2.06 |
+| 5-seed logit ensemble of weight-avg b+/-1 | 80.94 | 79.77 | 79.97 |
+
+- Weight averaging beats averaging outputs (probabilities or logits) of the
+  same epochs at every LR.
+- Top-3/top-4 by validation AP is the most consistent per-seed choice: equal to
+  the fixed windows at 3e-4 and 0.3-0.9 F1 better than them at the lower LRs.
+  Top-2 is always weaker.
+- Val-loss selection is unreliable: vl4 at 1e-4 picked epochs 2, 3, 6, 7 for
+  seed 46 (UniAnn 68.2).
+- 3e-4 gives the highest means. The SD differences between LRs (about 0.5 vs
+  0.7) are within the sampling error of an SD from 5 seeds.

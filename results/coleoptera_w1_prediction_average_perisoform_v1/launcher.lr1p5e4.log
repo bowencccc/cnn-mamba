@@ -1,0 +1,105 @@
+[2026-11-24T06:30:49-05:00] scoring lr 1e-4 epochs b-1..b+1
+[2026-11-24T06:30:49-05:00] gap selection evaluation complete
+[2026-11-24T06:30:49-05:00] scoring lr 1.5e-4 epochs b-1..b+1
+[2026-11-24T06:30:49-05:00] seed42/epoch003: vector scaling (3L validation windows)
+[2026-11-24T06:33:39-05:00] seed42/epoch003 chrX: site scores
+[2026-11-24T06:37:36-05:00] seed42/epoch003 chrX: joint-frame scores
+[2026-11-24T06:46:02-05:00] seed42/epoch003 chrX: UniAnn (background)
+[2026-11-24T06:46:02-05:00] seed42/epoch004: vector scaling (3L validation windows)
+[2026-11-24T06:49:13-05:00] seed42/epoch004 chrX: site scores
+[2026-11-24T06:53:41-05:00] seed42/epoch004 chrX: joint-frame scores
+[2026-11-24T06:55:41-05:00] seed42/epoch003 chrX: UniAnn done
+[2026-11-24T07:03:03-05:00] seed42/epoch004 chrX: UniAnn (background)
+[2026-11-24T07:03:03-05:00] seed42/epoch005: vector scaling (3L validation windows)
+[2026-11-24T07:06:24-05:00] seed42/epoch005 chrX: site scores
+[2026-11-24T07:10:58-05:00] seed42/epoch005 chrX: joint-frame scores
+[2026-11-24T07:12:56-05:00] seed42/epoch004 chrX: UniAnn done
+[2026-11-24T07:20:05-05:00] seed42/epoch005 chrX: UniAnn (background)
+[2026-11-24T07:20:05-05:00] seed43/epoch005: vector scaling (3L validation windows)
+[2026-11-24T07:23:26-05:00] seed43/epoch005 chrX: site scores
+[2026-11-24T07:27:59-05:00] seed43/epoch005 chrX: joint-frame scores
+[2026-11-24T07:29:42-05:00] seed42/epoch005 chrX: UniAnn done
+[2026-11-24T07:36:42-05:00] seed43/epoch005 chrX: UniAnn (background)
+[2026-11-24T07:36:42-05:00] seed43/epoch006: vector scaling (3L validation windows)
+[2026-11-24T07:40:01-05:00] seed43/epoch006 chrX: site scores
+[2026-11-24T07:44:40-05:00] seed43/epoch006 chrX: joint-frame scores
+[2026-11-24T07:46:21-05:00] seed43/epoch005 chrX: UniAnn done
+[2026-11-24T07:53:15-05:00] seed43/epoch006 chrX: UniAnn (background)
+[2026-11-24T07:53:15-05:00] seed43/epoch007: vector scaling (3L validation windows)
+[2026-11-24T07:56:38-05:00] seed43/epoch007 chrX: site scores
+[2026-11-24T08:01:08-05:00] seed43/epoch007 chrX: joint-frame scores
+[2026-11-24T08:02:59-05:00] seed43/epoch006 chrX: UniAnn done
+[2026-11-24T08:09:33-05:00] seed43/epoch007 chrX: UniAnn (background)
+[2026-11-24T08:09:33-05:00] seed44/epoch006: vector scaling (3L validation windows)
+[2026-11-24T08:12:59-05:00] seed44/epoch006 chrX: site scores
+[2026-11-24T08:17:40-05:00] seed44/epoch006 chrX: joint-frame scores
+[2026-11-24T08:18:56-05:00] seed43/epoch007 chrX: UniAnn done
+[2026-11-24T08:26:35-05:00] seed44/epoch006 chrX: UniAnn (background)
+[2026-11-24T08:26:35-05:00] seed44/epoch007: vector scaling (3L validation windows)
+[2026-11-24T08:29:57-05:00] seed44/epoch007 chrX: site scores
+[2026-11-24T08:34:27-05:00] seed44/epoch007 chrX: joint-frame scores
+[2026-11-24T08:35:51-05:00] seed44/epoch006 chrX: UniAnn done
+[2026-11-24T08:42:58-05:00] seed44/epoch007 chrX: UniAnn (background)
+[2026-11-24T08:42:58-05:00] seed44/epoch008: vector scaling (3L validation windows)
+[2026-11-24T08:46:33-05:00] seed44/epoch008 chrX: site scores
+[2026-11-24T08:51:10-05:00] seed44/epoch008 chrX: joint-frame scores
+[2026-11-24T08:52:21-05:00] seed44/epoch007 chrX: UniAnn done
+[2026-11-24T08:59:56-05:00] seed44/epoch008 chrX: UniAnn (background)
+[2026-11-24T08:59:56-05:00] seed45/epoch005: vector scaling (3L validation windows)
+[2026-11-24T09:03:24-05:00] seed45/epoch005 chrX: site scores
+[2026-11-24T09:08:02-05:00] seed45/epoch005 chrX: joint-frame scores
+[2026-11-24T09:09:30-05:00] seed44/epoch008 chrX: UniAnn done
+[2026-11-24T09:17:02-05:00] seed45/epoch005 chrX: UniAnn (background)
+[2026-11-24T09:17:02-05:00] seed45/epoch006: vector scaling (3L validation windows)
+[2026-11-24T09:20:22-05:00] seed45/epoch006 chrX: site scores
+[2026-11-24T09:24:52-05:00] seed45/epoch006 chrX: joint-frame scores
+[2026-11-24T09:26:16-05:00] seed45/epoch005 chrX: UniAnn done
+[2026-11-24T09:33:42-05:00] seed45/epoch006 chrX: UniAnn (background)
+[2026-11-24T09:33:42-05:00] seed45/epoch007: vector scaling (3L validation windows)
+[2026-11-24T09:37:02-05:00] seed45/epoch007 chrX: site scores
+[2026-11-24T09:41:37-05:00] seed45/epoch007 chrX: joint-frame scores
+[2026-11-24T09:43:45-05:00] seed45/epoch006 chrX: UniAnn done
+[2026-11-24T09:49:00-05:00] seed45/epoch007 chrX: UniAnn (background)
+[2026-11-24T09:49:00-05:00] seed46/epoch005: vector scaling (3L validation windows)
+[2026-11-24T09:51:47-05:00] seed46/epoch005 chrX: site scores
+[2026-11-24T09:55:50-05:00] seed46/epoch005 chrX: joint-frame scores
+[2026-11-24T09:55:57-05:00] seed45/epoch007 chrX: UniAnn done
+[2026-11-24T10:03:54-05:00] seed46/epoch005 chrX: UniAnn (background)
+[2026-11-24T10:03:54-05:00] seed46/epoch006: vector scaling (3L validation windows)
+[2026-11-24T10:06:39-05:00] seed46/epoch006 chrX: site scores
+[2026-11-24T10:11:09-05:00] seed46/epoch006 chrX: joint-frame scores
+[2026-11-24T10:11:52-05:00] seed46/epoch005 chrX: UniAnn done
+[2026-11-24T10:20:11-05:00] seed46/epoch006 chrX: UniAnn (background)
+[2026-11-24T10:20:11-05:00] seed46/epoch007: vector scaling (3L validation windows)
+[2026-11-24T10:23:25-05:00] seed46/epoch007 chrX: site scores
+[2026-11-24T10:27:55-05:00] seed46/epoch007 chrX: joint-frame scores
+[2026-11-24T10:29:45-05:00] seed46/epoch006 chrX: UniAnn done
+[2026-11-24T10:37:03-05:00] seed46/epoch007 chrX: UniAnn (background)
+[2026-11-24T10:45:33-05:00] seed46/epoch007 chrX: UniAnn done
+[2026-11-24T10:45:33-05:00] gap selection evaluation complete
+[2026-11-24T10:45:33-05:00] 24 ensembles listed in results/coleoptera_w1_prediction_average_perisoform_v1/ensembles.tsv
+[2026-11-24T10:45:33-05:00] 1.5e-4/seed42/epoch_pm1: averaging 3 predictions
+[2026-11-24T10:51:36-05:00] 1.5e-4/seed42/epoch_pm1: UniAnn (background)
+[2026-11-24T10:51:36-05:00] 1.5e-4/seed43/epoch_pm1: averaging 3 predictions
+[2026-11-24T10:57:28-05:00] 1.5e-4/seed43/epoch_pm1: UniAnn (background)
+[2026-11-24T10:57:28-05:00] 1.5e-4/seed44/epoch_pm1: averaging 3 predictions
+[2026-11-24T11:00:48-05:00] 1.5e-4/seed42/epoch_pm1: UniAnn done
+[2026-11-24T11:04:23-05:00] 1.5e-4/seed44/epoch_pm1: UniAnn (background)
+[2026-11-24T11:04:23-05:00] 1.5e-4/seed45/epoch_pm1: averaging 3 predictions
+[2026-11-24T11:06:47-05:00] 1.5e-4/seed43/epoch_pm1: UniAnn done
+[2026-11-24T11:10:40-05:00] 1.5e-4/seed45/epoch_pm1: UniAnn (background)
+[2026-11-24T11:10:40-05:00] 1.5e-4/seed46/epoch_pm1: averaging 3 predictions
+[2026-11-24T11:13:36-05:00] 1.5e-4/seed44/epoch_pm1: UniAnn done
+[2026-11-24T11:17:00-05:00] 1.5e-4/seed46/epoch_pm1: UniAnn (background)
+[2026-11-24T11:17:00-05:00] 1.5e-4/seeds_single: averaging 5 predictions
+[2026-11-24T11:20:07-05:00] 1.5e-4/seed45/epoch_pm1: UniAnn done
+[2026-11-24T11:23:18-05:00] 1.5e-4/seeds_single: UniAnn (background)
+[2026-11-24T11:23:18-05:00] 1.5e-4/seeds_weight_pm1: averaging 5 predictions
+[2026-11-24T11:26:23-05:00] 1.5e-4/seed46/epoch_pm1: UniAnn done
+[2026-11-24T11:29:42-05:00] 1.5e-4/seeds_weight_pm1: UniAnn (background)
+[2026-11-24T11:29:42-05:00] 1.5e-4/seeds_epoch_pm1: averaging 15 predictions
+[2026-11-24T11:32:52-05:00] 1.5e-4/seeds_single: UniAnn done
+[2026-11-24T11:35:46-05:00] 1.5e-4/seeds_epoch_pm1: UniAnn (background)
+[2026-11-24T11:39:14-05:00] 1.5e-4/seeds_weight_pm1: UniAnn done
+[2026-11-24T11:44:51-05:00] 1.5e-4/seeds_epoch_pm1: UniAnn done
+[2026-11-24T11:44:51-05:00] prediction averaging evaluation complete

@@ -1,0 +1,516 @@
+{
+  "schema": "joint_frame_temperature_scaling_v1",
+  "method": "single scalar temperature fitted on held-out validation logits",
+  "checkpoint": "/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed43/chrxtrain/w1/last_model.pt",
+  "checkpoint_epoch": 15,
+  "data_root": "/zfs/bchen103/cnn-mamba/data/processed/coleoptera_eviann_w1_perisoform_v1/w1",
+  "split": "val",
+  "class_order": [
+    "non_CDS",
+    "frame_0",
+    "frame_1",
+    "frame_2"
+  ],
+  "window_size": 1000,
+  "stride": 500,
+  "owned_center": [
+    250,
+    750
+  ],
+  "seed": 42,
+  "samples_per_window": 32,
+  "sampled_bases": 1064899,
+  "sampled_coding_bases": 220345,
+  "sampled_noncoding_bases": 844554,
+  "temperature": 1.6384414421534392,
+  "applied_objective": "empirical_nll",
+  "diagnostic_group_balanced_temperature": 1.7211469917388231,
+  "joint_noncoding_weight": 0.1,
+  "temperature_bounds": [
+    0.05,
+    100.0
+  ],
+  "argmax_changes": 0,
+  "collection": {
+    "valid_owned_bases_seen": 16639192,
+    "coding_owned_bases_seen": 3447747,
+    "inference_seconds": 71.57637596130371
+  },
+  "before": {
+    "temperature": 1.0,
+    "samples": 1064899,
+    "coding_samples": 220345,
+    "noncoding_samples": 844554,
+    "accuracy": 0.9805511832237244,
+    "nll": 0.08832097053527832,
+    "group_balanced_nll": 0.2749273478984833,
+    "brier": 0.03352564573287964,
+    "ece": 0.012494117021560669,
+    "mean_max_probability": 0.9930309057235718,
+    "median_max_probability": 0.9999719858169556,
+    "mean_entropy": 0.020454050973057747,
+    "fraction_max_ge_0.90": 0.9806225895881653,
+    "fraction_max_ge_0.99": 0.9393473267555237,
+    "fraction_max_ge_0.999": 0.8063591122627258,
+    "reliability_bins": [
+      {
+        "lower": 0.0,
+        "upper": 0.05000000074505806,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.05000000074505806,
+        "upper": 0.10000000149011612,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.10000000149011612,
+        "upper": 0.15000000596046448,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.15000000596046448,
+        "upper": 0.20000000298023224,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.20000000298023224,
+        "upper": 0.25,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.25,
+        "upper": 0.30000001192092896,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.30000001192092896,
+        "upper": 0.3499999940395355,
+        "count": 7,
+        "mean_confidence": 0.33229032158851624,
+        "accuracy": 0.2857142984867096
+      },
+      {
+        "lower": 0.3499999940395355,
+        "upper": 0.4000000059604645,
+        "count": 43,
+        "mean_confidence": 0.37758809328079224,
+        "accuracy": 0.39534884691238403
+      },
+      {
+        "lower": 0.4000000059604645,
+        "upper": 0.45000001788139343,
+        "count": 103,
+        "mean_confidence": 0.4281916618347168,
+        "accuracy": 0.49514561891555786
+      },
+      {
+        "lower": 0.45000001788139343,
+        "upper": 0.5,
+        "count": 218,
+        "mean_confidence": 0.4813224971294403,
+        "accuracy": 0.4220183491706848
+      },
+      {
+        "lower": 0.5,
+        "upper": 0.5499999523162842,
+        "count": 1737,
+        "mean_confidence": 0.5246496200561523,
+        "accuracy": 0.5146805047988892
+      },
+      {
+        "lower": 0.5499999523162842,
+        "upper": 0.6000000238418579,
+        "count": 1649,
+        "mean_confidence": 0.5754160284996033,
+        "accuracy": 0.5330503582954407
+      },
+      {
+        "lower": 0.6000000238418579,
+        "upper": 0.6499999761581421,
+        "count": 1881,
+        "mean_confidence": 0.6249372959136963,
+        "accuracy": 0.5736310482025146
+      },
+      {
+        "lower": 0.6499999761581421,
+        "upper": 0.699999988079071,
+        "count": 1968,
+        "mean_confidence": 0.6756038069725037,
+        "accuracy": 0.5990853905677795
+      },
+      {
+        "lower": 0.699999988079071,
+        "upper": 0.75,
+        "count": 2201,
+        "mean_confidence": 0.7259858846664429,
+        "accuracy": 0.5942753553390503
+      },
+      {
+        "lower": 0.75,
+        "upper": 0.800000011920929,
+        "count": 2736,
+        "mean_confidence": 0.7759851217269897,
+        "accuracy": 0.6553362607955933
+      },
+      {
+        "lower": 0.800000011920929,
+        "upper": 0.8500000238418579,
+        "count": 3323,
+        "mean_confidence": 0.8257209062576294,
+        "accuracy": 0.7044839262962341
+      },
+      {
+        "lower": 0.8500000238418579,
+        "upper": 0.8999999761581421,
+        "count": 4769,
+        "mean_confidence": 0.8767390251159668,
+        "accuracy": 0.7408261895179749
+      },
+      {
+        "lower": 0.8999999761581421,
+        "upper": 0.949999988079071,
+        "count": 9126,
+        "mean_confidence": 0.9287203550338745,
+        "accuracy": 0.7937760353088379
+      },
+      {
+        "lower": 0.949999988079071,
+        "upper": 1.0,
+        "count": 1035138,
+        "mean_confidence": 0.9987298846244812,
+        "accuracy": 0.9890236854553223
+      }
+    ]
+  },
+  "after": {
+    "temperature": 1.6384414421534392,
+    "samples": 1064899,
+    "coding_samples": 220345,
+    "noncoding_samples": 844554,
+    "accuracy": 0.9805511832237244,
+    "nll": 0.06972702592611313,
+    "group_balanced_nll": 0.21508894860744476,
+    "brier": 0.03215513378381729,
+    "ece": 0.0010861572809517384,
+    "mean_max_probability": 0.9815078973770142,
+    "median_max_probability": 0.9975099563598633,
+    "mean_entropy": 0.06965630501508713,
+    "fraction_max_ge_0.90": 0.9593745470046997,
+    "fraction_max_ge_0.99": 0.7544705867767334,
+    "fraction_max_ge_0.999": 0.0,
+    "reliability_bins": [
+      {
+        "lower": 0.0,
+        "upper": 0.05000000074505806,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.05000000074505806,
+        "upper": 0.10000000149011612,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.10000000149011612,
+        "upper": 0.15000000596046448,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.15000000596046448,
+        "upper": 0.20000000298023224,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.20000000298023224,
+        "upper": 0.25,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.25,
+        "upper": 0.30000001192092896,
+        "count": 2,
+        "mean_confidence": 0.2869247794151306,
+        "accuracy": 0.5
+      },
+      {
+        "lower": 0.30000001192092896,
+        "upper": 0.3499999940395355,
+        "count": 30,
+        "mean_confidence": 0.33288222551345825,
+        "accuracy": 0.30000001192092896
+      },
+      {
+        "lower": 0.3499999940395355,
+        "upper": 0.4000000059604645,
+        "count": 145,
+        "mean_confidence": 0.37916678190231323,
+        "accuracy": 0.5034482479095459
+      },
+      {
+        "lower": 0.4000000059604645,
+        "upper": 0.45000001788139343,
+        "count": 269,
+        "mean_confidence": 0.4282372295856476,
+        "accuracy": 0.41263940930366516
+      },
+      {
+        "lower": 0.45000001788139343,
+        "upper": 0.5,
+        "count": 779,
+        "mean_confidence": 0.48249104619026184,
+        "accuracy": 0.4878048896789551
+      },
+      {
+        "lower": 0.5,
+        "upper": 0.5499999523162842,
+        "count": 2789,
+        "mean_confidence": 0.524787962436676,
+        "accuracy": 0.5396199226379395
+      },
+      {
+        "lower": 0.5499999523162842,
+        "upper": 0.6000000238418579,
+        "count": 2966,
+        "mean_confidence": 0.5751903653144836,
+        "accuracy": 0.5768712162971497
+      },
+      {
+        "lower": 0.6000000238418579,
+        "upper": 0.6499999761581421,
+        "count": 3102,
+        "mean_confidence": 0.6254705190658569,
+        "accuracy": 0.5973565578460693
+      },
+      {
+        "lower": 0.6499999761581421,
+        "upper": 0.699999988079071,
+        "count": 3614,
+        "mean_confidence": 0.6759148836135864,
+        "accuracy": 0.6740453839302063
+      },
+      {
+        "lower": 0.699999988079071,
+        "upper": 0.75,
+        "count": 4111,
+        "mean_confidence": 0.725419282913208,
+        "accuracy": 0.7217221856117249
+      },
+      {
+        "lower": 0.75,
+        "upper": 0.800000011920929,
+        "count": 5111,
+        "mean_confidence": 0.7762932181358337,
+        "accuracy": 0.7638427019119263
+      },
+      {
+        "lower": 0.800000011920929,
+        "upper": 0.8500000238418579,
+        "count": 7470,
+        "mean_confidence": 0.826829731464386,
+        "accuracy": 0.8041499257087708
+      },
+      {
+        "lower": 0.8500000238418579,
+        "upper": 0.8999999761581421,
+        "count": 12874,
+        "mean_confidence": 0.8777104020118713,
+        "accuracy": 0.8660866618156433
+      },
+      {
+        "lower": 0.8999999761581421,
+        "upper": 0.949999988079071,
+        "count": 35692,
+        "mean_confidence": 0.930594265460968,
+        "accuracy": 0.9256415963172913
+      },
+      {
+        "lower": 0.949999988079071,
+        "upper": 1.0,
+        "count": 985945,
+        "mean_confidence": 0.9934194087982178,
+        "accuracy": 0.9929996132850647
+      }
+    ]
+  },
+  "group_balanced_diagnostic": {
+    "temperature": 1.7211469917388231,
+    "samples": 1064899,
+    "coding_samples": 220345,
+    "noncoding_samples": 844554,
+    "accuracy": 0.9805511832237244,
+    "nll": 0.06997843086719513,
+    "group_balanced_nll": 0.21452072262763977,
+    "brier": 0.032141465693712234,
+    "ece": 0.0016729573253542185,
+    "mean_max_probability": 0.9791039824485779,
+    "median_max_probability": 0.9965081810951233,
+    "mean_entropy": 0.08045464754104614,
+    "fraction_max_ge_0.90": 0.9551159143447876,
+    "fraction_max_ge_0.99": 0.7349391579627991,
+    "fraction_max_ge_0.999": 0.0,
+    "reliability_bins": [
+      {
+        "lower": 0.0,
+        "upper": 0.05000000074505806,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.05000000074505806,
+        "upper": 0.10000000149011612,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.10000000149011612,
+        "upper": 0.15000000596046448,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.15000000596046448,
+        "upper": 0.20000000298023224,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.20000000298023224,
+        "upper": 0.25,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.25,
+        "upper": 0.30000001192092896,
+        "count": 3,
+        "mean_confidence": 0.28971850872039795,
+        "accuracy": 0.6666666865348816
+      },
+      {
+        "lower": 0.30000001192092896,
+        "upper": 0.3499999940395355,
+        "count": 34,
+        "mean_confidence": 0.33334681391716003,
+        "accuracy": 0.3235294222831726
+      },
+      {
+        "lower": 0.3499999940395355,
+        "upper": 0.4000000059604645,
+        "count": 156,
+        "mean_confidence": 0.37806257605552673,
+        "accuracy": 0.5064102411270142
+      },
+      {
+        "lower": 0.4000000059604645,
+        "upper": 0.45000001788139343,
+        "count": 303,
+        "mean_confidence": 0.42747199535369873,
+        "accuracy": 0.4191419184207916
+      },
+      {
+        "lower": 0.45000001788139343,
+        "upper": 0.5,
+        "count": 875,
+        "mean_confidence": 0.482133150100708,
+        "accuracy": 0.486857146024704
+      },
+      {
+        "lower": 0.5,
+        "upper": 0.5499999523162842,
+        "count": 2949,
+        "mean_confidence": 0.5245965123176575,
+        "accuracy": 0.5432350039482117
+      },
+      {
+        "lower": 0.5499999523162842,
+        "upper": 0.6000000238418579,
+        "count": 3148,
+        "mean_confidence": 0.5750475525856018,
+        "accuracy": 0.5781448483467102
+      },
+      {
+        "lower": 0.6000000238418579,
+        "upper": 0.6499999761581421,
+        "count": 3281,
+        "mean_confidence": 0.6256123781204224,
+        "accuracy": 0.6150563955307007
+      },
+      {
+        "lower": 0.6499999761581421,
+        "upper": 0.699999988079071,
+        "count": 3891,
+        "mean_confidence": 0.6757328510284424,
+        "accuracy": 0.6838858723640442
+      },
+      {
+        "lower": 0.699999988079071,
+        "upper": 0.75,
+        "count": 4366,
+        "mean_confidence": 0.7257348895072937,
+        "accuracy": 0.7366009950637817
+      },
+      {
+        "lower": 0.75,
+        "upper": 0.800000011920929,
+        "count": 5636,
+        "mean_confidence": 0.7766001224517822,
+        "accuracy": 0.7712916731834412
+      },
+      {
+        "lower": 0.800000011920929,
+        "upper": 0.8500000238418579,
+        "count": 8412,
+        "mean_confidence": 0.8271293044090271,
+        "accuracy": 0.8208511471748352
+      },
+      {
+        "lower": 0.8500000238418579,
+        "upper": 0.8999999761581421,
+        "count": 14743,
+        "mean_confidence": 0.8781737089157104,
+        "accuracy": 0.881299614906311
+      },
+      {
+        "lower": 0.8999999761581421,
+        "upper": 0.949999988079071,
+        "count": 43730,
+        "mean_confidence": 0.930881142616272,
+        "accuracy": 0.9355133771896362
+      },
+      {
+        "lower": 0.949999988079071,
+        "upper": 1.0,
+        "count": 973372,
+        "mean_confidence": 0.9922491312026978,
+        "accuracy": 0.9935266375541687
+      }
+    ]
+  }
+}

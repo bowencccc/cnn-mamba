@@ -1,0 +1,22 @@
+batches=500/521 sampled=1,023,745
+batches=521/521 sampled=1,064,899
+{
+  "temperature": 1.064131952417184,
+  "diagnostic_group_balanced_temperature": 1.0024856444931634,
+  "before": {
+    "nll": 0.10065199434757233,
+    "brier": 0.05109373852610588,
+    "ece": 0.006391366943717003,
+    "mean_max_probability": 0.9741783142089844,
+    "fraction_max_ge_0.99": 0.7752969861030579
+  },
+  "after": {
+    "nll": 0.10018959641456604,
+    "brier": 0.050976671278476715,
+    "ece": 0.004497249610722065,
+    "mean_max_probability": 0.9708073139190674,
+    "fraction_max_ge_0.99": 0.7256669402122498
+  },
+  "argmax_changes": 0,
+  "output": "artifacts/joint_frame_predictions/coleoptera_w1_checkpoint_average_perisoform_v1/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed45/pm1/calibration/temperature.json"
+}

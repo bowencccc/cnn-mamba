@@ -1,0 +1,51 @@
+{
+  "schema": "joint_frame_vector_scaling_v1",
+  "method": "classwise positive scale and centered bias fitted by empirical multiclass NLL",
+  "checkpoint": "/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed43/chrxtrain/w1/checkpoint_averages/avg_epoch04_08.pt",
+  "checkpoint_epoch": 8,
+  "data_root": "/zfs/bchen103/cnn-mamba/data/processed/coleoptera_eviann_w1_perisoform_v1/w1",
+  "split": "val",
+  "class_order": [
+    "non_CDS",
+    "frame_0",
+    "frame_1",
+    "frame_2"
+  ],
+  "source_sample": "/zfs/bchen103/cnn-mamba/artifacts/joint_frame_predictions/coleoptera_w1_checkpoint_average_perisoform_v1/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed43/pm2/calibration/calibration_sample.npz",
+  "sampled_bases": 1064899,
+  "class_counts": {
+    "non_CDS": 844554,
+    "frame_0": 73633,
+    "frame_1": 73398,
+    "frame_2": 73314
+  },
+  "objective": "empirical_multiclass_nll",
+  "vector_scale": {
+    "non_CDS": 1.3741518509654178,
+    "frame_0": 1.0190989752548814,
+    "frame_1": 0.9756988705964359,
+    "frame_2": 0.9525553821187052
+  },
+  "vector_bias": {
+    "non_CDS": 1.9233730112071512,
+    "frame_0": -0.5869267457776031,
+    "frame_1": -0.7177100880411693,
+    "frame_2": -0.6187361773883787
+  },
+  "vector_regularization": 0.0001,
+  "before": {
+    "samples": 1064899,
+    "accuracy": 0.9592552908773508,
+    "nll": 0.12948418201954723,
+    "brier": 0.06509336939270985,
+    "mean_max_probability": 0.969094046906346
+  },
+  "after": {
+    "samples": 1064899,
+    "accuracy": 0.9825110174767748,
+    "nll": 0.05601884341853174,
+    "brier": 0.027362019878275783,
+    "mean_max_probability": 0.9824380424942788
+  },
+  "argmax_changes": 32775
+}
