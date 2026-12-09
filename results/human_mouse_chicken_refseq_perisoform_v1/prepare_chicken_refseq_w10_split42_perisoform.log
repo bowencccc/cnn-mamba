@@ -1,0 +1,86 @@
+chicken: 41 chromosomes; train=['chr1', 'chr3', 'chr4', 'chr5', 'chr6', 'chr10', 'chr11', 'chr12', 'chr13', 'chr14', 'chr17', 'chr19', 'chr20', 'chr21', 'chr22', 'chr23', 'chr24', 'chr25', 'chr26', 'chr27', 'chr28', 'chr29', 'chr30', 'chr31', 'chr32', 'chr33', 'chr34', 'chr35', 'chr36', 'chr37', 'chr38', 'chr39', 'chrW'] val=['chr2', 'chr7', 'chr8', 'chr9', 'chr15', 'chr16', 'chr18', 'chrZ']
+Parsing RefSeq annotation...
+Extracting canonical CDS sites...
+[train] chicken chr11: 3,941 windows at 2,758 positions (674 with >1 version)
+[train] chicken chr12: 4,749 windows at 3,349 positions (780 with >1 version)
+[train] chicken chr10: 5,209 windows at 3,505 positions (904 with >1 version)
+[train] chicken chr13: 3,801 windows at 2,714 positions (598 with >1 version)
+[train] chicken chr6: 7,705 windows at 5,546 positions (1,249 with >1 version)
+[train] chicken chr20: 3,181 windows at 2,098 positions (597 with >1 version)
+[train] chicken chrW: 970 windows at 834 positions (108 with >1 version)
+[train] chicken chr14: 4,428 windows at 2,869 positions (874 with >1 version)
+[train] chicken chr17: 3,189 windows at 1,956 positions (630 with >1 version)
+[train] chicken chr19: 3,349 windows at 2,108 positions (625 with >1 version)
+[train] chicken chr21: 2,395 windows at 1,406 positions (467 with >1 version)
+[train] chicken chr24: 1,842 windows at 1,096 positions (342 with >1 version)
+[train] chicken chr5: 12,347 windows at 8,773 positions (2,140 with >1 version)
+[train] chicken chr23: 1,862 windows at 1,050 positions (370 with >1 version)
+[train] chicken chr28: 2,099 windows at 1,118 positions (447 with >1 version)
+[train] chicken chr33: 485 windows at 463 positions (12 with >1 version)
+[train] chicken chr26: 2,129 windows at 1,151 positions (434 with >1 version)
+[train] chicken chr27: 1,993 windows at 1,188 positions (355 with >1 version)
+[train] chicken chr22: 1,314 windows at 774 positions (241 with >1 version)
+[train] chicken chr29: 164 windows at 112 positions (34 with >1 version)
+[train] chicken chr30: 356 windows at 195 positions (69 with >1 version)
+[train] chicken chr38: 269 windows at 186 positions (41 with >1 version)
+[train] chicken chr36: 134 windows at 81 positions (20 with >1 version)
+[train] chicken chr35: 247 windows at 116 positions (28 with >1 version)
+[train] chicken chr37: 42 windows at 32 positions (6 with >1 version)
+[train] chicken chr39: 90 windows at 48 positions (20 with >1 version)
+[train] chicken chr32: 44 windows at 25 positions (7 with >1 version)
+[train] chicken chr34: 1,160 windows at 697 positions (219 with >1 version)
+[train] chicken chr25: 1,504 windows at 719 positions (268 with >1 version)
+[train] chicken chr31: 1,396 windows at 635 positions (238 with >1 version)
+[train] chicken chr4: 15,830 windows at 11,363 positions (2,666 with >1 version)
+[train] chicken chr3: 18,370 windows at 13,877 positions (2,902 with >1 version)
+[train] chicken chr1: 31,836 windows at 24,115 positions (4,967 with >1 version)
+{
+  "train": {
+    "windows": 138430,
+    "reference_positive_positions": {
+      "donor": 417494,
+      "acceptor": 414483,
+      "start": 52870,
+      "stop": 47817
+    },
+    "by_chrom": {
+      "chr1": 31836,
+      "chr3": 18370,
+      "chr4": 15830,
+      "chr5": 12347,
+      "chr6": 7705,
+      "chr10": 5209,
+      "chr12": 4749,
+      "chr11": 3941,
+      "chr13": 3801,
+      "chr14": 4428,
+      "chr20": 3181,
+      "chr17": 3189,
+      "chr19": 3349,
+      "chrW": 970,
+      "chr21": 2395,
+      "chr24": 1842,
+      "chr23": 1862,
+      "chr28": 2099,
+      "chr26": 2129,
+      "chr27": 1993,
+      "chr22": 1314,
+      "chr33": 485,
+      "chr34": 1160,
+      "chr25": 1504,
+      "chr31": 1396,
+      "chr30": 356,
+      "chr29": 164,
+      "chr38": 269,
+      "chr35": 247,
+      "chr36": 134,
+      "chr39": 90,
+      "chr37": 42,
+      "chr32": 44
+    },
+    "positions": 96957,
+    "multi_label_positions": 23332,
+    "transcript_windows_before_dedup": 598599
+  }
+}
+Finished in 9.6 min: /zfs/bchen103/processed/chicken_refseq_w10_split42_perisoform

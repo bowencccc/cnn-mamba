@@ -1,0 +1,110 @@
+chicken: 41 chromosomes; train=['chr1', 'chr3', 'chr4', 'chr5', 'chr6', 'chr10', 'chr11', 'chr12', 'chr13', 'chr14', 'chr17', 'chr19', 'chr20', 'chr21', 'chr22', 'chr23', 'chr24', 'chr25', 'chr26', 'chr27', 'chr28', 'chr29', 'chr30', 'chr31', 'chr32', 'chr33', 'chr34', 'chr35', 'chr36', 'chr37', 'chr38', 'chr39', 'chrW'] val=['chr2', 'chr7', 'chr8', 'chr9', 'chr15', 'chr16', 'chr18', 'chrZ']
+Parsing RefSeq annotation...
+Extracting canonical CDS sites...
+[train] chicken chr11: 2,758 windows
+[train] chicken chr12: 3,349 windows
+[train] chicken chr10: 3,505 windows
+[train] chicken chr6: 5,546 windows
+[train] chicken chr13: 2,714 windows
+[train] chicken chr17: 1,956 windows
+[train] chicken chr14: 2,869 windows
+[train] chicken chr19: 2,108 windows
+[train] chicken chr22: 774 windows
+[train] chicken chr21: 1,406 windows
+[train] chicken chr20: 2,098 windows
+[train] chicken chr25: 719 windows
+[train] chicken chr23: 1,050 windows
+[train] chicken chr24: 1,096 windows
+[train] chicken chr29: 112 windows
+[train] chicken chr30: 195 windows
+[train] chicken chr26: 1,151 windows
+[train] chicken chr32: 25 windows
+[train] chicken chr5: 8,773 windows
+[train] chicken chr31: 635 windows
+[train] chicken chr33: 463 windows
+[train] chicken chr27: 1,188 windows
+[train] chicken chr37: 32 windows
+[train] chicken chr36: 81 windows
+[train] chicken chr28: 1,118 windows
+[train] chicken chr35: 116 windows
+[train] chicken chr39: 48 windows
+[train] chicken chr34: 697 windows
+[train] chicken chr38: 186 windows
+[train] chicken chrW: 834 windows
+[train] chicken chr4: 11,363 windows
+[val] chicken chr16: 476 windows
+[val] chicken chr15: 2,318 windows
+[val] chicken chr9: 3,513 windows
+[val] chicken chr18: 1,838 windows
+[val] chicken chr8: 4,557 windows
+[train] chicken chr3: 13,877 windows
+[val] chicken chr7: 5,492 windows
+[val] chicken chrZ: 8,786 windows
+[train] chicken chr1: 24,115 windows
+[val] chicken chr2: 17,739 windows
+{
+  "train": {
+    "windows": 96957,
+    "reference_positive_positions": {
+      "donor": 237781,
+      "acceptor": 238102,
+      "start": 37535,
+      "stop": 30943
+    },
+    "by_chrom": {
+      "chr1": 24115,
+      "chr3": 13877,
+      "chr4": 11363,
+      "chr5": 8773,
+      "chr6": 5546,
+      "chr10": 3505,
+      "chr11": 2758,
+      "chr12": 3349,
+      "chr13": 2714,
+      "chr14": 2869,
+      "chr17": 1956,
+      "chr19": 2108,
+      "chr20": 2098,
+      "chr21": 1406,
+      "chr22": 774,
+      "chr23": 1050,
+      "chr24": 1096,
+      "chr25": 719,
+      "chr26": 1151,
+      "chr27": 1188,
+      "chr28": 1118,
+      "chr29": 112,
+      "chr30": 195,
+      "chr31": 635,
+      "chr32": 25,
+      "chr33": 463,
+      "chr34": 697,
+      "chr35": 116,
+      "chr36": 81,
+      "chr37": 32,
+      "chr38": 186,
+      "chr39": 48,
+      "chrW": 834
+    }
+  },
+  "val": {
+    "windows": 44719,
+    "reference_positive_positions": {
+      "donor": 99559,
+      "acceptor": 99374,
+      "start": 15098,
+      "stop": 12076
+    },
+    "by_chrom": {
+      "chr2": 17739,
+      "chr7": 5492,
+      "chr8": 4557,
+      "chr9": 3513,
+      "chr15": 2318,
+      "chr16": 476,
+      "chr18": 1838,
+      "chrZ": 8786
+    }
+  }
+}
+Finished in 3.5 min: /zfs/bchen103/processed/chicken_refseq_w10_split42

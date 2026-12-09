@@ -1,0 +1,18 @@
+[2026-12-02T15:26:11-05:00] mouse_refseq_w10_split42: already prepared
+[2026-12-02T15:26:11-05:00] chicken_refseq_w10_split42: already prepared
+[2026-12-02T15:26:11-05:00] mouse_refseq_w10_split42_perisoform: preparing
+[2026-12-02T15:26:11-05:00] human_refseq_w10_split42: preparing
+[2026-12-02T15:26:11-05:00] human_refseq_w10_split42_perisoform: preparing
+[2026-12-02T15:26:11-05:00] chicken_refseq_w10_split42_perisoform: preparing
+[2026-12-02T15:35:13-05:00] human_refseq_w10_split42: prepared
+[2026-12-02T15:35:49-05:00] chicken_refseq_w10_split42_perisoform: prepared
+[2026-12-02T15:36:37-05:00] mouse_refseq_w10_split42_perisoform: prepared
+[2026-12-02T15:37:33-05:00] human_refseq_w10_split42_perisoform: prepared
+[2026-12-02T15:37:33-05:00] combining into data/processed/human_mouse_chicken_refseq_perisoform_w10_chr1held (hard links)
+{"train": 698805, "val": 160666, "test": 25925}
+[2026-12-02T15:38:15-05:00] combined dataset ready
+[2026-12-02T15:38:15-05:00] waiting for human_union_rodentia_labels_v1 training to finish
+[2026-12-03T08:23:26-05:00] training (human_mouse_chicken_refseq_perisoform_v1)
+[2026-12-05T10:27:29-05:00] training done
+[2026-12-05T10:27:29-05:00] chr1 held-out evaluation
+[2026-12-05T13:10:34-05:00] evaluation done

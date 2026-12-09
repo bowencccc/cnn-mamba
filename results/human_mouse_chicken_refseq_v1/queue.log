@@ -1,0 +1,12 @@
+[2026-12-02T12:25:42-05:00] mouse: preparing data/processed/mouse_refseq_w10_split42
+[2026-12-02T12:25:42-05:00] chicken: preparing data/processed/chicken_refseq_w10_split42
+[2026-12-02T12:25:44-05:00] mouse preparation FAILED
+[2026-12-02T12:29:14-05:00] chicken: prepared
+ata/processed/mouse_refseq_w10_split42
+[2026-12-02T12:27:42-05:00] chicken: preparation already running; waiting for it
+[2026-12-02T12:29:42-05:00] chicken: dataset already prepared
+[2026-12-02T12:32:35-05:00] mouse: prepared
+[2026-12-02T12:32:35-05:00] combining into data/processed/human_mouse_chicken_refseq_w10_chr1held
+{"train": 502686, "val": 164518, "test": 27704}
+[2026-12-02T12:33:10-05:00] combined dataset ready
+[2026-12-02T12:33:10-05:00] waiting for human_union_rodentia_labels_v1 training to finish

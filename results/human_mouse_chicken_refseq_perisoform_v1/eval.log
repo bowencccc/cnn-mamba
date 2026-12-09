@@ -1,0 +1,7 @@
+[2026-12-05T10:27:29-05:00] UniAnn: /home/bchen103/UniAnn-latest @ 08eaf15 (fixed usage)
+[2026-12-05T10:27:29-05:00] human_mouse_chicken_refseq_perisoform_v1: vector scaling (val split of human_refseq_w10_split42)
+[2026-12-05T10:52:09-05:00] human_mouse_chicken_refseq_perisoform_v1: chr1 site scores
+[2026-12-05T11:14:43-05:00] human_mouse_chicken_refseq_perisoform_v1: chr1 joint-frame scores
+[2026-12-05T12:07:59-05:00] human_mouse_chicken_refseq_perisoform_v1: UniAnn (background)
+[2026-12-05T13:10:34-05:00] human_mouse_chicken_refseq_perisoform_v1: UniAnn done
+[2026-12-05T13:10:34-05:00] human Rodentia UniAnn evaluation complete (status=0)

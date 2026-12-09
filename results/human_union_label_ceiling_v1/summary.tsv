@@ -1,0 +1,3 @@
+arm	acceptor_AUPRC	donor_AUPRC	start_AUPRC	stop_AUPRC	uniann_f1	uniann_pr	uniann_sn	union_f1	union_pr	union_sn
+refseq_labels	0.8094	0.8512	0.3675	0.3395	33.30	33.10	33.50	79.24	73.10	86.50
+rodentia_labels	0.8226	0.8650	0.3990	0.3759	40.94	42.60	39.40	81.81	77.60	86.50

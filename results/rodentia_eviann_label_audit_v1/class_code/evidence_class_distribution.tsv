@@ -1,0 +1,11 @@
+evidence	class_code	transcripts	transcripts_with_cds	loci	low_quality_transcripts
+complete	=	13205	13112	8399	445
+complete	j	6042	6042	3270	229
+complete	k	36765	36672	10110	1136
+complete	m	26	25	26	0
+complete	n	29	29	24	0
+protein_only	=	12591	12494	7781	239
+transcript_only	=	1253	1253	1198	0
+transcript_only	j	15	15	7	0
+transcript_only	k	5	5	4	0
+transcript_only	m	1	1	1	0

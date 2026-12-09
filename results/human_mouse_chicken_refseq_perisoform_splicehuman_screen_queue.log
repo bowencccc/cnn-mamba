@@ -1,0 +1,28 @@
+[2026-12-07T09:15:09-05:00] seed42: training epoch 1
+[2026-12-07T15:45:32-05:00] seed42: epoch 1 done
+[2026-12-07T15:45:32-05:00] seed43: training epoch 1
+[2026-12-07T15:46:10-05:00] seed42_epoch1: chr1 held-out evaluation
+[2026-12-07T19:51:37-05:00] seed42_epoch1: evaluation done
+[2026-12-07T23:45:34-05:00] seed43: epoch 1 done
+[2026-12-07T23:45:34-05:00] seed44: training epoch 1
+[2026-12-07T23:45:38-05:00] seed43_epoch1: chr1 held-out evaluation
+[2026-12-08T03:58:43-05:00] seed43_epoch1: evaluation done
+[2026-12-08T07:11:44-05:00] seed44_epoch1: chr1 held-out evaluation
+[2026-12-08T07:11:45-05:00] seed44: epoch 1 done
+[2026-12-08T07:11:45-05:00] seed45: training epoch 1
+[2026-12-08T11:14:32-05:00] seed44_epoch1: evaluation done
+[2026-12-08T17:28:33-05:00] seed45: epoch 1 done
+[2026-12-08T17:28:33-05:00] seed46: training epoch 1
+[2026-12-08T17:28:33-05:00] seed45_epoch1: chr1 held-out evaluation
+[2026-12-08T21:44:45-05:00] seed45_epoch1: evaluation done
+[2026-12-09T01:06:35-05:00] seed46: epoch 1 done
+[2026-12-09T01:06:45-05:00] seed46_epoch1: chr1 held-out evaluation
+[2026-12-09T03:58:01-05:00] seed46_epoch1: evaluation done
+seed	val_mean_AP_epoch1	uniann_f1_epoch1
+42	0.678	28.3943662
+43	0.5992	18.4030534
+44	0.4717	2.88
+45	0.5925	16.9340659
+46	0.64	21.7359823
+[2026-12-09T03:58:01-05:00] selected seed42 (UniAnn F1 28.3943662 after epoch 1)
+[2026-12-09T03:58:01-05:00] seed42: continuing training (resume from epoch 1, at most 30 epochs)

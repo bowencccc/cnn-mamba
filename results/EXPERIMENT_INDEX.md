@@ -131,3 +131,28 @@ UniAnn-only F1, mean +/- SD over 5 seeds (single checkpoint `b`: 75.79, 76.11,
   seed 46 (UniAnn 68.2).
 - 3e-4 gives the highest means. The SD differences between LRs (about 0.5 vs
   0.7) are within the sampling error of an SD from 5 seeds.
+
+## Human and external-model runs (Nov-Dec 2026)
+
+Human chr1 is the test chromosome. chr1+ is scored with UniAnn pinned to 08eaf15
+(`scripts/run_human_rodentia_uniann_eval.sh`).
+
+- `human_rodentia_five_seed_lr1e4_v1/uniann_chr1/`, `human_rodentia_five_seed_lr1e4_v1_uniann/`:
+  chr1+ UniAnn evaluation of the five Human Rodentia seeds.
+- `human_rodentia_joint_frame_beta010_es5_bf16_perisoform_all_v1/`: Human
+  Rodentia per-isoform training, chr1 included (launcher log and chr1 AUPRC).
+- `human_rodentia_uniann_eval_v1/`: chr1+ UniAnn evaluation of the Human
+  Rodentia checkpoints (see its README).
+- `human_union_label_ceiling_v1/`: label-ceiling test, RefSeq labels (A) vs
+  Rodentia EviAnn labels (B) on the same windows, with cross-validation of each
+  model on the other's validation windows (`cross_val/`).
+- `human_mouse_chicken_refseq_v1/`, `human_mouse_chicken_refseq_perisoform_v1/`:
+  Human+mouse+chicken RefSeq data preparation and the per-isoform model
+  (chr1 held out; vector scaling and chr1+ UniAnn evaluation).
+- `human_mouse_chicken_refseq_perisoform_splicehuman_screen_v1/`: same data,
+  splice-site loss from Human only; one-epoch seed screen (`screen.tsv`,
+  `selection.tsv`), then the selected seed continues training. In progress.
+- `rodentia_eviann_label_audit_v1/`: precision/sensitivity of Rodentia EviAnn
+  start/stop/donor labels vs RefSeq under different per-locus CDS selections.
+- `oriongeno_dmel_chrx_v1/`, `oriongeno_human_chr1_v1/`: OrionGeno v1.0.2
+  baseline vs CNN-Mamba+UniAnn on Dmel chrX+ and Human chr1+ (see READMEs).

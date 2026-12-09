@@ -1,0 +1,70 @@
+mouse: 21 chromosomes; train=['chr2', 'chr3', 'chr5', 'chr6', 'chr7', 'chr8', 'chr10', 'chr11', 'chr12', 'chr13', 'chr14', 'chr15', 'chr16', 'chr17', 'chr18', 'chr19', 'chrX'] val=['chr1', 'chr4', 'chr9', 'chrY']
+Parsing RefSeq annotation...
+Extracting canonical CDS sites...
+[train] mouse chr8: 12,409 windows
+[train] mouse chr10: 12,605 windows
+[train] mouse chr3: 12,269 windows
+[train] mouse chr11: 14,090 windows
+[train] mouse chr6: 14,898 windows
+[train] mouse chr7: 15,265 windows
+[train] mouse chr5: 15,444 windows
+[train] mouse chr2: 19,408 windows
+[train] mouse chr12: 10,340 windows
+[train] mouse chr13: 9,912 windows
+[train] mouse chr18: 7,466 windows
+[train] mouse chr15: 9,428 windows
+[train] mouse chr14: 11,257 windows
+[train] mouse chr16: 9,098 windows
+[train] mouse chr17: 9,570 windows
+[val] mouse chrY: 980 windows
+[train] mouse chr19: 6,823 windows
+[train] mouse chrX: 10,939 windows
+[val] mouse chr9: 13,268 windows
+[val] mouse chr4: 14,826 windows
+[val] mouse chr1: 17,704 windows
+{
+  "train": {
+    "windows": 201221,
+    "reference_positive_positions": {
+      "donor": 299815,
+      "acceptor": 303807,
+      "start": 58931,
+      "stop": 49204
+    },
+    "by_chrom": {
+      "chr2": 19408,
+      "chr3": 12269,
+      "chr5": 15444,
+      "chr6": 14898,
+      "chr7": 15265,
+      "chr8": 12409,
+      "chr10": 12605,
+      "chr11": 14090,
+      "chr12": 10340,
+      "chr13": 9912,
+      "chr14": 11257,
+      "chr15": 9428,
+      "chr16": 9098,
+      "chr17": 9570,
+      "chr18": 7466,
+      "chr19": 6823,
+      "chrX": 10939
+    }
+  },
+  "val": {
+    "windows": 46778,
+    "reference_positive_positions": {
+      "donor": 70793,
+      "acceptor": 71825,
+      "start": 13212,
+      "stop": 10896
+    },
+    "by_chrom": {
+      "chr1": 17704,
+      "chr4": 14826,
+      "chr9": 13268,
+      "chrY": 980
+    }
+  }
+}
+Finished in 4.8 min: /zfs/bchen103/processed/mouse_refseq_w10_split42

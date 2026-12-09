@@ -1,0 +1,7 @@
+[2026-12-08T17:28:33-05:00] UniAnn: /home/bchen103/UniAnn-latest @ 08eaf15 (fixed usage)
+[2026-12-08T17:28:33-05:00] seed45_epoch1: vector scaling (val split of human_refseq_w10_split42)
+[2026-12-08T18:16:29-05:00] seed45_epoch1: chr1 site scores
+[2026-12-08T18:59:12-05:00] seed45_epoch1: chr1 joint-frame scores
+[2026-12-08T20:23:38-05:00] seed45_epoch1: UniAnn (background)
+[2026-12-08T21:44:45-05:00] seed45_epoch1: UniAnn done
+[2026-12-08T21:44:45-05:00] human Rodentia UniAnn evaluation complete (status=0)

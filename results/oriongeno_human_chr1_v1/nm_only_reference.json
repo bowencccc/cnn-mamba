@@ -1,0 +1,15 @@
+{
+  "xm_only_loci": 20,
+  "masked_query_transcripts": {
+    "EviAnn": 0,
+    "OrionGeno": 2,
+    "OrionGeno_nospecies": 2,
+    "homelab": 0,
+    "perisoform_all": 1
+  },
+  "references": {
+    "full": "/zfs/bchen103/cnn-mamba/work/refseq_reference_subset/human_chr1_v1/ref_full.gtf",
+    "nm": "/zfs/bchen103/cnn-mamba/work/refseq_reference_subset/human_chr1_v1/ref_nm.gtf",
+    "nm_masked": "/zfs/bchen103/cnn-mamba/work/refseq_reference_subset/human_chr1_v1/ref_nm.gtf"
+  }
+}

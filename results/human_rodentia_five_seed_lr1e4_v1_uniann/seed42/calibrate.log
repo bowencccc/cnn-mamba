@@ -1,0 +1,36 @@
+batches=500/7,908 sampled=127,967
+batches=1,000/7,908 sampled=255,923
+batches=1,500/7,908 sampled=383,880
+batches=2,000/7,908 sampled=511,819
+batches=2,500/7,908 sampled=639,747
+batches=3,000/7,908 sampled=767,719
+batches=3,500/7,908 sampled=895,674
+batches=4,000/7,908 sampled=1,023,649
+batches=4,500/7,908 sampled=1,151,606
+batches=5,000/7,908 sampled=1,279,580
+batches=5,500/7,908 sampled=1,407,539
+batches=6,000/7,908 sampled=1,535,501
+batches=6,500/7,908 sampled=1,663,466
+batches=7,000/7,908 sampled=1,791,394
+batches=7,500/7,908 sampled=1,919,353
+batches=7,908/7,908 sampled=2,023,708
+{
+  "temperature": 1.1188168505687517,
+  "diagnostic_group_balanced_temperature": 1.3381038696983396,
+  "before": {
+    "nll": 0.27322709560394287,
+    "brier": 0.13602876663208008,
+    "ece": 0.009755993261933327,
+    "mean_max_probability": 0.9193762540817261,
+    "fraction_max_ge_0.99": 0.4574573040008545
+  },
+  "after": {
+    "nll": 0.27067145705223083,
+    "brier": 0.1360240876674652,
+    "ece": 0.004930331837385893,
+    "mean_max_probability": 0.9064018726348877,
+    "fraction_max_ge_0.99": 0.3421516418457031
+  },
+  "argmax_changes": 0,
+  "output": "artifacts/joint_frame_predictions/human_rodentia_five_seed_lr1e4_v1_uniann/seed42/calibration/temperature.json"
+}

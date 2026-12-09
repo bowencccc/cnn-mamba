@@ -1,0 +1,39 @@
+batches=500/9,128 sampled=127,964
+batches=1,000/9,128 sampled=255,934
+batches=1,500/9,128 sampled=383,884
+batches=2,000/9,128 sampled=511,833
+batches=2,500/9,128 sampled=639,733
+batches=3,000/9,128 sampled=767,690
+batches=3,500/9,128 sampled=895,658
+batches=4,000/9,128 sampled=1,023,622
+batches=4,500/9,128 sampled=1,151,598
+batches=5,000/9,128 sampled=1,279,554
+batches=5,500/9,128 sampled=1,407,516
+batches=6,000/9,128 sampled=1,535,491
+batches=6,500/9,128 sampled=1,663,459
+batches=7,000/9,128 sampled=1,791,429
+batches=7,500/9,128 sampled=1,919,391
+batches=8,000/9,128 sampled=2,047,318
+batches=8,500/9,128 sampled=2,175,278
+batches=9,000/9,128 sampled=2,303,204
+batches=9,128/9,128 sampled=2,335,864
+{
+  "temperature": 1.1442872458400182,
+  "diagnostic_group_balanced_temperature": 1.6066299054059743,
+  "before": {
+    "nll": 0.15897013247013092,
+    "brier": 0.07685836404561996,
+    "ece": 0.010348523035645485,
+    "mean_max_probability": 0.9601391553878784,
+    "fraction_max_ge_0.99": 0.6851353645324707
+  },
+  "after": {
+    "nll": 0.15631921589374542,
+    "brier": 0.0764610692858696,
+    "ece": 0.0009837968973442912,
+    "mean_max_probability": 0.9505677819252014,
+    "fraction_max_ge_0.99": 0.5676696300506592
+  },
+  "argmax_changes": 0,
+  "output": "artifacts/joint_frame_predictions/human_union_label_ceiling_v1/rodentia_labels/calibration/temperature.json"
+}

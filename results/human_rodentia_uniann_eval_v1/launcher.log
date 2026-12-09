@@ -1,0 +1,12 @@
+[2026-11-28T23:11:03-05:00] UniAnn: /home/bchen103/UniAnn-latest @ 08eaf15 (fixed usage)
+[2026-11-28T23:11:03-05:00] homelab_epoch005: vector scaling (val split of human_rodentia_joint_frame_w10_refseq_chr1held)
+[2026-11-28T23:33:26-05:00] homelab_epoch005: chr1 site scores
+[2026-11-28T23:55:16-05:00] homelab_epoch005: chr1 joint-frame scores
+[2026-11-29T01:01:34-05:00] homelab_epoch005: UniAnn (background)
+[2026-11-29T01:01:34-05:00] perisoform_all_epoch005: vector scaling (val split of human_rodentia_joint_frame_w10_perisoform_chr1held)
+[2026-11-29T01:23:59-05:00] perisoform_all_epoch005: chr1 site scores
+[2026-11-29T01:46:26-05:00] perisoform_all_epoch005: chr1 joint-frame scores
+[2026-11-29T02:21:58-05:00] homelab_epoch005: UniAnn done
+[2026-11-29T02:43:07-05:00] perisoform_all_epoch005: UniAnn (background)
+[2026-11-29T03:59:13-05:00] perisoform_all_epoch005: UniAnn done
+[2026-11-29T03:59:13-05:00] human Rodentia UniAnn evaluation complete (status=0)

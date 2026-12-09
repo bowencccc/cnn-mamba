@@ -1,0 +1,49 @@
+variant	method	query	sn	pr	f1	reference_loci	predicted_loci	matched_loci
+full	OrionGeno	eviann	83.90	83.50	83.70	1027	1026.00	862
+full	OrionGeno	alone	81.00	71.10	75.73	1027	1174.00	832
+full	OrionGeno	union	90.70	75.00	82.11	1027	1234.00	931
+full	OrionGeno	gap		6.47		165		76
+full	OrionGeno_nospecies	eviann	83.90	83.50	83.70	1027	1026.00	862
+full	OrionGeno_nospecies	alone	81.00	72.20	76.35	1027	1156.00	832
+full	OrionGeno_nospecies	union	90.70	76.10	82.76	1027	1218.00	932
+full	OrionGeno_nospecies	gap		6.66		165		77
+full	homelab	eviann	83.90	83.50	83.70	1027	1026.00	862
+full	homelab	alone	40.50	38.50	39.47	1027	1082.00	416
+full	homelab	union	87.20	74.00	80.06	1027	1179.00	896
+full	homelab	gap		3.33		165		36
+full	perisoform_all	eviann	83.90	83.50	83.70	1027	1026.00	862
+full	perisoform_all	alone	39.30	43.10	41.11	1027	943.00	404
+full	perisoform_all	union	86.60	77.40	81.74	1027	1119.00	889
+full	perisoform_all	gap		3.08		165		29
+nm	OrionGeno	eviann	84.00	82.00	82.99	1007	1026.00	846
+nm	OrionGeno	alone	79.90	68.80	73.94	1007	1174.00	805
+nm	OrionGeno	union	90.80	73.70	81.36	1007	1234.00	914
+nm	OrionGeno	gap		6.56		161		77
+nm	OrionGeno_nospecies	eviann	84.00	82.00	82.99	1007	1026.00	846
+nm	OrionGeno_nospecies	alone	79.80	69.80	74.47	1007	1156.00	804
+nm	OrionGeno_nospecies	union	90.80	74.60	81.91	1007	1218.00	914
+nm	OrionGeno_nospecies	gap		6.66		161		77
+nm	homelab	eviann	84.00	82.00	82.99	1007	1026.00	846
+nm	homelab	alone	39.40	36.80	38.06	1007	1082.00	397
+nm	homelab	union	87.50	72.80	79.48	1007	1179.00	881
+nm	homelab	gap		3.42		161		37
+nm	perisoform_all	eviann	84.00	82.00	82.99	1007	1026.00	846
+nm	perisoform_all	alone	38.00	40.80	39.35	1007	943.00	383
+nm	perisoform_all	union	86.60	76.00	80.95	1007	1119.00	872
+nm	perisoform_all	gap		2.97		161		28
+nm_masked	OrionGeno	eviann	84.00	82.00	82.99	1007	1026.00	846
+nm_masked	OrionGeno	alone	79.90	68.90	73.99	1007	1172.00	805
+nm_masked	OrionGeno	union	90.80	73.80	81.42	1007	1232.00	914
+nm_masked	OrionGeno	gap		6.57		161		77
+nm_masked	OrionGeno_nospecies	eviann	84.00	82.00	82.99	1007	1026.00	846
+nm_masked	OrionGeno_nospecies	alone	79.80	69.90	74.52	1007	1154.00	804
+nm_masked	OrionGeno_nospecies	union	90.80	74.80	82.03	1007	1216.00	914
+nm_masked	OrionGeno_nospecies	gap		6.67		161		77
+nm_masked	homelab	eviann	84.00	82.00	82.99	1007	1026.00	846
+nm_masked	homelab	alone	39.40	36.80	38.06	1007	1082.00	397
+nm_masked	homelab	union	87.50	72.80	79.48	1007	1179.00	881
+nm_masked	homelab	gap		3.42		161		37
+nm_masked	perisoform_all	eviann	84.00	82.00	82.99	1007	1026.00	846
+nm_masked	perisoform_all	alone	38.00	40.90	39.40	1007	942.00	383
+nm_masked	perisoform_all	union	86.60	76.00	80.95	1007	1118.00	872
+nm_masked	perisoform_all	gap		2.97		161		28

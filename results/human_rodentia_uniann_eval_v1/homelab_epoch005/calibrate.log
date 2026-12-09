@@ -1,0 +1,36 @@
+batches=500/7,908 sampled=127,967
+batches=1,000/7,908 sampled=255,923
+batches=1,500/7,908 sampled=383,880
+batches=2,000/7,908 sampled=511,819
+batches=2,500/7,908 sampled=639,747
+batches=3,000/7,908 sampled=767,719
+batches=3,500/7,908 sampled=895,674
+batches=4,000/7,908 sampled=1,023,649
+batches=4,500/7,908 sampled=1,151,606
+batches=5,000/7,908 sampled=1,279,580
+batches=5,500/7,908 sampled=1,407,539
+batches=6,000/7,908 sampled=1,535,501
+batches=6,500/7,908 sampled=1,663,466
+batches=7,000/7,908 sampled=1,791,394
+batches=7,500/7,908 sampled=1,919,353
+batches=7,908/7,908 sampled=2,023,708
+{
+  "temperature": 1.0357744913977607,
+  "diagnostic_group_balanced_temperature": 1.290706706855198,
+  "before": {
+    "nll": 0.2536300718784332,
+    "brier": 0.1250188946723938,
+    "ece": 0.007977982982993126,
+    "mean_max_probability": 0.9168204069137573,
+    "fraction_max_ge_0.99": 0.40744268894195557
+  },
+  "after": {
+    "nll": 0.2533855140209198,
+    "brier": 0.12521743774414062,
+    "ece": 0.00982398260384798,
+    "mean_max_probability": 0.9127240180969238,
+    "fraction_max_ge_0.99": 0.3753431737422943
+  },
+  "argmax_changes": 0,
+  "output": "artifacts/joint_frame_predictions/human_rodentia_uniann_eval_v1/homelab_epoch005/calibration/temperature.json"
+}
