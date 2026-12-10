@@ -662,10 +662,10 @@ def main():
         ),
     )
     parser.add_argument(
-        "--warmup-epoch-fraction", type=float,
+        "--warmup-epoch-fraction", type=float, default=0.1,
         help=(
             "Linear warmup length as a fraction of one epoch's optimizer steps "
-            "(e.g. 0.01 = N/100 steps). Default: max(20, 10%% of the scheduled steps)."
+            "(default: %(default)s, or 10%% of one epoch)."
         ),
     )
     parser.add_argument(
@@ -1270,10 +1270,7 @@ def main():
     steps_per_epoch = math.ceil(len(train_loader) / args.grad_accum)
     scheduler_epochs = args.scheduler_epochs or args.epochs
     scheduler_steps = scheduler_epochs * steps_per_epoch
-    if args.warmup_epoch_fraction is not None:
-        warmup = max(1, math.ceil(args.warmup_epoch_fraction * steps_per_epoch))
-    else:
-        warmup = max(20, scheduler_steps // 10)
+    warmup = max(1, math.ceil(args.warmup_epoch_fraction * steps_per_epoch))
 
     def scheduled_lr(step):
         return cosine_learning_rate(step, args.lr, scheduler_steps, warmup)
