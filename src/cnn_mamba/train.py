@@ -665,7 +665,7 @@ def main():
         "--warmup-epoch-fraction", type=float, default=0.1,
         help=(
             "Linear warmup length as a fraction of one epoch's optimizer steps "
-            "(default: %(default)s, or 10%% of one epoch)."
+            "(default: %(default)s, or 10%% of one epoch; 0 disables warmup)."
         ),
     )
     parser.add_argument(
@@ -905,6 +905,8 @@ def main():
             "backbone initialization checkpoint not found: "
             f"{args.init_backbone_checkpoint}"
         )
+    if not math.isfinite(args.warmup_epoch_fraction) or args.warmup_epoch_fraction < 0:
+        parser.error("--warmup-epoch-fraction must be finite and non-negative")
     if args.early_stopping_patience < 0:
         parser.error("--early-stopping-patience must be non-negative")
     if args.scheduler_epochs is not None and args.scheduler_epochs <= 0:
@@ -1270,7 +1272,7 @@ def main():
     steps_per_epoch = math.ceil(len(train_loader) / args.grad_accum)
     scheduler_epochs = args.scheduler_epochs or args.epochs
     scheduler_steps = scheduler_epochs * steps_per_epoch
-    warmup = max(1, math.ceil(args.warmup_epoch_fraction * steps_per_epoch))
+    warmup = math.ceil(args.warmup_epoch_fraction * steps_per_epoch)
 
     def scheduled_lr(step):
         return cosine_learning_rate(step, args.lr, scheduler_steps, warmup)
