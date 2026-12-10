@@ -665,8 +665,7 @@ def main():
         "--warmup-epoch-fraction", type=float,
         help=(
             "Linear warmup length as a fraction of one epoch's optimizer steps "
-            "(e.g. 0.01 = N/100 steps). Default: max(20, min(200, 10%% of the "
-            "scheduled steps))."
+            "(e.g. 0.01 = N/100 steps). Default: max(20, 10%% of the scheduled steps)."
         ),
     )
     parser.add_argument(
@@ -1274,7 +1273,7 @@ def main():
     if args.warmup_epoch_fraction is not None:
         warmup = max(1, math.ceil(args.warmup_epoch_fraction * steps_per_epoch))
     else:
-        warmup = max(20, min(200, scheduler_steps // 10))
+        warmup = max(20, scheduler_steps // 10)
 
     def scheduled_lr(step):
         return cosine_learning_rate(step, args.lr, scheduler_steps, warmup)
