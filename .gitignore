@@ -41,6 +41,8 @@ data/weights/
 
 # Small inference-only checkpoints intentionally published for reproducible tests.
 !models/*.pt
+!models/full/**/*.pt
+!models/averaged/**/*.pt
 /results/**/run.log
 /results/**/runner.log
 /results/*.runner.log

@@ -88,3 +88,17 @@ SHA256 of every exported and source checkpoint:
 | 4 | 0.7021 | 0.9079 | 0.8896 | 0.4794 | 0.5313 |
 | 5 | 0.7118 | 0.9145 | 0.8910 | 0.5006 | 0.5412 |
 | 6 | 0.7023 | 0.9121 | 0.8894 | 0.4752 | 0.5323 |
+
+### Full (resumable) checkpoints and top-k averages for the same run
+
+`full/human_mouse_chicken_refseq_splicehuman_seed42_chr1held/epoch_00{1..6}.pt`
+are the unmodified training checkpoints, 52 MiB each. They contain optimizer,
+gradient-scaler and data-generator RNG state, the training history and the
+early-stopping counters, so training can resume exactly from any epoch. Their
+SHA256 values are the `source_checkpoint_sha256` column of `per_epoch_validation.tsv`.
+
+`averaged/human_mouse_chicken_refseq_splicehuman_seed42_chr1held/` holds the
+validation-mean-AP top-k weight averages: ap2 = epochs 3,5; ap3 = 2,3,5;
+ap4 = 2,3,5,6. Each one has a `.json` provenance sidecar, and none has been
+evaluated on chr1 yet. The selection rule and the Dmel results are in
+[docs/CHECKPOINT_AVERAGING.md](../docs/CHECKPOINT_AVERAGING.md).
