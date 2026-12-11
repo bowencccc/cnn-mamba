@@ -15,6 +15,8 @@
 #      "last" outputs go to .../w1/last/ subdirectories)
 #      PROCESSED_ROOT (default data/processed/coleoptera_eviann_w1_v1; must already be
 #      complete when not the default, e.g. the per-isoform windows)
+#      INIT_CHECKPOINT (optional: initialize every seed's model, backbone and heads,
+#      from this checkpoint; fresh optimizer/scheduler)
 
 set -euo pipefail
 
@@ -93,7 +95,8 @@ for seed in $seeds; do
             --stages train --workers "${CNN_MAMBA_WORKERS:-4}" \
             --data-root "$data_root" \
             --frame-dilation 3 --joint-frame-aux-weight 0.1 \
-            --joint-noncoding-weight 0.1 --candidate-negative-weight 1.0
+            --joint-noncoding-weight 0.1 --candidate-negative-weight 1.0 \
+            ${INIT_CHECKPOINT:+--init-checkpoint "$INIT_CHECKPOINT"}
     fi
 
     for ckpt in $eval_checkpoints; do

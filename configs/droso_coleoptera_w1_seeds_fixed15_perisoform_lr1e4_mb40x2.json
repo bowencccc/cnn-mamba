@@ -1,0 +1,21 @@
+{
+  "schema": "cnn_mamba_k7_droso_coleoptera_w1_seeds_fixed15_perisoform_lr1e4_mb40x2_v1",
+  "seed": 42,
+  "epochs": 15,
+  "scheduler_epochs": 15,
+  "notes": "Same as droso_coleoptera_w1_seeds_fixed15_perisoform_lr1e4.json except micro_batch 40 x grad_accum 2 (same effective batch 80; model has only LayerNorm) so it fits beside a concurrent human training on the shared RTX A4500. Used for the sweep initialized from the Human-only-splice human model (INIT_CHECKPOINT).",
+  "cells": [
+    {
+      "id": "w1",
+      "window_bp": 1000,
+      "stride_bp": 500,
+      "micro_batch": 40,
+      "grad_accum": 2,
+      "score_batch": 64,
+      "amp": true,
+      "amp_dtype": "bf16",
+      "dropout": 0.0
+    }
+  ],
+  "lr": 0.0001
+}

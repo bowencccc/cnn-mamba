@@ -64,6 +64,9 @@ def main():
                         help="enable CUDA automatic mixed precision in training")
     parser.add_argument("--amp-dtype", choices=("fp16", "bf16"),
                         help="autocast dtype (default: cell amp_dtype or bf16)")
+    parser.add_argument("--init-checkpoint", type=Path,
+                        help="initialize all weights (backbone and heads) from this "
+                             "checkpoint; fresh optimizer/scheduler")
     parser.add_argument("--init-backbone-checkpoint", type=Path)
     parser.add_argument("--backbone-lr-multiplier", type=float, default=1.0)
     parser.add_argument("--freeze-pretrained-layers", type=int, default=0)
@@ -172,6 +175,8 @@ def main():
             command.append("--gradient-checkpointing")
         if (run_dir / "last_model.pt").is_file():
             command.append("--resume")
+        elif args.init_checkpoint is not None:
+            command.extend(["--init-checkpoint", str(args.init_checkpoint)])
         elif args.init_backbone_checkpoint is not None:
             command.extend([
                 "--init-backbone-checkpoint",
