@@ -26,3 +26,7 @@ seed	val_mean_AP_epoch1	uniann_f1_epoch1
 46	0.64	21.7359823
 [2026-12-09T03:58:01-05:00] selected seed42 (UniAnn F1 28.3943662 after epoch 1)
 [2026-12-09T03:58:01-05:00] seed42: continuing training (resume from epoch 1, at most 30 epochs)
+[2026-12-10T12:36:57-05:00] seed42: continued training done
+[2026-12-10T12:36:57-05:00] seed42_final: chr1 held-out evaluation
+[2026-12-10T15:35:01-05:00] seed42_final: evaluation done
+[2026-12-10T15:35:01-05:00] seed screen complete
