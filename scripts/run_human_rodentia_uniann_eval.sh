@@ -17,6 +17,8 @@
 # env: CNN_MAMBA_PYTHON, UNIANN_LATEST_ROOT (default ~/UniAnn-latest),
 #      UNIANN_BRANCH (default origin/main), OUTPUT_TAG, SCORE_BATCH (default 8),
 #      JOBS_TSV (optional; replaces the default two Rodentia chr1train jobs)
+#      CNN_MAMBA_SCORES_ROOT (scores storage, symlinked into artifacts/scores;
+#      default /zfs/bchen103/..., falls back to artifacts/scores when absent)
 
 set -euo pipefail
 
@@ -31,7 +33,8 @@ eval_root="$repo_dir/data/processed/human_chr1_plus_eval_v1"
 chr_fasta="$eval_root/NC_000001.11.fa"
 reference="$eval_root/NC_000001.11.p.CDS.uniq.gtf"
 eviann="$eval_root/chr1_plus_EviAnn_rodentia_CDS.gff"
-zfs_scores="/zfs/bchen103/cnn-mamba/artifacts/scores"
+zfs_scores="${CNN_MAMBA_SCORES_ROOT:-/zfs/bchen103/cnn-mamba/artifacts/scores}"
+[[ -d "$(dirname "$zfs_scores")" ]] || zfs_scores="$repo_dir/artifacts/scores"  # other servers: no /zfs
 runs="$repo_dir/runs/human"
 
 # subtag  checkpoint  calibration data_root
@@ -80,7 +83,7 @@ while IFS=$'\t' read -r -u 3 subtag checkpoint data_root; do
     coding_tsv="$prediction_dir/chr1_plus_joint_frame_probabilities_vector.tsv"
     work_dir="work/uniann/$tag/chr1/vector_uniann_builtin_header"
     mkdir -p "$result_dir" "$zfs_scores/$out_tag"
-    [[ -e "artifacts/scores/$out_tag" ]] || ln -s "$zfs_scores/$out_tag" "artifacts/scores/$out_tag"
+    [[ "$zfs_scores" == "$repo_dir/artifacts/scores" || -e "artifacts/scores/$out_tag" ]] || ln -s "$zfs_scores/$out_tag" "artifacts/scores/$out_tag"
     [[ -s "$work_dir/gap_locus_metrics.tsv" ]] && { log "$subtag: already evaluated"; continue; }
 
     if [[ ! -s "$vector_dir/vector_scaling.json" ]]; then

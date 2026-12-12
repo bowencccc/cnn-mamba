@@ -96,31 +96,146 @@ Every weight average beats the single checkpoint. Among the top-k sets ap2 gains
 ap4 are the most consistent across learning rates (+2.5 to +3.0 UniAnn F1);
 at lr 3e-4 the fixed windows do as well as ap3 and ap4.
 
-## Applying it to the Human+mouse+chicken seed-42 run
+## Dynamic top-k: fixed top-2, add the 3rd and 4th only if they are close
 
-Per-epoch validation numbers:
-[results/human_mouse_chicken_refseq_perisoform_splicehuman_screen_v1/seed42/per_epoch_validation.tsv](../results/human_mouse_chicken_refseq_perisoform_splicehuman_screen_v1/seed42/per_epoch_validation.tsv)
-(b = 3, early stop after epoch 6). Mean AP ranking: 3 > 5 > 2 > 6 > 4 > 1, so
-ap2 = {3, 5}, ap3 = {2, 3, 5} and ap4 = {2, 3, 5, 6}. These three averages
-are already built under `models/averaged/human_mouse_chicken_refseq_splicehuman_seed42_chr1held/`,
-with JSON provenance next to each one. They have **not yet been evaluated**
-on Human chr1+.
+Rule (`--dynamic` in `scripts/average_topk_checkpoints.py`; validation numbers only):
 
-To rebuild them, or to build other sets, use the full checkpoints in
-`models/full/human_mouse_chicken_refseq_splicehuman_seed42_chr1held/`:
+1. Rank the epochs by validation mean AP, highest first (ties: earlier epoch).
+2. Always take the top 2.
+3. Add the 3rd-ranked epoch if `AP(top-1) − AP(3rd) ≤ tol3`.
+4. Only if the 3rd was added, add the 4th-ranked epoch if `AP(top-1) − AP(4th) ≤ tol4`.
+5. Average the chosen epochs with equal weights. The output is named
+   `dyn_apK_epochs_….pt`, and `dynamic_selection.json` records every gap and decision.
+
+Because the chosen epochs are always a prefix of the same ranking, the dynamic
+result is always exactly one of ap2, ap3 or ap4; the rule only decides which
+one to use. Evaluating ap2/ap3/ap4 once therefore also covers the dynamic choice.
+
+The gap is always measured against the top-1 epoch, not the previous one, so a
+slow slide across several epochs cannot pull in a poor checkpoint one small step
+at a time. Defaults: **tol3 = 0.02, tol4 = 0.005** (absolute val-mean-AP units).
+
+Why these defaults: a backtest of the 15 Dmel runs (3 LRs × 5 seeds, chrX+ strict
+locus F1, means over the 15 runs):
+
+| selection | runs that chose 2 / 3 / 4 epochs | UniAnn F1 | EviAnn+UniAnn F1 |
+|---|---|---|---|
+| single best checkpoint | — | 75.87 | 84.96 |
+| fixed ap2 | 15 / 0 / 0 | 78.02 | 85.72 |
+| fixed ap3 | 0 / 15 / 0 | 78.56 | 86.07 |
+| fixed ap4 | 0 / 0 / 15 | 78.50 | 86.05 |
+| dynamic, tol3 0.02, tol4 0.005 (default) | 0 / 12 / 3 | 78.55 | 86.05 |
+| dynamic, tol3 0.005, tol4 0.005 | 6 / 6 / 3 | 78.32 | 85.89 |
+| dynamic, tol3 0.003, tol4 0.003 | 12 / 3 / 0 | 78.12 | 85.79 |
+
+- Adding the 3rd epoch raised both F1s in 14 of 15 runs, including runs whose
+  3rd epoch was 0.015 AP below top-1. A tight tol3 only drops runs back to
+  ap2 and loses about 0.2–0.4 F1, so tol3 is deliberately loose.
+- Adding the 4th epoch raised UniAnn F1 in 3/15 runs and EviAnn+UniAnn F1 in
+  5/15. Its AP gap did not predict whether it would help, so tol4 is strict:
+  the 4th is added only when it is practically tied with the best epoch.
+- On Dmel the dynamic rule matches fixed ap3 within 0.02 F1. Differences
+  below about 0.1 F1 are seed noise at n = 15.
+- Caveat: these tolerances were picked by looking at chrX results, the
+  evaluated chromosome, on 15 runs. Treat them as a sensible default, not a
+  tuned optimum.
+- The tolerances are in absolute AP. Dmel validation AP is about 0.89–0.91, Human
+  about 0.71. For a dataset with a different AP level or noisier epochs, check
+  the per-epoch gaps first with `--dry-run`.
+
+Human+mouse+chicken seed 42 (AP 3: 0.7135, 5: 0.7118, 2: 0.7090, 6: 0.7023):
+the 3rd-ranked epoch (2) has gap 0.0045 ≤ 0.02, so it is added; the 4th (6) has
+gap 0.0113 > 0.005, so it is not. The dynamic choice is ap3 = epochs 2, 3, 5,
+the same weights as `models/averaged/.../ap3_epochs_02_03_05.pt`.
+
+## Runbook: running it on another server
+
+### 0. Get the code and checkpoints
 
 ```bash
-PYTHONPATH=src python scripts/average_topk_checkpoints.py \
-  --history-tsv results/human_mouse_chicken_refseq_perisoform_splicehuman_screen_v1/seed42/per_epoch_validation.tsv \
-  --checkpoint-pattern 'models/full/human_mouse_chicken_refseq_splicehuman_seed42_chr1held/epoch_{epoch:03d}.pt' \
-  --k 2 3 4 --by ap \
-  --output-dir models/averaged/human_mouse_chicken_refseq_splicehuman_seed42_chr1held
-# --by val_loss gives vl2/vl3/vl4; --dry-run prints the epoch sets only.
-# For a fresh run: --results-json RUN_DIR/results.json (sources default to RUN_DIR/epoch_checkpoints/).
+git clone https://github.com/bowencccc/cnn-mamba.git   # or: git pull
+cd cnn-mamba && git checkout belief-probe-v1
+export PYTHONPATH=$PWD/src
+PY=python          # an env with torch, as in the cnn_mamba_k7 environment
 ```
 
-To evaluate an average on Human chr1+ the same way as `seed42_final`, use
-`scripts/run_human_rodentia_uniann_eval.sh` with a jobs TSV
-(`subtag<TAB>checkpoint<TAB>calibration_root`). The `evaluate()` function in
-`scripts/run_human_mouse_chicken_splice_human_continue_seeds.sh` shows the
-call.
+Seed-42 Human+mouse+chicken files in the repo:
+- `models/full/human_mouse_chicken_refseq_splicehuman_seed42_chr1held/epoch_00{1..6}.pt`
+  are the full per-epoch checkpoints, used as averaging sources.
+- `results/human_mouse_chicken_refseq_perisoform_splicehuman_screen_v1/seed42/per_epoch_validation.tsv`
+  holds the per-epoch validation AP and loss.
+- `models/averaged/human_mouse_chicken_refseq_splicehuman_seed42_chr1held/ap{2,3,4}_*.pt`
+  are the averages, already built.
+
+### 1. Look at the epoch ranking (no files written)
+
+```bash
+H=results/human_mouse_chicken_refseq_perisoform_splicehuman_screen_v1/seed42/per_epoch_validation.tsv
+C='models/full/human_mouse_chicken_refseq_splicehuman_seed42_chr1held/epoch_{epoch:03d}.pt'
+$PY scripts/average_topk_checkpoints.py --history-tsv $H --k 2 3 4 --dry-run
+$PY scripts/average_topk_checkpoints.py --history-tsv $H --dynamic --dry-run
+```
+
+### 2. Build the averaged checkpoints
+
+```bash
+OUT=models/averaged/human_mouse_chicken_refseq_splicehuman_seed42_chr1held
+$PY scripts/average_topk_checkpoints.py --history-tsv $H --checkpoint-pattern "$C" --k 2 3 4 --output-dir $OUT
+$PY scripts/average_topk_checkpoints.py --history-tsv $H --checkpoint-pattern "$C" --dynamic --output-dir $OUT
+# custom tolerances: --dynamic --add-tolerance 0.01 0.003
+```
+
+For a run you train yourself, point at its own history; sources then default to
+`RUN_DIR/epoch_checkpoints/epoch_NNN.pt`:
+`--results-json runs/.../RUN_DIR/results.json`. Training must keep per-epoch
+checkpoints; `cnn_mamba.train` always writes them to `epoch_checkpoints/`.
+
+### 3. Evaluate on Human chr1+ (same pipeline as `seed42_final`)
+
+Inputs that are not in git; copy them from the original server (all under `/zfs/bchen103` there):
+
+| path in the repo | size | what |
+|---|---|---|
+| `data/raw/human_grch38.fa` (+ `.fai`) | 2.1 GB | GRCh38.p14 genome |
+| `data/processed/human_chr1_plus_eval_v1/` | 161 MB | chr1 FASTA, RefSeq chr1+ CDS reference, Rodentia EviAnn chr1+ CDS |
+| `data/processed/human_refseq_w10_split42/` (`val/` is used) | 640 MB val | windows for fitting vector scaling |
+| a git clone of UniAnn with an `origin` remote | — | `UNIANN_LATEST_ROOT`, default `~/UniAnn-latest`; the script checks out `UNIANN_BRANCH` and builds it (`install.sh`) |
+| `gffcompare`, `gffread` on `PATH` | — | strict locus comparison |
+
+```bash
+TAG=human_hmc_seed42_averaging_v1
+CAL=$PWD/data/processed/human_refseq_w10_split42
+mkdir -p results/$TAG
+for f in $OUT/ap*.pt; do   # dyn_apK is identical to apK: not evaluated twice n=$(basename $f .pt); printf '%s\t%s\t%s\n' "$n" "$PWD/$f" "$CAL"; done > results/$TAG/jobs.tsv
+JOBS_TSV=results/$TAG/jobs.tsv OUTPUT_TAG=$TAG \
+  UNIANN_BRANCH=08eaf1595faf469069b9fd28a42973b84ce1e27e CNN_MAMBA_PYTHON=$PY \
+  scripts/run_human_rodentia_uniann_eval.sh > results/$TAG/eval.log 2>&1
+```
+
+Each checkpoint takes about 3 h on one RTX A4500 (most of it scoring chr1 and
+UniAnn). Finished checkpoints are skipped on a rerun. Scores go to
+`artifacts/scores/$TAG/` (set `CNN_MAMBA_SCORES_ROOT` to put them on another disk).
+
+Results per checkpoint `n`:
+- `artifacts/scores/$TAG/n/chr1/candidate_auprc.tsv`: site AUPRC.
+- `work/uniann/$TAG/n/chr1/vector_uniann_builtin_header/locus_metrics.tsv`:
+  strict locus F1, UniAnn and EviAnn+UniAnn.
+
+### 4. Compare against the single best checkpoint
+
+Baseline is epoch 3 = `best_model.pt`. Its numbers are in
+`results/human_mouse_chicken_refseq_perisoform_splicehuman_screen_v1/seed42_final/{candidate_auprc,locus_metrics}.tsv`:
+UniAnn F1 40.8, EviAnn+UniAnn F1 80.4, AUPRC donor 0.856, acceptor 0.830,
+start 0.370, stop 0.368. Report each average as a change from these numbers.
+Note that this is one seed, so a difference of under about 1 F1 is not
+conclusive by itself.
+
+### Dmel equivalent
+
+For the Dmel 1 kb sweeps, `scripts/run_checkpoint_average_strategies.sh`
+(`STRATEGIES="ap2 ap3 ap4"`) builds the averages and evaluates them with
+`scripts/run_gap_selection_eval.sh` (vector scaling on 3L, chrX+ UniAnn,
+strict gffcompare). For a dynamic average of a Dmel run, build it with
+`average_topk_checkpoints.py --results-json runs/<sweep>/seed<S>/chrxtrain/w1/results.json --dynamic`
+and pass it to `run_gap_selection_eval.sh` through `JOBS_TSV`
+(`subtag<TAB>checkpoint`).
