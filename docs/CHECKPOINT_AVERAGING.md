@@ -206,7 +206,8 @@ Inputs that are not in git; copy them from the original server (all under `/zfs/
 TAG=human_hmc_seed42_averaging_v1
 CAL=$PWD/data/processed/human_refseq_w10_split42
 mkdir -p results/$TAG
-for f in $OUT/ap*.pt; do   # dyn_apK is identical to apK: not evaluated twice n=$(basename $f .pt); printf '%s\t%s\t%s\n' "$n" "$PWD/$f" "$CAL"; done > results/$TAG/jobs.tsv
+# ap*.pt only: dyn_apK is identical to one apK, so it is not evaluated twice
+for f in $OUT/ap*.pt; do n=$(basename $f .pt); printf '%s\t%s\t%s\n' "$n" "$PWD/$f" "$CAL"; done > results/$TAG/jobs.tsv
 JOBS_TSV=results/$TAG/jobs.tsv OUTPUT_TAG=$TAG \
   UNIANN_BRANCH=08eaf1595faf469069b9fd28a42973b84ce1e27e CNN_MAMBA_PYTHON=$PY \
   scripts/run_human_rodentia_uniann_eval.sh > results/$TAG/eval.log 2>&1
