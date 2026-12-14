@@ -40,6 +40,45 @@ def load_weights_checkpoint(path):
         return torch.load(path, map_location="cpu", weights_only=True)
 
 
+def ap_or_loss_stop_decision(
+    history, patience, min_epochs=0, ap_delta=0.001, loss_delta=1e-5,
+):
+    """Stop once neither validation mean AP nor validation loss has improved.
+
+    An epoch improves AP if it exceeds the best AP so far by more than
+    ``ap_delta``, and improves loss if it is below the lowest loss so far by more
+    than ``loss_delta``. Training stops when the latest improvement of either is
+    ``patience`` or more epochs old and at least ``min_epochs`` epochs are done.
+    LR reductions do not reset the count. ``history`` rows need ``epoch``,
+    ``mean_AP`` and ``validation_loss``.
+    """
+    best_ap, best_loss = -math.inf, math.inf
+    last_ap = last_loss = 0
+    epoch = 0
+    for row in history:
+        epoch = int(row["epoch"])
+        if row["mean_AP"] > best_ap + ap_delta:
+            best_ap, last_ap = row["mean_AP"], epoch
+        if row["validation_loss"] < best_loss - loss_delta:
+            best_loss, last_loss = row["validation_loss"], epoch
+    stale = epoch - max(last_ap, last_loss)
+    return {
+        "stop": epoch >= min_epochs and stale >= patience,
+        "epoch": epoch, "stale_epochs": stale,
+        "last_ap_improvement": last_ap, "last_loss_improvement": last_loss,
+    }
+
+
+def restore_lr_scheduler(saved, scheduler_name, plateau):
+    """Restore plateau state, rejecting a checkpoint from another schedule."""
+    if saved.get("config", {}).get("lr_scheduler", "cosine") != scheduler_name:
+        raise ValueError("cannot resume with a different LR scheduler")
+    if plateau is not None:
+        plateau.load_state_dict(saved["plateau_scheduler_state_dict"])
+        return saved["plateau_base_lr"]
+    return None
+
+
 def cosine_learning_rate(step, base_lr, schedule_steps, warmup_steps):
     """Warm up, cosine-decay to 0.1x, then remain at that floor."""
     if step < warmup_steps:
@@ -644,6 +683,21 @@ def main():
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--epochs", type=int, default=2)
     parser.add_argument(
+        "--lr-scheduler", choices=("cosine", "plateau"), default="cosine",
+        help="LR schedule after warmup; plateau monitors validation mean AP.",
+    )
+    parser.add_argument("--plateau-patience", type=int, default=2)
+    parser.add_argument("--plateau-factor", type=float, default=0.5)
+    parser.add_argument("--min-lr", type=float, default=3e-6)
+    parser.add_argument(
+        "--stop-patience", type=int, default=0,
+        help="Stop after N epochs without an AP or loss improvement; 0 disables. "
+             "LR cuts do not reset patience. Cannot combine with AP-only stopping.",
+    )
+    parser.add_argument("--stop-min-epochs", type=int, default=0)
+    parser.add_argument("--stop-min-ap-delta", type=float, default=0.001)
+    parser.add_argument("--stop-min-loss-delta", type=float, default=1e-5)
+    parser.add_argument(
         "--scheduler-epochs", type=int,
         help=(
             "Epoch horizon for cosine LR decay. Defaults to --epochs. If the "
@@ -906,6 +960,17 @@ def main():
             "backbone initialization checkpoint not found: "
             f"{args.init_backbone_checkpoint}"
         )
+    for name in ("plateau_patience", "stop_patience", "stop_min_epochs"):
+        if getattr(args, name) < 0:
+            parser.error(f"--{name.replace('_', '-')} must be non-negative")
+    if not 0 < args.plateau_factor < 1:
+        parser.error("--plateau-factor must be between 0 and 1")
+    if min(args.min_lr, args.stop_min_ap_delta, args.stop_min_loss_delta) < 0:
+        parser.error("--min-lr and stop deltas must be non-negative")
+    if args.stop_patience and args.early_stopping_patience:
+        parser.error("--stop-patience and --early-stopping-patience cannot be used together")
+    if args.all_splits_as_train and (args.lr_scheduler == "plateau" or args.stop_patience):
+        parser.error("plateau scheduling and AP-or-loss stopping require held-out validation")
     if args.early_stopping_patience < 0:
         parser.error("--early-stopping-patience must be non-negative")
     if args.scheduler_epochs is not None and args.scheduler_epochs <= 0:
@@ -1276,7 +1341,16 @@ def main():
     else:
         warmup = max(20, min(200, scheduler_steps // 10))
 
+    plateau = (torch.optim.lr_scheduler.ReduceLROnPlateau(
+        optimizer, mode="max", factor=args.plateau_factor,
+        patience=args.plateau_patience, threshold=1e-4, threshold_mode="abs",
+        min_lr=[args.min_lr * group.get("lr_multiplier", 1.0) for group in optimizer.param_groups],
+    ) if args.lr_scheduler == "plateau" else None)
+    plateau_base_lr = args.lr
+
     def scheduled_lr(step):
+        if plateau is not None:
+            return plateau_base_lr * min((step + 1) / max(warmup, 1), 1.0)
         return cosine_learning_rate(step, args.lr, scheduler_steps, warmup)
 
     history, best_score, optimizer_step, start_epoch = [], -1.0, 0, 1
@@ -1284,6 +1358,9 @@ def main():
     last_checkpoint = output_dir / "last_model.pt"
     if args.resume and last_checkpoint.exists():
         saved = load_weights_checkpoint(last_checkpoint)
+        restored_lr = restore_lr_scheduler(saved, args.lr_scheduler, plateau)
+        if plateau is not None:
+            plateau_base_lr = restored_lr
         model.load_state_dict(saved["model_state_dict"])
         optimizer.load_state_dict(saved["optimizer_state_dict"])
         if args.amp and "scaler_state_dict" in saved:
@@ -1474,6 +1551,11 @@ def main():
         args.early_stopping_patience > 0
         and epochs_without_improvement >= args.early_stopping_patience
     )
+    if args.stop_patience and history:
+        early_stopped = ap_or_loss_stop_decision(
+            history, args.stop_patience, args.stop_min_epochs,
+            args.stop_min_ap_delta, args.stop_min_loss_delta,
+        )["stop"]
     stopped_epoch = int(history[-1]["epoch"]) if early_stopped else None
     if early_stopped:
         logger.info(
@@ -1727,6 +1809,21 @@ def main():
                 epochs_without_improvement = 0
             else:
                 epochs_without_improvement += 1
+        if plateau is not None and metrics is not None and optimizer_step >= warmup:
+            before = [group["lr"] for group in optimizer.param_groups]
+            plateau.step(mean_ap)
+            reduced = any(group["lr"] < old for group, old in zip(optimizer.param_groups, before))
+            if reduced:
+                plateau_base_lr = max(args.min_lr, plateau_base_lr * args.plateau_factor)
+            row["plateau_lr_reduced"] = reduced
+            row["next_base_learning_rate"] = plateau_base_lr
+            logger.info(f"plateau: reduced={reduced} next_base_lr={plateau_base_lr:.3g}")
+        if metrics is not None and args.stop_patience:
+            row["ap_or_loss_stop"] = ap_or_loss_stop_decision(
+                history, args.stop_patience, args.stop_min_epochs,
+                args.stop_min_ap_delta, args.stop_min_loss_delta,
+            )
+            logger.info(f"AP-or-loss stop check: {row['ap_or_loss_stop']}")
         if metrics is None:
             logger.info(
                 f"Epoch {epoch}: train loss={row['train_loss']:.5f}; "
@@ -1758,6 +1855,8 @@ def main():
             "epoch": epoch,
             "model_state_dict": model.state_dict(),
             "optimizer_state_dict": optimizer.state_dict(),
+            "plateau_scheduler_state_dict": None if plateau is None else plateau.state_dict(),
+            "plateau_base_lr": plateau_base_lr,
             "scaler_state_dict": scaler.state_dict(),
             "data_generator_state": generator.get_state(),
             "optimizer_step": optimizer_step,
@@ -1803,6 +1902,12 @@ def main():
                 f"{epochs_without_improvement} consecutive epochs; "
                 f"best={best_score:.6f}"
             )
+            break
+
+        if row.get("ap_or_loss_stop", {}).get("stop"):
+            early_stopped = True
+            stopped_epoch = epoch
+            logger.info(f"AP-or-loss early stopping at epoch {epoch}")
             break
 
     test_metrics = None
