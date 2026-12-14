@@ -252,6 +252,28 @@ micro-batch 4) to 1.4x (20 kb) faster than fp32 on an RTX A4500, with less
 memory and no GradScaler. Avoid `--amp-dtype fp16`: it produced non-finite
 forward passes and false early stopping in 20 kb Drosophila training.
 
+**Warmup default changed (December 2026, PR #7).** Linear warmup now defaults
+to 10% of one epoch's optimizer steps (`--warmup-epoch-fraction 0.1`; `0`
+disables warmup). Before this change the default was
+`max(20, min(200, 10% of all scheduled steps))`, which is 200 steps for every
+Drosophila and Human run in this repository. All results and checkpoints
+produced before this change used that 200-step warmup, so re-running an old
+config now trains differently, and the change goes in both directions:
+
+| Setup | Optimizer steps per epoch | Old warmup | New default |
+|---|---:|---:|---:|
+| Human 10 kb, micro-batch 4 x grad-accum 2 | ~25,560 | 200 (0.8% of an epoch) | ~2,560 |
+| Dmel w1 sweep, batch 80 x 1 | ~1,560 | 200 (13% of an epoch) | ~160 |
+| Dmel 20 kb, micro-batch 2 x grad-accum 4 | ~1,510 | 200 (13% of an epoch) | ~150 |
+
+To reproduce an old run, pass
+`--warmup-epoch-fraction` = 200 / (optimizer steps per epoch), where optimizer
+steps per epoch = ceil(training batches / `--grad-accum`).
+
+The LR schedule after warmup is still cosine by default. `--lr-scheduler
+plateau` (with `--plateau-patience`, `--plateau-factor`, `--min-lr`) and the
+AP-or-loss stopping rule `--stop-patience` (PR #5) are opt-in.
+
 ### Score chrX+ and calculate AUPRC
 
 ```bash

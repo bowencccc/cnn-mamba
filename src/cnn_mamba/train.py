@@ -716,11 +716,10 @@ def main():
         ),
     )
     parser.add_argument(
-        "--warmup-epoch-fraction", type=float,
+        "--warmup-epoch-fraction", type=float, default=0.1,
         help=(
             "Linear warmup length as a fraction of one epoch's optimizer steps "
-            "(e.g. 0.01 = N/100 steps). Default: max(20, min(200, 10%% of the "
-            "scheduled steps))."
+            "(default: %(default)s, or 10%% of one epoch; 0 disables warmup)."
         ),
     )
     parser.add_argument(
@@ -971,6 +970,8 @@ def main():
         parser.error("--stop-patience and --early-stopping-patience cannot be used together")
     if args.all_splits_as_train and (args.lr_scheduler == "plateau" or args.stop_patience):
         parser.error("plateau scheduling and AP-or-loss stopping require held-out validation")
+    if not math.isfinite(args.warmup_epoch_fraction) or args.warmup_epoch_fraction < 0:
+        parser.error("--warmup-epoch-fraction must be finite and non-negative")
     if args.early_stopping_patience < 0:
         parser.error("--early-stopping-patience must be non-negative")
     if args.scheduler_epochs is not None and args.scheduler_epochs <= 0:
@@ -1336,10 +1337,7 @@ def main():
     steps_per_epoch = math.ceil(len(train_loader) / args.grad_accum)
     scheduler_epochs = args.scheduler_epochs or args.epochs
     scheduler_steps = scheduler_epochs * steps_per_epoch
-    if args.warmup_epoch_fraction is not None:
-        warmup = max(1, math.ceil(args.warmup_epoch_fraction * steps_per_epoch))
-    else:
-        warmup = max(20, min(200, scheduler_steps // 10))
+    warmup = math.ceil(args.warmup_epoch_fraction * steps_per_epoch)
 
     plateau = (torch.optim.lr_scheduler.ReduceLROnPlateau(
         optimizer, mode="max", factor=args.plateau_factor,
