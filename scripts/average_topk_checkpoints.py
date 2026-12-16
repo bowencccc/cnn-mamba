@@ -18,6 +18,14 @@ the top-1 AP, and (only if the 3rd was added) the 4th if within
 14/15 runs even at a 0.015 gap, the 4th only in 3-5/15 (see
 docs/CHECKPOINT_AVERAGING.md).
 
+Validation gate (--val-gate-data-root, with --dynamic): every average the AP-gap
+rule would use is also scored on that dataset's validation split with
+scripts/evaluate_checkpoint_val.py (the trainer's own evaluate()), and is kept
+only if its validation mean AP is at least the current choice's minus
+--val-gate-tolerance (start: the single best epoch, its AP from the training
+history). The first rejected step stops the search. This catches averages of
+checkpoints that are far apart in weight space (Human seed 42: epochs 2+3+5
+pass the AP-gap rule but the averaged model collapses).
 Averaging: cnn_mamba.average_checkpoints, an arithmetic mean of every floating
 model_state_dict tensor (float64 accumulator), with integer buffers required to
 be identical. Optimizer/RNG state is dropped and a .json provenance sidecar
@@ -90,6 +98,19 @@ def average(pattern, epochs, output):
                     "--checkpoints", *sources, "--output", str(output)], check=True)
 
 
+def val_mean_ap(checkpoint, data_root, output, batch_size, workers):
+    """Validation mean AP of a checkpoint (cached in OUTPUT json)."""
+    if not output.is_file():
+        script = Path(__file__).resolve().parent / "evaluate_checkpoint_val.py"
+        subprocess.run([sys.executable, str(script), "--checkpoint", str(checkpoint),
+                        "--data-root", str(data_root), "--split", "val",
+                        "--batch-size", str(batch_size), "--workers", str(workers),
+                        "--output", str(output)], check=True)
+    result = json.loads(output.read_text())
+    return result["mean_AP"], {t: result["metrics"][t]["AP"]
+                               for t in ("donor", "acceptor", "start", "stop")}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     src = p.add_mutually_exclusive_group(required=True)
@@ -105,10 +126,19 @@ def main():
     p.add_argument("--add-tolerance", type=float, nargs="+", default=[0.02, 0.005],
                    help="max val-mean-AP gap to the top-1 epoch for adding the 3rd, 4th, ... "
                         "epoch (default 0.02 0.005, from the Dmel top-k results)")
+    p.add_argument("--val-gate-data-root", type=Path,
+                   help="with --dynamic: score each candidate average on DATA_ROOT/val and keep "
+                        "it only if its val mean AP does not drop (see --val-gate-tolerance)")
+    p.add_argument("--val-gate-tolerance", type=float, default=0.0,
+                   help="allowed val-mean-AP drop per accepted step (default 0)")
+    p.add_argument("--val-gate-batch-size", type=int, default=8)
+    p.add_argument("--val-gate-workers", type=int, default=4)
     p.add_argument("--dry-run", action="store_true", help="print the epoch sets only")
     a = p.parse_args()
     if a.dynamic and a.by != "ap":
         p.error("--dynamic ranks by validation mean AP; use --by ap")
+    if a.val_gate_data_root and not a.dynamic:
+        p.error("--val-gate-data-root works with --dynamic")
     if a.output_dir is None and not a.dry_run:
         p.error("--output-dir is required unless --dry-run")
 
@@ -127,14 +157,47 @@ def main():
                   f"<= {r['tolerance']}? {'add' if r['added'] else 'stop'}")
         name = f"dyn_ap{len(epochs)}"
         print(f"{name}: epochs {','.join(map(str, epochs))}")
-        if not a.dry_run:
+        if a.dry_run:
+            return
+        selection = {
+            "rule": "top-2 by val mean AP, then add rank 3, 4, ... while "
+                    "top1_AP - AP <= tolerance; stop at the first failure",
+            "add_tolerance": a.add_tolerance, "decisions": rows}
+        if a.val_gate_data_root:
+            ranked = sorted(history, key=lambda e: (-history[e][0], e))
+            chosen = sorted(ranked[:1])
+            chosen_ap = history[ranked[0]][0]
+            output, gate = Path(pattern.format(epoch=ranked[0])), []
+            gate_dir = a.output_dir / "val_gate"
+            gate_dir.mkdir(parents=True, exist_ok=True)
+            for k in range(2, len(epochs) + 1):
+                candidate = sorted(ranked[:k])
+                tag = f"ap{k}_epochs_{'_'.join(f'{e:02d}' for e in candidate)}"
+                path = a.output_dir / f"{tag}.pt"
+                if not path.is_file():
+                    average(pattern, candidate, path)
+                ap, per_task = val_mean_ap(path, a.val_gate_data_root, gate_dir / f"{tag}.json",
+                                           a.val_gate_batch_size, a.val_gate_workers)
+                kept = ap >= chosen_ap - a.val_gate_tolerance
+                gate.append({"k": k, "epochs": candidate, "val_mean_AP": ap, "per_task_AP": per_task,
+                             "compared_to_AP": chosen_ap, "kept": kept})
+                print(f"val gate ap{k} ({','.join(map(str, candidate))}): val mean AP {ap:.4f} "
+                      f"vs current {chosen_ap:.4f} -> {'keep' if kept else 'reject, stop'}")
+                if not kept:
+                    break
+                chosen, chosen_ap, output = candidate, ap, path
+            selection |= {"val_gate": {"data_root": str(a.val_gate_data_root),
+                                       "tolerance": a.val_gate_tolerance,
+                                       "single_best_epoch": ranked[0],
+                                       "single_best_val_mean_AP": history[ranked[0]][0],
+                                       "steps": gate},
+                          "epochs": chosen, "checkpoint": str(output)}
+            print(f"selected: {'single epoch ' + str(chosen[0]) if len(chosen) == 1 else output.name}")
+        else:
             output = a.output_dir / f"{name}_epochs_{'_'.join(f'{e:02d}' for e in epochs)}.pt"
             average(pattern, epochs, output)
-            (a.output_dir / "dynamic_selection.json").write_text(json.dumps({
-                "rule": "top-2 by val mean AP, then add rank 3, 4, ... while "
-                        "top1_AP - AP <= tolerance; stop at the first failure",
-                "add_tolerance": a.add_tolerance, "epochs": epochs, "decisions": rows,
-                "checkpoint": output.name}, indent=2) + "\n")
+            selection |= {"epochs": epochs, "checkpoint": output.name}
+        (a.output_dir / "dynamic_selection.json").write_text(json.dumps(selection, indent=2) + "\n")
         return
 
     for k in a.k:

@@ -7,7 +7,10 @@
 #
 # Trainings run one at a time (the GPU is compute-bound); each evaluation runs
 # in the background while the next seed trains. Re-running skips finished steps.
-# Env: SEEDS (default "43 44 45 46"), CNN_MAMBA_PYTHON, CNN_MAMBA_WORKERS.
+# Env: SEEDS (default "43 44 45 46"), CNN_MAMBA_PYTHON, CNN_MAMBA_WORKERS,
+#      SNAPSHOT_EVERY_STEPS / SNAPSHOT_START_EPOCH (optional: also save weights
+#      every N optimizer steps from that epoch on, train.py --snapshot-every-steps;
+#      training itself is unchanged).
 set -euo pipefail
 repo_dir="${CNN_MAMBA_REPO:-$(cd "$(dirname "$0")/.." && pwd)}"
 python_bin="${CNN_MAMBA_PYTHON:-python}"
@@ -36,6 +39,7 @@ train() {  # train <seed> <epochs> <log>  (identical to the screen script)
         --early-stopping-patience 3 --early-stopping-min-delta 0.0001 \
         --record-gradient-norms --training-labels reference --isoform-sampling \
         --seed "$1" --splice-unsupervised-prefixes mouse,chicken \
+        ${SNAPSHOT_EVERY_STEPS:+--snapshot-every-steps "$SNAPSHOT_EVERY_STEPS" --snapshot-start-epoch "${SNAPSHOT_START_EPOCH:-1}"} \
         > "$3" 2>&1
 }
 

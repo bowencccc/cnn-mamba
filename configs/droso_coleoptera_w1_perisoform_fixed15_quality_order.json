@@ -1,0 +1,21 @@
+{
+  "schema": "cnn_mamba_k7_droso_coleoptera_w1_perisoform_fixed15_quality_order_v1",
+  "seed": 42,
+  "epochs": 15,
+  "scheduler_epochs": 15,
+  "notes": "droso_coleoptera_w1_seeds_fixed15_perisoform.json (1 kb per-isoform windows, micro_batch 80 x grad_accum 1, peak lr 3e-4, 200-step warmup, cosine over 15 epochs, dropout 0, bf16) with gradient checkpointing on, so the same micro_batch 80 x grad_accum 1 fits a 12 GB card. Gradient checkpointing recomputes activations and does not change the training objective, and grad_accum stays 1, so these runs are directly comparable to the existing lr 3e-4 per-isoform sweep. Used for the high-quality / low-quality label ordering experiment (train.py --quality-order), which needs the <split>_window_quality.tsv sidecars of prepare_droso_per_isoform.",
+  "cells": [
+    {
+      "id": "w1",
+      "window_bp": 1000,
+      "stride_bp": 500,
+      "micro_batch": 80,
+      "grad_accum": 1,
+      "score_batch": 64,
+      "amp": true,
+      "amp_dtype": "bf16",
+      "dropout": 0.0,
+      "gradient_checkpointing": true
+    }
+  ]
+}

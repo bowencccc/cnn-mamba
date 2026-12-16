@@ -60,6 +60,8 @@ def main():
         "--candidate-propensity-negative-weight", type=float, default=1.0
     )
     parser.add_argument("--record-gradient-norms", action="store_true")
+    parser.add_argument("--quality-order", choices=("hq_first", "lq_first"),
+                        help="passed to cnn_mamba.train --quality-order")
     parser.add_argument("--amp", action="store_true",
                         help="enable CUDA automatic mixed precision in training")
     parser.add_argument("--amp-dtype", choices=("fp16", "bf16"),
@@ -144,6 +146,8 @@ def main():
             ])
         if args.record_gradient_norms:
             command.append("--record-gradient-norms")
+        if args.quality_order:
+            command.extend(["--quality-order", args.quality_order])
         early_stopping = config.get("early_stopping")
         if early_stopping:
             command.extend([

@@ -20,6 +20,15 @@ with that transcript only, then removes exact duplicates:
 * ``val`` (3L) is copied unchanged from a union dataset so validation and
   checkpoint selection are identical to the union experiments. ``train`` and
   ``test`` (chrX, trained on in the chrxtrain regime) use per-isoform windows.
+
+Each per-isoform split also gets ``<split>_window_quality.tsv`` next to its
+directory, for ``train.py --quality-order``. A transcript is high quality when
+its EviAnn ``evidence`` is in ``--hq-evidence`` and its ``class`` in
+``--hq-classes``. A window's label sources are its own transcript plus every
+other-locus transcript with a splice/start/stop site in the window or a CDS
+segment overlapping it; the window is ``lq`` if any source is low quality.
+When duplicates collapse, the window is ``hq`` if any collapsed transcript
+gives an all-high-quality source set (the labels are identical).
 """
 
 from __future__ import annotations
@@ -42,9 +51,10 @@ SPLITS_PER_ISOFORM = ("train", "test")
 
 
 def parse_loci_and_phase(path: Path):
-    """Return {tid: locus} and {tid: [(start0, end0, phase)]} for EviAnn mRNAs."""
+    """Return {tid: locus}, {tid: [(start0, end0, phase)]} and
+    {tid: (evidence, class)} for EviAnn mRNAs."""
     accessions = set(pd_.CHROMS.values())
-    locus, phase = {}, defaultdict(list)
+    locus, phase, quality = {}, defaultdict(list), {}
     with pd_.open_text(path) as handle:
         for line in handle:
             if line.startswith("#") or not line.strip():
@@ -55,11 +65,15 @@ def parse_loci_and_phase(path: Path):
             attrs = pd_.gff_attrs(f[8])
             if f[2] == "mRNA" and attrs.get("ID"):
                 locus[attrs["ID"]] = attrs.get("Parent") or attrs.get("geneID") or attrs["ID"]
+                quality[attrs["ID"]] = (
+                    attrs.get("evidence", attrs.get("Evidence", "")).lower(),
+                    attrs.get("class", attrs.get("class_code", attrs.get("Class", ""))),
+                )
             elif f[2] == "CDS" and f[7] in {"0", "1", "2"} and f[6] in {"+", "-"}:
                 for tid in attrs.get("Parent", "").split(","):
                     if tid:
                         phase[tid].append((int(f[3]) - 1, int(f[4]), int(f[7])))
-    return locus, phase
+    return locus, phase, quality
 
 
 def local_phase(records, w0: int, width: int, strand: str):
@@ -93,7 +107,13 @@ def main() -> None:
     p.add_argument("--union-root", type=Path, required=True,
                    help="existing prepare_droso output root whose <cell>/val is copied")
     p.add_argument("--output-root", type=Path, required=True)
+    p.add_argument("--hq-evidence", default="complete",
+                   help="comma list of EviAnn evidence values counted as high quality")
+    p.add_argument("--hq-classes", default="=,k",
+                   help="comma list of EviAnn class codes counted as high quality")
     a = p.parse_args()
+    hq_evidence = {x.strip().lower() for x in a.hq_evidence.split(",") if x.strip()}
+    hq_classes = {x.strip() for x in a.hq_classes.split(",") if x.strip()}
     pd_.FASTA, pd_.EVIANN_GFF, pd_.REFERENCE_GTF = (
         a.fasta.resolve(), a.eviann_gff.resolve(), a.reference_gtf.resolve())
     config = json.loads(a.config.read_text())
@@ -101,7 +121,7 @@ def main() -> None:
 
     print("parsing annotations", flush=True)
     meta, exons, cds, _ = pd_.parse_eviann(pd_.EVIANN_GFF, "all")
-    locus, phase = parse_loci_and_phase(pd_.EVIANN_GFF)
+    locus, phase, quality = parse_loci_and_phase(pd_.EVIANN_GFF)
     tids = sorted(t for t in cds if cds[t] and t in meta)
     missing_locus = [t for t in tids if t not in locus]
     assert not missing_locus, f"transcripts without mRNA locus: {missing_locus[:5]}"
@@ -121,12 +141,25 @@ def main() -> None:
             for chrom, strand, pos in own[t][n]:
                 by_loci[n][(chrom, strand)][pos].add(locus[t])
     sorted_pos = {n: {k: sorted(v) for k, v in d.items()} for n, d in by_loci.items()}
+    # label-source quality: every site of every transcript, per (chrom, strand)
+    low_quality = {
+        t: not (quality.get(t, ("", ""))[0] in hq_evidence
+                and quality.get(t, ("", ""))[1] in hq_classes)
+        for t in tids}
+    site_owners = defaultdict(list)
+    for t in tids:
+        for n in pd_.SITE_TYPES:
+            for chrom, strand, pos in own[t][n]:
+                site_owners[(chrom, strand)].append((pos, t))
+    for k in site_owners:
+        site_owners[k].sort()
+    site_owner_pos = {k: [x[0] for x in v] for k, v in site_owners.items()}
     # CDS phase records of every transcript, per (chrom, strand), sorted by start
     recs = defaultdict(list)
     for t in tids:
         chrom, strand = meta[t]
         for s, e, ph in phase.get(t, []):
-            recs[(chrom, strand)].append((s, e, ph, locus[t]))
+            recs[(chrom, strand)].append((s, e, ph, locus[t], t))
     rec_starts, max_len = {}, {}
     for k in recs:
         recs[k].sort()
@@ -151,7 +184,9 @@ def main() -> None:
             sd.mkdir(parents=True, exist_ok=True)
             st = {"windows": 0, "positions": 0, "multi_label_positions": 0,
                   "transcript_windows_before_dedup": 0, "skipped_N": 0,
-                  "by_chrom": {}, "eviann_positive_bases": defaultdict(int)}
+                  "by_chrom": {}, "eviann_positive_bases": defaultdict(int),
+                  "quality_windows": {"hq": 0, "lq": 0}}
+            quality_rows = []
             for name in pd_.SPLITS[split]:
                 chrom = pd_.CHROMS[name]
                 L = fasta.get_reference_length(chrom)
@@ -185,8 +220,13 @@ def main() -> None:
                         lo_i = bisect.bisect_left(rec_starts.get(key, []), w0 - max_len.get(key, 0))
                         hi_i = bisect.bisect_left(rec_starts.get(key, []), w0 + W)
                         window_recs = [r for r in rs[lo_i:hi_i] if r[1] > w0]
-                        seen = set()
+                        seen = {}
                         st["positions"] += 1
+                        owners = site_owners.get(key, [])
+                        o0 = bisect.bisect_left(site_owner_pos.get(key, []), w0)
+                        o1 = bisect.bisect_right(site_owner_pos.get(key, []), w0 + W)
+                        window_owners = {o for _, o in owners[o0:o1]}
+                        window_cds_owners = {r[4] for r in window_recs}
                         for t in by_start[w0]:
                             st["transcript_windows_before_dedup"] += 1
                             lt = locus[t]
@@ -199,7 +239,7 @@ def main() -> None:
                                 sel |= {q for c, s_, q in own[t][n] if w0 <= q <= w0 + W}
                                 indexed[n] = sorted(sel)
                             e_splice, e_ss = pd_.labels_for_window(w0, strand, indexed, W)
-                            ph_recs = [(s, e, ph) for s, e, ph, l in window_recs if l != lt]
+                            ph_recs = [(s, e, ph) for s, e, ph, l, _ in window_recs if l != lt]
                             ph_recs += [(s, e, ph) for s, e, ph in phase.get(t, [])]
                             e_ph, e_cd = local_phase(ph_recs, w0, W, strand)
                             r_ph_w, r_cd_w = r_ph, r_cd
@@ -209,11 +249,18 @@ def main() -> None:
                             digest = hashlib.sha1(b"".join(
                                 np.ascontiguousarray(x).tobytes()
                                 for x in (e_splice, e_ss, e_ph, e_cd))).hexdigest()
+                            sources = {t} | {
+                                o for o in window_owners | window_cds_owners
+                                if locus[o] != lt}
+                            n_low = sum(low_quality[o] for o in sources)
                             if digest in seen:
+                                row = seen[digest]
+                                if n_low < row[3]:
+                                    row[2:5] = [len(sources), n_low, t]
                                 continue
-                            seen.add(digest)
-                            k = len(seen) - 1
+                            k = len(seen)
                             fn = f"{name}_{'plus' if strand == '+' else 'minus'}_{w0}_{k}.npz"
+                            seen[digest] = [fn, None, len(sources), n_low, t]
                             np.savez_compressed(
                                 sd / fn, sequence=sequence, labels=e_splice,
                                 start_stop_labels=e_ss, chess_labels=r_splice,
@@ -229,9 +276,18 @@ def main() -> None:
                             n_chrom += 1
                         if len(seen) > 1:
                             st["multi_label_positions"] += 1
+                        for row in seen.values():
+                            row[1] = "lq" if row[3] else "hq"
+                            st["quality_windows"][row[1]] += 1
+                            quality_rows.append(row)
                 st["by_chrom"][name] = n_chrom
                 print(f"[{cell['id']}:{split}] {name}: {n_chrom:,}", flush=True)
             st["eviann_positive_bases"] = dict(st["eviann_positive_bases"])
+            with open(out / f"{split}_window_quality.tsv", "w") as handle:
+                handle.write("file\tquality\tlabel_transcripts\tlow_quality_transcripts"
+                             "\tfocal_transcript\n")
+                for row in quality_rows:
+                    handle.write("\t".join(map(str, row)) + "\n")
             summary[split] = st
         # validation: copy the union windows unchanged
         src_val = a.union_root / cell["id"] / "val"
@@ -249,6 +305,16 @@ def main() -> None:
                 "(alternative isoforms of the same locus excluded); exact duplicates "
                 "(strand, start, EviAnn label arrays) removed. val: copied from union dataset."),
             "splits": pd_.SPLITS, "accessions": pd_.CHROMS, "summary": summary,
+            "window_quality": {
+                "high_quality_transcript": {"evidence": sorted(hq_evidence),
+                                            "class": sorted(hq_classes)},
+                "low_quality_transcripts": sum(low_quality.values()),
+                "transcripts": len(tids),
+                "rule": ("window is lq if any label source (own transcript, other-locus "
+                         "transcripts with a site in the window or a CDS segment overlapping "
+                         "it) is low quality; duplicates take the best collapsed transcript"),
+                "files": {s: f"{s}_window_quality.tsv" for s in SPLITS_PER_ISOFORM},
+            },
             "union_root": str(a.union_root.resolve()),
             "sources": {
                 "fasta": {"path": str(pd_.FASTA), "sha256": pd_.sha256(pd_.FASTA)},

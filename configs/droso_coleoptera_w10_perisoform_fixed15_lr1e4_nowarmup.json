@@ -1,0 +1,23 @@
+{
+  "schema": "cnn_mamba_k7_droso_coleoptera_w10_perisoform_fixed15_lr1e4_nowarmup_v1",
+  "seed": 42,
+  "epochs": 15,
+  "scheduler_epochs": 15,
+  "lr": 0.0001,
+  "warmup_epoch_fraction": 0.0,
+  "notes": "10 kb version of droso_coleoptera_w1_seeds_fixed15_perisoform_lr1e4_mb40x2.json for the Human-init quality-order experiment: per-isoform 10 kb windows (stride 5 kb, the Human pretraining geometry), fixed 15 epochs with cosine over 15, peak lr 1e-4, no warmup (warmup_epoch_fraction 0 gives a 1-step warmup, i.e. full lr from the first step), dropout 0. Run with --init-checkpoint (Human seed 42) and optionally run_cell.py --quality-order. Gradient checkpointing is on so the three runs fit beside the Human training (measured peak 1.4 GiB reserved at 4x2); it recomputes activations and does not change the training objective.",
+  "cells": [
+    {
+      "id": "w10",
+      "window_bp": 10000,
+      "stride_bp": 5000,
+      "micro_batch": 4,
+      "grad_accum": 2,
+      "score_batch": 8,
+      "amp": true,
+      "amp_dtype": "bf16",
+      "dropout": 0.0,
+      "gradient_checkpointing": true
+    }
+  ]
+}

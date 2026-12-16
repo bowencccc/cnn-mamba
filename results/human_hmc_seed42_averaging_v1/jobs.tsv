@@ -1,0 +1,3 @@
+ap2_epochs_03_05	/home/bchen103/cnn-mamba/models/averaged/human_mouse_chicken_refseq_splicehuman_seed42_chr1held/ap2_epochs_03_05.pt	/home/bchen103/cnn-mamba/data/processed/human_refseq_w10_split42
+ap3_epochs_02_03_05	/home/bchen103/cnn-mamba/models/averaged/human_mouse_chicken_refseq_splicehuman_seed42_chr1held/ap3_epochs_02_03_05.pt	/home/bchen103/cnn-mamba/data/processed/human_refseq_w10_split42
+ap4_epochs_02_03_05_06	/home/bchen103/cnn-mamba/models/averaged/human_mouse_chicken_refseq_splicehuman_seed42_chr1held/ap4_epochs_02_03_05_06.pt	/home/bchen103/cnn-mamba/data/processed/human_refseq_w10_split42

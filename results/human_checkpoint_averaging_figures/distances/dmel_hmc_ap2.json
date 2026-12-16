@@ -1,0 +1,14 @@
+{
+  "label": "Dmel human-init lr1e-4 s42 ap2",
+  "checkpoint_dir": "runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed42/chrxtrain/w1/epoch_checkpoints",
+  "epochs": [
+    2,
+    3
+  ],
+  "pairwise": {
+    "2-3": 0.02100995182991028
+  },
+  "max_pairwise": 0.02100995182991028,
+  "mean_pairwise": 0.02100995182991028,
+  "epoch_span": 1
+}

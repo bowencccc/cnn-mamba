@@ -1,0 +1,17 @@
+{
+  "label": "perisoform_all ap3",
+  "checkpoint_dir": "runs/human/human_rodentia_joint_frame_beta010_es5_bf16_perisoform_all_v1/chr1train/epoch_checkpoints",
+  "epochs": [
+    4,
+    5,
+    6
+  ],
+  "pairwise": {
+    "4-5": 0.06094900891184807,
+    "4-6": 0.09289409220218658,
+    "5-6": 0.048368409276008606
+  },
+  "max_pairwise": 0.09289409220218658,
+  "mean_pairwise": 0.06740383679668109,
+  "epoch_span": 2
+}

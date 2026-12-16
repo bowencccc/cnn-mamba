@@ -17,6 +17,11 @@
 #      complete when not the default, e.g. the per-isoform windows)
 #      INIT_CHECKPOINT (optional: initialize every seed's model, backbone and heads,
 #      from this checkpoint; fresh optimizer/scheduler)
+#      CELL (default w1; the config's cell id and the subdirectory of PROCESSED_ROOT,
+#      e.g. w10 with a 10 kb config and an already complete PROCESSED_ROOT)
+#      EVAL_BATCH (default 64; calibration and joint-frame scoring batch, use 8 for w10)
+#      QUALITY_ORDER (optional: hq_first or lq_first, train.py --quality-order; needs the
+#      <split>_window_quality.tsv sidecars of prepare_droso_per_isoform)
 
 set -euo pipefail
 
@@ -28,15 +33,15 @@ seeds="${SEEDS:-42 43 44 45 46}"
 config="$repo_dir/${SWEEP_CONFIG:-configs/droso_coleoptera_w1_seeds.json}"
 source_gff="$repo_dir/data/raw/GCF_000001215.4_Release_6_plus_ISO1_MT_genomic.fna.pseudo_label.coleoptera.gff.gz"
 processed_root="$repo_dir/${PROCESSED_ROOT:-data/processed/coleoptera_eviann_w1_v1}"
-data_root="$processed_root/w1"
+cell="${CELL:-w1}"
+data_root="$processed_root/$cell"
 chrx_eviann="$repo_dir/data/processed/coleoptera_eviann_v1/chrX_plus_EviAnn_CDS.gff"
 fasta="$repo_dir/data/raw/dmel_genome.fa"
 chrx_fasta="$repo_dir/data/raw/dmel_chrX.fa"
 reference="$repo_dir/data/raw/dmel_chrX_plus_CDS_reference.gtf"
 sweep="${SWEEP_TAG:-coleoptera_w1_seed_sweep_v1}"
 eval_checkpoints="${EVAL_CHECKPOINTS:-best}"
-cell=w1
-batch_size=64
+batch_size="${EVAL_BATCH:-64}"
 
 export PYTHONPATH="$repo_dir/src${PYTHONPATH:+:$PYTHONPATH}"
 cd "$repo_dir"
@@ -71,6 +76,7 @@ chrom_len="$(awk '$1 == "NC_004354.4" {print $2}' "$fasta.fai")"
 [[ -n "$chrom_len" ]] || { echo "NC_004354.4 missing from $fasta.fai" >&2; exit 1; }
 
 if [[ ! -f "$processed_root/.complete.json" ]]; then
+    [[ "$cell" == w1 ]] || { echo "$processed_root is not complete; prepare it first" >&2; exit 1; }
     log "preparing 1 kb windows"
     "$python_bin" -m cnn_mamba.prepare_droso \
         --config "$config" --fasta "$fasta" --eviann-gff "$source_gff" \
@@ -96,7 +102,8 @@ for seed in $seeds; do
             --data-root "$data_root" \
             --frame-dilation 3 --joint-frame-aux-weight 0.1 \
             --joint-noncoding-weight 0.1 --candidate-negative-weight 1.0 \
-            ${INIT_CHECKPOINT:+--init-checkpoint "$INIT_CHECKPOINT"}
+            ${INIT_CHECKPOINT:+--init-checkpoint "$INIT_CHECKPOINT"} \
+            ${QUALITY_ORDER:+--quality-order "$QUALITY_ORDER"}
     fi
 
     for ckpt in $eval_checkpoints; do

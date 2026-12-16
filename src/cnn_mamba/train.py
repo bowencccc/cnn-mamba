@@ -82,6 +82,60 @@ class IsoformGroupSampler(Sampler):
                 yield int(members[torch.randint(len(members), (1,), generator=self.generator)])
 
 
+class QualityOrderSampler(Sampler):
+    """Every training window once per epoch, one quality group before the other.
+
+    ``quality`` holds "hq"/"lq" per file index. Each epoch shuffles each group
+    with the training generator (so --resume restores it) and yields the
+    ``first`` group, then the other.
+    """
+
+    def __init__(self, quality, first, generator):
+        if first not in {"hq", "lq"}:
+            raise ValueError(f"unknown first group: {first!r}")
+        second = "lq" if first == "hq" else "hq"
+        self.groups = [
+            torch.tensor([i for i, q in enumerate(quality) if q == name], dtype=torch.long)
+            for name in (first, second)
+        ]
+        self.generator = generator
+
+    def __len__(self):
+        return sum(len(group) for group in self.groups)
+
+    def __iter__(self):
+        for group in self.groups:
+            order = torch.randperm(len(group), generator=self.generator)
+            yield from group[order].tolist()
+
+
+def load_window_quality(files):
+    """Read <split>_window_quality.tsv next to each training split directory."""
+    tables = {}
+    quality = []
+    for path in files:
+        directory = os.path.dirname(path)
+        if directory not in tables:
+            sidecar = Path(directory).parent / f"{Path(directory).name}_window_quality.tsv"
+            if not sidecar.is_file():
+                raise FileNotFoundError(
+                    f"--quality-order needs {sidecar} (prepare_droso_per_isoform writes it)"
+                )
+            with open(sidecar) as handle:
+                header = handle.readline().rstrip("\n").split("\t")
+                file_col, quality_col = header.index("file"), header.index("quality")
+                tables[directory] = {
+                    fields[file_col]: fields[quality_col]
+                    for fields in (line.rstrip("\n").split("\t") for line in handle)
+                }
+        name = os.path.basename(path)
+        value = tables[directory].get(name)
+        if value not in {"hq", "lq"}:
+            raise ValueError(f"no hq/lq quality for {path} in its window-quality sidecar")
+        quality.append(value)
+    return quality
+
+
 REFERENCE_TRAINING_KEYS = {
     "labels": ("reference_labels", "chess_labels"),
     "start_stop_labels": ("reference_start_stop_labels", "chess_start_stop_labels"),
@@ -602,6 +656,14 @@ def main():
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--epochs", type=int, default=2)
     parser.add_argument(
+        "--snapshot-every-steps", type=int, default=0,
+        help="Also save the model weights every N optimizer steps (from "
+             "--snapshot-start-epoch on) to OUTPUT_DIR/step_snapshots/, for "
+             "averaging checkpoints that are closer together than one epoch. "
+             "0 (default) disables snapshots; training is unchanged either way.",
+    )
+    parser.add_argument("--snapshot-start-epoch", type=int, default=1)
+    parser.add_argument(
         "--scheduler-epochs", type=int,
         help=(
             "Epoch horizon for cosine LR decay. Defaults to --epochs. If the "
@@ -826,6 +888,15 @@ def main():
         ),
     )
     parser.add_argument(
+        "--quality-order", choices=("hq_first", "lq_first"),
+        help=(
+            "Visit every training window once per epoch, all high-quality windows "
+            "(shuffled) before all low-quality ones, or the reverse. Quality comes "
+            "from <split>_window_quality.tsv next to each training split directory "
+            "(prepare_droso_per_isoform). Default: plain shuffling."
+        ),
+    )
+    parser.add_argument(
         "--splice-unsupervised-prefixes",
         type=lambda text: tuple(sorted({p.strip() for p in text.split(",") if p.strip()})),
         default=(),
@@ -840,6 +911,8 @@ def main():
     args = parser.parse_args()
     if args.splice_unsupervised_prefixes and args.mode != "baseline":
         parser.error("--splice-unsupervised-prefixes requires --mode baseline")
+    if args.quality_order and args.isoform_sampling:
+        parser.error("--quality-order and --isoform-sampling are mutually exclusive")
     if args.all_splits_as_train and args.include_test_in_train:
         parser.error(
             "--all-splits-as-train and --include-test-in-train are mutually exclusive"
@@ -864,6 +937,8 @@ def main():
             "backbone initialization checkpoint not found: "
             f"{args.init_backbone_checkpoint}"
         )
+    if args.snapshot_every_steps < 0 or args.snapshot_start_epoch < 1:
+        parser.error("--snapshot-every-steps must be >= 0 and --snapshot-start-epoch >= 1")
     if args.early_stopping_patience < 0:
         parser.error("--early-stopping-patience must be non-negative")
     if args.scheduler_epochs is not None and args.scheduler_epochs <= 0:
@@ -1029,7 +1104,20 @@ def main():
         persistent_workers=args.workers > 0,
         prefetch_factor=2 if args.workers > 0 else None,
     )
-    if args.isoform_sampling:
+    if args.quality_order:
+        window_quality = load_window_quality(train_data.files)
+        train_sampler = QualityOrderSampler(
+            window_quality, args.quality_order.split("_", 1)[0], generator
+        )
+        logger.info(
+            f"quality order {args.quality_order}: "
+            f"hq={window_quality.count('hq'):,} lq={window_quality.count('lq'):,} windows per epoch"
+        )
+        train_loader = DataLoader(
+            train_data, batch_size=args.batch_size, sampler=train_sampler,
+            drop_last=True, **loader_kwargs
+        )
+    elif args.isoform_sampling:
         train_sampler = IsoformGroupSampler(train_data.files, generator)
         train_loader = DataLoader(
             train_data, batch_size=args.batch_size, sampler=train_sampler,
@@ -1237,6 +1325,45 @@ def main():
     def scheduled_lr(step):
         return cosine_learning_rate(step, args.lr, scheduler_steps, warmup)
 
+    def run_config():
+        return {
+            key: str(value) if isinstance(value, Path) else value
+            for key, value in vars(args).items()
+        } | {
+            "data_root": str(args.data_root), "output_dir": str(output_dir),
+            "init_checkpoint": (
+                None if args.init_checkpoint is None
+                else str(args.init_checkpoint.resolve())
+            ),
+            "init_backbone_checkpoint": (
+                None if args.init_backbone_checkpoint is None
+                else str(args.init_backbone_checkpoint.resolve())
+            ),
+            "initialization": initialization,
+            "d_model": 192, "d_state": 64, "n_layers": 8, "dropout": args.dropout,
+            "regime": "chrxtrain" if args.include_test_in_train else "heldout",
+        }
+
+    snapshot_dir = output_dir / "step_snapshots"
+
+    def maybe_save_snapshot(epoch, step, lr):
+        """Weights-only checkpoint every --snapshot-every-steps optimizer steps."""
+        if (args.snapshot_every_steps <= 0 or epoch < args.snapshot_start_epoch
+                or step % args.snapshot_every_steps):
+            return
+        snapshot_dir.mkdir(exist_ok=True)
+        path = snapshot_dir / f"step_{step:08d}.pt"
+        temporary = path.with_suffix(".pt.tmp")
+        torch.save({
+            "format": "cnn_mamba_step_snapshot_v1",
+            "epoch": epoch,
+            "optimizer_step": step,
+            "learning_rate": lr,
+            "model_state_dict": {k: v.detach().cpu() for k, v in model.state_dict().items()},
+            "config": run_config(),
+        }, temporary)
+        temporary.replace(path)
+
     history, best_score, optimizer_step, start_epoch = [], -1.0, 0, 1
     epochs_without_improvement = 0
     last_checkpoint = output_dir / "last_model.pt"
@@ -1262,7 +1389,7 @@ def main():
 
     logger.info(
         f"mode={args.mode} device={torch.cuda.get_device_name(0)} train={len(train_data):,} "
-        f"isoform_sampling={args.isoform_sampling} "
+        f"isoform_sampling={args.isoform_sampling} quality_order={args.quality_order} "
         f"training_labels={args.training_labels} "
         f"train_per_epoch={len(train_sampler) if train_sampler is not None else len(train_data):,} "
         f"val={len(val_data) if val_data is not None else 0:,} "
@@ -1556,6 +1683,7 @@ def main():
                 optimizer.zero_grad(set_to_none=True)
                 accumulated = 0
                 optimizer_step += 1
+                maybe_save_snapshot(epoch, optimizer_step, lr)
             totals["loss"] += float(loss.item())
             totals["splice"] += float(splice_loss.item())
             totals["ss"] += float(ss_loss.item())
@@ -1577,6 +1705,7 @@ def main():
                 optimizer.step()
             optimizer.zero_grad(set_to_none=True)
             optimizer_step += 1
+            maybe_save_snapshot(epoch, optimizer_step, lr)
 
         if args.all_splits_as_train:
             metrics, validation_losses = None, None
@@ -1690,23 +1819,7 @@ def main():
             "mean_AP": mean_ap,
             "best_validation_mean_AP": None if metrics is None else best_score,
             "epochs_without_improvement": epochs_without_improvement,
-            "config": {
-                key: str(value) if isinstance(value, Path) else value
-                for key, value in vars(args).items()
-            } | {
-                "data_root": str(args.data_root), "output_dir": str(output_dir),
-                "init_checkpoint": (
-                    None if args.init_checkpoint is None
-                    else str(args.init_checkpoint.resolve())
-                ),
-                "init_backbone_checkpoint": (
-                    None if args.init_backbone_checkpoint is None
-                    else str(args.init_backbone_checkpoint.resolve())
-                ),
-                "initialization": initialization,
-                "d_model": 192, "d_state": 64, "n_layers": 8, "dropout": args.dropout,
-                "regime": "chrxtrain" if args.include_test_in_train else "heldout",
-            },
+            "config": run_config(),
         }
         torch.save(checkpoint, output_dir / "last_model.pt")
         epoch_dir = output_dir / "epoch_checkpoints"
