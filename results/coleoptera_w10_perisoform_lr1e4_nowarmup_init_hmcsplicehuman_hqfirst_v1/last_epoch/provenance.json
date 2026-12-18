@@ -1,0 +1,15 @@
+{
+  "sweep": "coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_hqfirst_v1",
+  "cell": "w10",
+  "regime": "chrxtrain",
+  "checkpoint": "last",
+  "seeds": [
+    42
+  ],
+  "uniann_commits": [
+    "08eaf15"
+  ],
+  "uniann_policy": "latest origin/main pulled before every seed's UniAnn step",
+  "uniann_scaling": "four-state vector scaling (fit on 3L validation), then UniAnn's own built-in coding-frame scaling (convert_coding_frame.pl)",
+  "caveat": "chrxtrain: chrX is in the training set, so chrX AUPRC and UniAnn locus metrics are not held-out estimates."
+}
