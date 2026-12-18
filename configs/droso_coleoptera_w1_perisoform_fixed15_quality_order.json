@@ -1,0 +1,21 @@
+{
+  "schema": "cnn_mamba_k7_droso_coleoptera_w1_perisoform_fixed15_quality_order_v1",
+  "seed": 42,
+  "epochs": 15,
+  "scheduler_epochs": 15,
+  "notes": "1 kb per-isoform quality-order experiment at peak lr 3e-4: micro_batch 80 x grad_accum 1, 200-step warmup, cosine over 15 epochs, dropout 0, bf16, and gradient checkpointing. Used with train.py --quality-order and <split>_window_quality.tsv sidecars from prepare_droso_per_isoform.",
+  "cells": [
+    {
+      "id": "w1",
+      "window_bp": 1000,
+      "stride_bp": 500,
+      "micro_batch": 80,
+      "grad_accum": 1,
+      "score_batch": 64,
+      "amp": true,
+      "amp_dtype": "bf16",
+      "dropout": 0.0,
+      "gradient_checkpointing": true
+    }
+  ]
+}

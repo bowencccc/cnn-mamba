@@ -122,6 +122,55 @@ class IsoformGroupSampler(Sampler):
                 yield int(members[torch.randint(len(members), (1,), generator=self.generator)])
 
 
+class QualityOrderSampler(Sampler):
+    """Visit every window once per epoch, one quality group before the other."""
+
+    def __init__(self, quality, first, generator):
+        if first not in {"hq", "lq"}:
+            raise ValueError(f"unknown first group: {first!r}")
+        second = "lq" if first == "hq" else "hq"
+        self.groups = [
+            torch.tensor([i for i, q in enumerate(quality) if q == name], dtype=torch.long)
+            for name in (first, second)
+        ]
+        self.generator = generator
+
+    def __len__(self):
+        return sum(len(group) for group in self.groups)
+
+    def __iter__(self):
+        for group in self.groups:
+            order = torch.randperm(len(group), generator=self.generator)
+            yield from group[order].tolist()
+
+
+def load_window_quality(files):
+    """Read <split>_window_quality.tsv next to each training split directory."""
+    tables = {}
+    quality = []
+    for path in files:
+        directory = os.path.dirname(path)
+        if directory not in tables:
+            sidecar = Path(directory).parent / f"{Path(directory).name}_window_quality.tsv"
+            if not sidecar.is_file():
+                raise FileNotFoundError(
+                    f"--quality-order needs {sidecar} (prepare_droso_per_isoform writes it)"
+                )
+            with open(sidecar) as handle:
+                header = handle.readline().rstrip("\n").split("\t")
+                file_col, quality_col = header.index("file"), header.index("quality")
+                tables[directory] = {
+                    fields[file_col]: fields[quality_col]
+                    for fields in (line.rstrip("\n").split("\t") for line in handle)
+                }
+        name = os.path.basename(path)
+        value = tables[directory].get(name)
+        if value not in {"hq", "lq"}:
+            raise ValueError(f"no hq/lq quality for {path} in its window-quality sidecar")
+        quality.append(value)
+    return quality
+
+
 REFERENCE_TRAINING_KEYS = {
     "labels": ("reference_labels", "chess_labels"),
     "start_stop_labels": ("reference_start_stop_labels", "chess_start_stop_labels"),
@@ -921,6 +970,15 @@ def main():
         ),
     )
     parser.add_argument(
+        "--quality-order", choices=("hq_first", "lq_first"),
+        help=(
+            "Visit every training window once per epoch, all high-quality windows "
+            "(shuffled) before all low-quality ones, or the reverse. Quality comes "
+            "from <split>_window_quality.tsv next to each training split directory "
+            "(prepare_droso_per_isoform). Default: plain shuffling."
+        ),
+    )
+    parser.add_argument(
         "--splice-unsupervised-prefixes",
         type=lambda text: tuple(sorted({p.strip() for p in text.split(",") if p.strip()})),
         default=(),
@@ -933,6 +991,8 @@ def main():
         ),
     )
     args = parser.parse_args()
+    if args.quality_order and args.isoform_sampling:
+        parser.error("--quality-order and --isoform-sampling are mutually exclusive")
     if args.splice_unsupervised_prefixes and args.mode != "baseline":
         parser.error("--splice-unsupervised-prefixes requires --mode baseline")
     if args.all_splits_as_train and args.include_test_in_train:
@@ -1137,7 +1197,20 @@ def main():
         persistent_workers=args.workers > 0,
         prefetch_factor=2 if args.workers > 0 else None,
     )
-    if args.isoform_sampling:
+    if args.quality_order:
+        window_quality = load_window_quality(train_data.files)
+        train_sampler = QualityOrderSampler(
+            window_quality, args.quality_order.split("_", 1)[0], generator
+        )
+        logger.info(
+            f"quality order {args.quality_order}: "
+            f"hq={window_quality.count('hq'):,} lq={window_quality.count('lq'):,} windows per epoch"
+        )
+        train_loader = DataLoader(
+            train_data, batch_size=args.batch_size, sampler=train_sampler,
+            drop_last=True, **loader_kwargs
+        )
+    elif args.isoform_sampling:
         train_sampler = IsoformGroupSampler(train_data.files, generator)
         train_loader = DataLoader(
             train_data, batch_size=args.batch_size, sampler=train_sampler,
@@ -1379,7 +1452,7 @@ def main():
 
     logger.info(
         f"mode={args.mode} device={torch.cuda.get_device_name(0)} train={len(train_data):,} "
-        f"isoform_sampling={args.isoform_sampling} "
+        f"isoform_sampling={args.isoform_sampling} quality_order={args.quality_order} "
         f"training_labels={args.training_labels} "
         f"train_per_epoch={len(train_sampler) if train_sampler is not None else len(train_data):,} "
         f"val={len(val_data) if val_data is not None else 0:,} "

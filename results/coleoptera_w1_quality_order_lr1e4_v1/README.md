@@ -18,7 +18,7 @@ These are **3L validation metrics only**. UniAnn inference and strict locus-leve
 
 ## Configuration and provenance
 
-- Code: `belief-probe-v1`, starting commit `05c4c08726c81f34651592394116f4560d52ef9b`
+- Training revision: `05c4c08726c81f34651592394116f4560d52ef9b`; the quality-order implementation and these results were subsequently ported to `main`
 - Arms: `shuffle`, `hq_first`, `lq_first`
 - Seeds: 42, 43, 44, 45, 46 (15 completed runs)
 - Optimizer schedule: peak lr `1e-4`, 15 fixed epochs, 200 warmup steps, cosine scheduler over 15 epochs
