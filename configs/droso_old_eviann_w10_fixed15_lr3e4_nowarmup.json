@@ -1,0 +1,23 @@
+{
+  "schema": "cnn_mamba_k7_droso_old_eviann_w10_fixed15_lr3e4_nowarmup_v1",
+  "seed": 42,
+  "epochs": 15,
+  "scheduler_epochs": 15,
+  "lr": 0.0003,
+  "warmup_epoch_fraction": 0.0,
+  "notes": "Label-source test. Identical recipe to cybertron's Human-only epoch-10 Dmel run on the current Coleoptera per-isoform data (lr 3e-4, cosine over 15, no warmup, dropout 0, bf16, effective batch 8, gradient checkpointing, fixed 15 epochs, seed 42, chrxtrain), but trained on the OLD Dmel data (data/processed/cds_gating/w10_frame, labels from dmel_eviann_pseudo_label.gff). Differs from the current data in labels AND window policy (union windows: 17,754 train + 4,917 chrX; val 3L 5,859), so it tests 'old data vs new data', not labels alone.",
+  "cells": [
+    {
+      "id": "w10_frame",
+      "window_bp": 10000,
+      "stride_bp": 5000,
+      "micro_batch": 4,
+      "grad_accum": 2,
+      "score_batch": 8,
+      "amp": true,
+      "amp_dtype": "bf16",
+      "dropout": 0.0,
+      "gradient_checkpointing": true
+    }
+  ]
+}

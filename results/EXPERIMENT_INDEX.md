@@ -39,6 +39,14 @@ external.
   per-isoform construction while holding the Coleoptera EviAnn source,
   validation set and training recipe fixed. Union windows recover 4.06 UniAnn
   F1 but only 0.41 EviAnn+UniAnn F1 at the best checkpoint.
+- `droso_old_eviann_label_test_v1/`: homelab old-data controls using the
+  current `lr=3e-4` recipe. Human-only and H+M+C initialization reach 89.43
+  and 89.30 EviAnn+UniAnn F1, respectively, showing that the current sparse
+  Coleoptera pseudo-label data rather than either initialization is the main
+  source of the modern regression.
+- `hmc_zeroshot_dmel_chrx_v1/`: H+M+C seed-42 checkpoint evaluated on Dmel
+  without Dmel training. Splice sites transfer partially, while start/stop and
+  complete-gene reconstruction still require Dmel fine-tuning.
 - `mlm_transfer_v1/` and `mlm_transfer_regularization_v1/`: Human MLM transfer
   and retention controls (backbone LR multiplier and staged freezing).
 - `incomplete_label_v1/`, `incomplete_label_v2/`, and `incomplete_label_v3/`:

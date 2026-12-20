@@ -1,0 +1,23 @@
+{
+  "schema": "cnn_mamba_k7_droso_coleoptera_w10_perisoform_lr3e4_ga10_warmup_v1",
+  "seed": 42,
+  "epochs": 5,
+  "scheduler_epochs": 15,
+  "lr": 0.0003,
+  "warmup_epoch_fraction": 0.25,
+  "notes": "Learning-rate test for the 10 kb Human-init setting. The 15-epoch lr 1e-4 arm (droso_coleoptera_w10_perisoform_fixed15_lr1e4_nowarmup.json) peaks at epoch 1 and then decays for 14 epochs; this raises lr to 3e-4, the value the 1 kb random-init ladder found best, and fixes the two things that made 3e-4 unsafe at 10 kb. grad_accum 10 lifts the effective batch from 8 to 40 windows (micro_batch stays 4, so activation memory is unchanged) and cuts optimizer steps per epoch from 4,017 to 804. warmup_epoch_fraction 0.25 gives 201 warmup steps, matching the 200 every 1 kb run uses; the lr 1e-4 arm had 1. Cosine is kept over 15 epochs while only 5 are run, so the lr trajectory matches the baseline arm epoch for epoch and the comparison is apples to apples; resume to extend. Three factors change at once (lr, batch, warmup), so this tests a recipe, not a single cause.",
+  "cells": [
+    {
+      "id": "w10",
+      "window_bp": 10000,
+      "stride_bp": 5000,
+      "micro_batch": 4,
+      "grad_accum": 10,
+      "score_batch": 8,
+      "amp": true,
+      "amp_dtype": "bf16",
+      "dropout": 0.0,
+      "gradient_checkpointing": true
+    }
+  ]
+}
