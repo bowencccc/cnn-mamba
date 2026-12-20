@@ -34,6 +34,11 @@ external.
   per-isoform comparison of random initialization against the old Human-only
   supervised epoch-10 checkpoint at peak LR `3e-4`. Human initialization gives
   a small improvement and does not explain the modern result degradation.
+- `coleoptera_w10_union_vs_perisoform_lr3e4_v1/`: seed-42 random-initialization
+  control comparing the old union-window construction with the current
+  per-isoform construction while holding the Coleoptera EviAnn source,
+  validation set and training recipe fixed. Union windows recover 4.06 UniAnn
+  F1 but only 0.41 EviAnn+UniAnn F1 at the best checkpoint.
 - `mlm_transfer_v1/` and `mlm_transfer_regularization_v1/`: Human MLM transfer
   and retention controls (backbone LR multiplier and staged freezing).
 - `incomplete_label_v1/`, `incomplete_label_v2/`, and `incomplete_label_v3/`:

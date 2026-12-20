@@ -1,0 +1,5 @@
+construction	checkpoint	checkpoint_epoch	best_epoch	train_hours	train_windows_with_chrX	checkpoint_val_mean_AP	chrX_AUPRC_donor	chrX_AUPRC_acceptor	chrX_AUPRC_start	chrX_AUPRC_stop	chrX_AUPRC_mean	UniAnn_f1	EviAnn+UniAnn_f1
+union	best	11	11	4.64	19555	0.899809	0.951777	0.946792	0.835831	0.889189	0.905898	73.1809	84.3373
+per_isoform	best	8	8	7.45	32139	0.885959	0.946719	0.944747	0.823451	0.867080	0.895499	69.1210	83.9283
+union	last	15	11	4.64	19555	0.886955	0.959538	0.956749	0.825762	0.869685	0.902934	73.3270	84.2745
+per_isoform	last	15	8	7.45	32139	0.851805	0.955773	0.949485	0.809580	0.839908	0.888686	73.3473	82.4347
