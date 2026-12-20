@@ -30,6 +30,10 @@ external.
   early stopping as the main explanation for the failed seed.
 - `droso_human_pretrain_comparison_v1/`: random initialization versus Human
   MLM-pretrained initialization on the matched Drosophila task.
+- `coleoptera_w10_random_vs_humanonly_lr3e4_v1/`: matched 10 kb Dmel
+  per-isoform comparison of random initialization against the old Human-only
+  supervised epoch-10 checkpoint at peak LR `3e-4`. Human initialization gives
+  a small improvement and does not explain the modern result degradation.
 - `mlm_transfer_v1/` and `mlm_transfer_regularization_v1/`: Human MLM transfer
   and retention controls (backbone LR multiplier and staged freezing).
 - `incomplete_label_v1/`, `incomplete_label_v2/`, and `incomplete_label_v3/`:

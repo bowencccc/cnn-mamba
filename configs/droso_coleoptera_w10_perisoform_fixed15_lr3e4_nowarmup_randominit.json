@@ -1,0 +1,23 @@
+{
+  "schema": "cnn_mamba_k7_droso_coleoptera_w10_perisoform_fixed15_lr3e4_nowarmup_randominit_v1",
+  "seed": 42,
+  "epochs": 15,
+  "scheduler_epochs": 15,
+  "lr": 0.0003,
+  "warmup_epoch_fraction": 0.0,
+  "notes": "Exact random-initialization control for the Human-only epoch-10 Dmel transfer run: same 10 kb per-isoform data, seed 42, shuffle order, peak lr 3e-4, fixed 15 epochs, cosine over 15 epochs, no warmup, dropout 0, BF16, gradient checkpointing, and effective batch 8. No initialization checkpoint is loaded.",
+  "cells": [
+    {
+      "id": "w10",
+      "window_bp": 10000,
+      "stride_bp": 5000,
+      "micro_batch": 4,
+      "grad_accum": 2,
+      "score_batch": 8,
+      "amp": true,
+      "amp_dtype": "bf16",
+      "dropout": 0.0,
+      "gradient_checkpointing": true
+    }
+  ]
+}

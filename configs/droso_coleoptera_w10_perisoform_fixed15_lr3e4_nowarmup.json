@@ -1,0 +1,23 @@
+{
+  "schema": "cnn_mamba_k7_droso_coleoptera_w10_perisoform_fixed15_lr3e4_nowarmup_v1",
+  "seed": 42,
+  "epochs": 15,
+  "scheduler_epochs": 15,
+  "lr": 0.0003,
+  "warmup_epoch_fraction": 0.0,
+  "notes": "Matched to the current 10 kb per-isoform Human-init Dmel recipe, but initialized from the old Human-only supervised epoch-10 checkpoint and using peak lr 3e-4. Fixed 15 epochs, cosine over 15, no warmup, dropout 0, BF16, effective batch 8.",
+  "cells": [
+    {
+      "id": "w10",
+      "window_bp": 10000,
+      "stride_bp": 5000,
+      "micro_batch": 4,
+      "grad_accum": 2,
+      "score_batch": 8,
+      "amp": true,
+      "amp_dtype": "bf16",
+      "dropout": 0.0,
+      "gradient_checkpointing": true
+    }
+  ]
+}

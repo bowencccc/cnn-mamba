@@ -1,0 +1,5 @@
+initialization	checkpoint	checkpoint_epoch	best_epoch	train_hours	checkpoint_val_mean_AP	chrX_AUPRC_donor	chrX_AUPRC_acceptor	chrX_AUPRC_start	chrX_AUPRC_stop	chrX_AUPRC_mean	UniAnn_f1	EviAnn+UniAnn_f1
+human_only_epoch10	best	6	6	7.44	0.894509	0.951129	0.945245	0.833968	0.877473	0.901954	70.1501	84.0466
+random	best	8	8	7.45	0.885959	0.946719	0.944747	0.823451	0.867080	0.895499	69.1210	83.9283
+human_only_epoch10	last	15	6	7.44	0.865206	0.957179	0.956689	0.820183	0.862728	0.899195	73.4591	84.1921
+random	last	15	8	7.45	0.851805	0.955773	0.949485	0.809580	0.839908	0.888686	73.3473	82.4347
