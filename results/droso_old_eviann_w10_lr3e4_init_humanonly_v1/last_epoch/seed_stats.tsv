@@ -1,0 +1,19 @@
+metric	n	mean	sd	min	max	range
+best_epoch	1	10		10	10	0
+train_hours	1	7.04		7.04	7.04	0
+val_mean_AP	1	0.915218		0.915218	0.915218	0
+chrX_AUPRC_donor	1	0.966839		0.966839	0.966839	0
+chrX_AUPRC_acceptor	1	0.962739		0.962739	0.962739	0
+chrX_AUPRC_start	1	0.892684		0.892684	0.892684	0
+chrX_AUPRC_stop	1	0.905053		0.905053	0.905053	0
+chrX_AUPRC_mean	1	0.931829		0.931829	0.931829	0
+UniAnn_sn	1	79.1		79.1	79.1	0
+UniAnn_pr	1	78.6		78.6	78.6	0
+UniAnn_f1	1	78.8492		78.8492	78.8492	0
+UniAnn_predicted_loci	1	1076		1076	1076	0
+UniAnn_matched_loci	1	846		846	846	0
+EviAnn+UniAnn_sn	1	89.6		89.6	89.6	0
+EviAnn+UniAnn_pr	1	89.2		89.2	89.2	0
+EviAnn+UniAnn_f1	1	89.3996		89.3996	89.3996	0
+EviAnn+UniAnn_predicted_loci	1	1069		1069	1069	0
+EviAnn+UniAnn_matched_loci	1	959		959	959	0

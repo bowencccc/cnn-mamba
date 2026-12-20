@@ -1,0 +1,23 @@
+{
+  "schema": "cnn_mamba_k7_droso_old_eviann_w10_hmc_init_8of15_lr3e4_nowarmup_v1",
+  "seed": 42,
+  "epochs": 8,
+  "scheduler_epochs": 15,
+  "lr": 0.0003,
+  "warmup_epoch_fraction": 0.0,
+  "notes": "Init test. Identical to droso_old_eviann_w10_fixed15_lr3e4_nowarmup (old Dmel data, lr 3e-4, cosine scheduled over 15, no warmup, dropout 0, bf16, effective batch 8, seed 42) but initialized from the H+M+C seed-42 best checkpoint and stopped after 8 epochs. Asks whether H+M+C init climbs slowly like the Human-only init did (val AP 0.874 -> 0.915) or peaks at epoch 1 as on the current data.",
+  "cells": [
+    {
+      "id": "w10_frame",
+      "window_bp": 10000,
+      "stride_bp": 5000,
+      "micro_batch": 4,
+      "grad_accum": 2,
+      "score_batch": 8,
+      "amp": true,
+      "amp_dtype": "bf16",
+      "dropout": 0.0,
+      "gradient_checkpointing": true
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+seed	best_epoch	stopped_epoch	train_hours	val_mean_AP	chrX_AUPRC_donor	chrX_AUPRC_acceptor	chrX_AUPRC_start	chrX_AUPRC_stop	chrX_AUPRC_mean	uniann_commit	UniAnn_sn	UniAnn_pr	UniAnn_f1	UniAnn_predicted_loci	UniAnn_matched_loci	EviAnn+UniAnn_sn	EviAnn+UniAnn_pr	EviAnn+UniAnn_f1	EviAnn+UniAnn_predicted_loci	EviAnn+UniAnn_matched_loci
+42	10		7.04	0.915218	0.963331	0.959464	0.885282	0.903003	0.92777	08eaf15	79.5	76.3	77.8671	1115	851	90.8	88.1	89.4296	1099	972

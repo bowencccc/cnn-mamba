@@ -1,0 +1,2 @@
+[2026-12-18T16:05:57-05:00] start: lr 3e-4, effective batch 40, warmup 201, 5 epochs of a 15-epoch cosine
+[2026-12-18T23:41:14-05:00] done
