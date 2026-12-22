@@ -1,0 +1,56 @@
+human: 24 chromosomes; train=['chr3', 'chr4', 'chr6', 'chr7', 'chr8', 'chr11', 'chr12', 'chr13', 'chr14', 'chr15', 'chr16', 'chr17', 'chr18', 'chr19', 'chr20', 'chr21', 'chrX', 'chrY'] val=['chr2', 'chr5', 'chr9', 'chr10', 'chr22']
+Parsing RefSeq annotation...
+Extracting canonical CDS sites...
+[train] human chrX: 15,321 windows at 11,541 positions (2,293 with >1 version)
+[train] human chr4: 20,858 windows at 15,401 positions (3,414 with >1 version)
+[train] human chr7: 22,609 windows at 16,494 positions (3,546 with >1 version)
+[train] human chr6: 22,505 windows at 16,017 positions (3,794 with >1 version)
+[train] human chr13: 9,840 windows at 7,269 positions (1,577 with >1 version)
+[train] human chr8: 17,687 windows at 12,939 positions (2,812 with >1 version)
+[train] human chr3: 28,402 windows at 20,426 positions (4,644 with >1 version)
+[train] human chr12: 22,002 windows at 14,454 positions (3,949 with >1 version)
+[train] human chr11: 22,624 windows at 14,746 positions (3,891 with >1 version)
+[train] human chrY: 1,204 windows at 798 positions (206 with >1 version)
+[train] human chr14: 13,181 windows at 9,050 positions (2,290 with >1 version)
+[train] human chr15: 13,710 windows at 9,466 positions (2,493 with >1 version)
+[train] human chr16: 15,050 windows at 9,236 positions (2,851 with >1 version)
+[train] human chr18: 8,787 windows at 6,359 positions (1,447 with >1 version)
+[train] human chr20: 9,630 windows at 6,484 positions (1,736 with >1 version)
+[train] human chr21: 4,230 windows at 2,887 positions (779 with >1 version)
+[train] human chr17: 18,486 windows at 10,801 positions (3,654 with >1 version)
+[train] human chr19: 16,005 windows at 8,413 positions (3,525 with >1 version)
+{
+  "train": {
+    "windows": 282131,
+    "reference_positive_positions": {
+      "donor": 478739,
+      "acceptor": 480214,
+      "start": 66329,
+      "stop": 66024
+    },
+    "by_chrom": {
+      "chr3": 28402,
+      "chr4": 20858,
+      "chr6": 22505,
+      "chr7": 22609,
+      "chrX": 15321,
+      "chr8": 17687,
+      "chr11": 22624,
+      "chr12": 22002,
+      "chr13": 9840,
+      "chr14": 13181,
+      "chr15": 13710,
+      "chr16": 15050,
+      "chr17": 18486,
+      "chr18": 8787,
+      "chr20": 9630,
+      "chr19": 16005,
+      "chrY": 1204,
+      "chr21": 4230
+    },
+    "positions": 192781,
+    "multi_label_positions": 48901,
+    "transcript_windows_before_dedup": 1844026
+  }
+}
+Finished in 11.3 min: /zfs/bchen103/processed/human_refseq_w10_split42_perisoform

@@ -1,0 +1,38 @@
+batches=500/8,647 sampled=127,954
+batches=1,000/8,647 sampled=255,927
+batches=1,500/8,647 sampled=383,880
+batches=2,000/8,647 sampled=511,815
+batches=2,500/8,647 sampled=639,714
+batches=3,000/8,647 sampled=767,697
+batches=3,500/8,647 sampled=895,652
+batches=4,000/8,647 sampled=1,023,604
+batches=4,500/8,647 sampled=1,151,570
+batches=5,000/8,647 sampled=1,279,520
+batches=5,500/8,647 sampled=1,407,484
+batches=6,000/8,647 sampled=1,535,449
+batches=6,500/8,647 sampled=1,663,409
+batches=7,000/8,647 sampled=1,791,372
+batches=7,500/8,647 sampled=1,919,299
+batches=8,000/8,647 sampled=2,047,267
+batches=8,500/8,647 sampled=2,175,181
+batches=8,647/8,647 sampled=2,212,576
+{
+  "temperature": 1.1506262209256841,
+  "diagnostic_group_balanced_temperature": 1.2487636036821113,
+  "before": {
+    "nll": 0.24601250886917114,
+    "brier": 0.11969875544309616,
+    "ece": 0.013212141580879688,
+    "mean_max_probability": 0.9336915016174316,
+    "fraction_max_ge_0.99": 0.5880168676376343
+  },
+  "after": {
+    "nll": 0.242243230342865,
+    "brier": 0.1194176897406578,
+    "ece": 0.005683165043592453,
+    "mean_max_probability": 0.919506847858429,
+    "fraction_max_ge_0.99": 0.4435861110687256
+  },
+  "argmax_changes": 0,
+  "output": "artifacts/joint_frame_predictions/human_mouse_chicken_refseq_perisoform_v1/human_mouse_chicken_refseq_perisoform_v1/calibration/temperature.json"
+}

@@ -1,0 +1,5 @@
+seed42	/home/bchen103/cnn-mamba/runs/human/human_rodentia_five_seed_lr1e4_v1/seed42/chr1train/best_model.pt	/home/bchen103/cnn-mamba/data/processed/human_rodentia_joint_frame_w10_refseq_chr1held
+seed43	/home/bchen103/cnn-mamba/runs/human/human_rodentia_five_seed_lr1e4_v1/seed43/chr1train/best_model.pt	/home/bchen103/cnn-mamba/data/processed/human_rodentia_joint_frame_w10_refseq_chr1held
+seed44	/home/bchen103/cnn-mamba/runs/human/human_rodentia_five_seed_lr1e4_v1/seed44/chr1train/best_model.pt	/home/bchen103/cnn-mamba/data/processed/human_rodentia_joint_frame_w10_refseq_chr1held
+seed45	/home/bchen103/cnn-mamba/runs/human/human_rodentia_five_seed_lr1e4_v1/seed45/chr1train/best_model.pt	/home/bchen103/cnn-mamba/data/processed/human_rodentia_joint_frame_w10_refseq_chr1held
+seed46	/home/bchen103/cnn-mamba/runs/human/human_rodentia_five_seed_lr1e4_v1/seed46/chr1train/best_model.pt	/home/bchen103/cnn-mamba/data/processed/human_rodentia_joint_frame_w10_refseq_chr1held

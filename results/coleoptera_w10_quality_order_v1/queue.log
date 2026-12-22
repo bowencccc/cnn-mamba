@@ -1,0 +1,8 @@
+[2026-12-15T15:38:27-05:00] GPU free 4631 MiB; starting
+[2026-12-15T15:38:27-05:00] shuffle -> coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1
+[2026-12-16T15:58:29-05:00] shuffle done
+[2026-12-16T15:58:29-05:00] hq_first -> coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_hqfirst_v1
+[2026-12-17T12:30:15-05:00] hq_first done
+[2026-12-17T12:30:15-05:00] lq_first -> coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_lqfirst_v1
+[2026-12-18T11:13:35-05:00] lq_first done
+[2026-12-18T11:13:35-05:00] all done

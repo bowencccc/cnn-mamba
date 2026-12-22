@@ -123,7 +123,12 @@ class IsoformGroupSampler(Sampler):
 
 
 class QualityOrderSampler(Sampler):
-    """Visit every window once per epoch, one quality group before the other."""
+    """Every training window once per epoch, one quality group before the other.
+
+    ``quality`` holds "hq"/"lq" per file index. Each epoch shuffles each group
+    with the training generator (so --resume restores it) and yields the
+    ``first`` group, then the other.
+    """
 
     def __init__(self, quality, first, generator):
         if first not in {"hq", "lq"}:
@@ -747,6 +752,14 @@ def main():
     parser.add_argument("--stop-min-ap-delta", type=float, default=0.001)
     parser.add_argument("--stop-min-loss-delta", type=float, default=1e-5)
     parser.add_argument(
+        "--snapshot-every-steps", type=int, default=0,
+        help="Also save the model weights every N optimizer steps (from "
+             "--snapshot-start-epoch on) to OUTPUT_DIR/step_snapshots/, for "
+             "averaging checkpoints that are closer together than one epoch. "
+             "0 (default) disables snapshots; training is unchanged either way.",
+    )
+    parser.add_argument("--snapshot-start-epoch", type=int, default=1)
+    parser.add_argument(
         "--scheduler-epochs", type=int,
         help=(
             "Epoch horizon for cosine LR decay. Defaults to --epochs. If the "
@@ -1000,6 +1013,8 @@ def main():
         parser.error("--quality-order and --isoform-sampling are mutually exclusive")
     if args.splice_unsupervised_prefixes and args.mode != "baseline":
         parser.error("--splice-unsupervised-prefixes requires --mode baseline")
+    if args.quality_order and args.isoform_sampling:
+        parser.error("--quality-order and --isoform-sampling are mutually exclusive")
     if args.all_splits_as_train and args.include_test_in_train:
         parser.error(
             "--all-splits-as-train and --include-test-in-train are mutually exclusive"
@@ -1037,6 +1052,8 @@ def main():
         parser.error("plateau scheduling and AP-or-loss stopping require held-out validation")
     if not math.isfinite(args.warmup_epoch_fraction) or args.warmup_epoch_fraction < 0:
         parser.error("--warmup-epoch-fraction must be finite and non-negative")
+    if args.snapshot_every_steps < 0 or args.snapshot_start_epoch < 1:
+        parser.error("--snapshot-every-steps must be >= 0 and --snapshot-start-epoch >= 1")
     if args.early_stopping_patience < 0:
         parser.error("--early-stopping-patience must be non-negative")
     if args.scheduler_epochs is not None and args.scheduler_epochs <= 0:
@@ -1430,6 +1447,45 @@ def main():
             return plateau_base_lr * min((step + 1) / max(warmup, 1), 1.0)
         return cosine_learning_rate(step, args.lr, scheduler_steps, warmup)
 
+    def run_config():
+        return {
+            key: str(value) if isinstance(value, Path) else value
+            for key, value in vars(args).items()
+        } | {
+            "data_root": str(args.data_root), "output_dir": str(output_dir),
+            "init_checkpoint": (
+                None if args.init_checkpoint is None
+                else str(args.init_checkpoint.resolve())
+            ),
+            "init_backbone_checkpoint": (
+                None if args.init_backbone_checkpoint is None
+                else str(args.init_backbone_checkpoint.resolve())
+            ),
+            "initialization": initialization,
+            "d_model": 192, "d_state": 64, "n_layers": 8, "dropout": args.dropout,
+            "regime": "chrxtrain" if args.include_test_in_train else "heldout",
+        }
+
+    snapshot_dir = output_dir / "step_snapshots"
+
+    def maybe_save_snapshot(epoch, step, lr):
+        """Weights-only checkpoint every --snapshot-every-steps optimizer steps."""
+        if (args.snapshot_every_steps <= 0 or epoch < args.snapshot_start_epoch
+                or step % args.snapshot_every_steps):
+            return
+        snapshot_dir.mkdir(exist_ok=True)
+        path = snapshot_dir / f"step_{step:08d}.pt"
+        temporary = path.with_suffix(".pt.tmp")
+        torch.save({
+            "format": "cnn_mamba_step_snapshot_v1",
+            "epoch": epoch,
+            "optimizer_step": step,
+            "learning_rate": lr,
+            "model_state_dict": {k: v.detach().cpu() for k, v in model.state_dict().items()},
+            "config": run_config(),
+        }, temporary)
+        temporary.replace(path)
+
     history, best_score, optimizer_step, start_epoch = [], -1.0, 0, 1
     epochs_without_improvement = 0
     last_checkpoint = output_dir / "last_model.pt"
@@ -1790,6 +1846,7 @@ def main():
                 optimizer.zero_grad(set_to_none=True)
                 accumulated = 0
                 optimizer_step += 1
+                maybe_save_snapshot(epoch, optimizer_step, lr)
             totals["loss"] += float(loss.item())
             totals["splice"] += float(splice_loss.item())
             totals["ss"] += float(ss_loss.item())
@@ -1811,6 +1868,7 @@ def main():
                 optimizer.step()
             optimizer.zero_grad(set_to_none=True)
             optimizer_step += 1
+            maybe_save_snapshot(epoch, optimizer_step, lr)
 
         if args.all_splits_as_train:
             metrics, validation_losses = None, None
@@ -1941,23 +1999,7 @@ def main():
             "mean_AP": mean_ap,
             "best_validation_mean_AP": None if metrics is None else best_score,
             "epochs_without_improvement": epochs_without_improvement,
-            "config": {
-                key: str(value) if isinstance(value, Path) else value
-                for key, value in vars(args).items()
-            } | {
-                "data_root": str(args.data_root), "output_dir": str(output_dir),
-                "init_checkpoint": (
-                    None if args.init_checkpoint is None
-                    else str(args.init_checkpoint.resolve())
-                ),
-                "init_backbone_checkpoint": (
-                    None if args.init_backbone_checkpoint is None
-                    else str(args.init_backbone_checkpoint.resolve())
-                ),
-                "initialization": initialization,
-                "d_model": 192, "d_state": 64, "n_layers": 8, "dropout": args.dropout,
-                "regime": "chrxtrain" if args.include_test_in_train else "heldout",
-            },
+            "config": run_config(),
         }
         torch.save(checkpoint, output_dir / "last_model.pt")
         epoch_dir = output_dir / "epoch_checkpoints"

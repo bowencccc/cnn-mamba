@@ -1,0 +1,45 @@
+Parsing class-code-aware Human EviAnn annotation...
+Parsed 69,932 mRNAs and 19,095 coding loci
+Extracting RefSeq canonical sites...
+Evaluating all_transcripts_union: 69,648 transcripts
+Evaluating longest_cds_per_locus: 19,095 transcripts
+Evaluating longest_complete_equal_else_k: 13,237 transcripts
+Evaluating complete_equal_else_k_with_fallback: 19,095 transcripts
+{
+  "source": "/zfs/bchen103/GCF_000001405.40_GRCh38.p14_genomic.noalpsnopatches.fna.pseudo_label.rodentia.gff.gz",
+  "reference": "/zfs/bchen103/raw/ncbi_human/GCF_000001405.40_GRCh38.p14_genomic.gff.gz",
+  "transcripts": 69932,
+  "coding_transcripts": 69648,
+  "coding_loci": 19095,
+  "low_quality_transcripts": 2049,
+  "evidence_counts": {
+    "protein_only": 12591,
+    "transcript_only": 1274,
+    "complete": 56067
+  },
+  "class_code_counts": {
+    "=": 27049,
+    "j": 6057,
+    "k": 36770,
+    "n": 29,
+    "m": 27
+  },
+  "selection_transcript_counts": {
+    "all_transcripts_union": 69648,
+    "longest_cds_per_locus": 19095,
+    "longest_complete_equal_else_k": 13237,
+    "complete_equal_else_k_with_fallback": 19095
+  },
+  "lightgbm_evaluation": null,
+  "strict_complete_equal_else_k_excluded_loci": 5858,
+  "strict_exclusion_reasons": {
+    "no_complete_transcript": 5166,
+    "complete_present_but_class_not_equal_or_k": 692
+  },
+  "reference_rejected_noncanonical": {
+    "splice": 14443,
+    "start": 504,
+    "stop": 940
+  },
+  "metric_definition": "Exact unique canonical CDS-site match by chromosome, strand, and 0-based motif-start position; primary report scope is chr1 positive strand."
+}

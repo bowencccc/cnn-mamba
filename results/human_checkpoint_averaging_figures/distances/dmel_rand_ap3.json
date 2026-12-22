@@ -1,0 +1,17 @@
+{
+  "label": "Dmel rand-init lr1e-4 s42 ap3",
+  "checkpoint_dir": "runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed42/chrxtrain/w1/epoch_checkpoints",
+  "epochs": [
+    5,
+    6,
+    7
+  ],
+  "pairwise": {
+    "5-6": 0.02565755881369114,
+    "5-7": 0.03708670660853386,
+    "6-7": 0.02264207787811756
+  },
+  "max_pairwise": 0.03708670660853386,
+  "mean_pairwise": 0.02846211443344752,
+  "epoch_span": 2
+}

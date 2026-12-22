@@ -1,0 +1,31 @@
+{
+  "rule": "top-2 by val mean AP, then add rank 3, 4, ... while top1_AP - AP <= tolerance; stop at the first failure",
+  "add_tolerance": [
+    0.02,
+    0.005
+  ],
+  "epochs": [
+    1,
+    2,
+    3
+  ],
+  "decisions": [
+    {
+      "rank": 3,
+      "epoch": 1,
+      "val_mean_AP": 0.8797915303633361,
+      "gap_to_top1": 0.0032595833839783594,
+      "tolerance": 0.02,
+      "added": true
+    },
+    {
+      "rank": 4,
+      "epoch": 4,
+      "val_mean_AP": 0.8743879502367744,
+      "gap_to_top1": 0.008663163510540084,
+      "tolerance": 0.005,
+      "added": false
+    }
+  ],
+  "checkpoint": "dyn_ap3_epochs_01_02_03.pt"
+}

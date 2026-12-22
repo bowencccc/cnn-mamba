@@ -1,0 +1,54 @@
+mouse: 21 chromosomes; train=['chr2', 'chr3', 'chr5', 'chr6', 'chr7', 'chr8', 'chr10', 'chr11', 'chr12', 'chr13', 'chr14', 'chr15', 'chr16', 'chr17', 'chr18', 'chr19', 'chrX'] val=['chr1', 'chr4', 'chr9', 'chrY']
+Parsing RefSeq annotation...
+Extracting canonical CDS sites...
+[train] mouse chrX: 13,850 windows at 10,939 positions (1,824 with >1 version)
+[train] mouse chr3: 16,857 windows at 12,269 positions (2,684 with >1 version)
+[train] mouse chr8: 17,106 windows at 12,409 positions (2,673 with >1 version)
+[train] mouse chr10: 17,092 windows at 12,605 positions (2,740 with >1 version)
+[train] mouse chr6: 19,509 windows at 14,898 positions (2,886 with >1 version)
+[train] mouse chr5: 21,636 windows at 15,444 positions (3,724 with >1 version)
+[train] mouse chr7: 22,632 windows at 15,265 positions (3,901 with >1 version)
+[train] mouse chr2: 27,699 windows at 19,408 positions (4,660 with >1 version)
+[train] mouse chr13: 12,898 windows at 9,912 positions (2,014 with >1 version)
+[train] mouse chr14: 14,965 windows at 11,257 positions (2,207 with >1 version)
+[train] mouse chr12: 13,927 windows at 10,340 positions (2,298 with >1 version)
+[train] mouse chr15: 12,949 windows at 9,428 positions (2,083 with >1 version)
+[train] mouse chr16: 12,302 windows at 9,098 positions (1,935 with >1 version)
+[train] mouse chr17: 14,296 windows at 9,570 positions (2,485 with >1 version)
+[train] mouse chr11: 21,239 windows at 14,090 positions (4,007 with >1 version)
+[train] mouse chr19: 9,492 windows at 6,823 positions (1,614 with >1 version)
+[train] mouse chr18: 9,795 windows at 7,466 positions (1,542 with >1 version)
+{
+  "train": {
+    "windows": 278244,
+    "reference_positive_positions": {
+      "donor": 512003,
+      "acceptor": 508855,
+      "start": 73297,
+      "stop": 67468
+    },
+    "by_chrom": {
+      "chr2": 27699,
+      "chrX": 13850,
+      "chr3": 16857,
+      "chr5": 21636,
+      "chr6": 19509,
+      "chr7": 22632,
+      "chr10": 17092,
+      "chr8": 17106,
+      "chr14": 14965,
+      "chr11": 21239,
+      "chr13": 12898,
+      "chr12": 13927,
+      "chr15": 12949,
+      "chr16": 12302,
+      "chr17": 14296,
+      "chr18": 9795,
+      "chr19": 9492
+    },
+    "positions": 201221,
+    "multi_label_positions": 45277,
+    "transcript_windows_before_dedup": 1411309
+  }
+}
+Finished in 10.4 min: /zfs/bchen103/processed/mouse_refseq_w10_split42_perisoform

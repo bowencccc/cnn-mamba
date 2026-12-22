@@ -1,0 +1,117 @@
+processed=504/49,792
+processed=1,000/49,792
+processed=1,504/49,792
+processed=2,000/49,792
+processed=2,504/49,792
+processed=3,000/49,792
+processed=3,504/49,792
+processed=4,000/49,792
+processed=4,504/49,792
+processed=5,000/49,792
+processed=5,504/49,792
+processed=6,000/49,792
+processed=6,504/49,792
+processed=7,000/49,792
+processed=7,504/49,792
+processed=8,000/49,792
+processed=8,504/49,792
+processed=9,000/49,792
+processed=9,504/49,792
+processed=10,000/49,792
+processed=10,504/49,792
+processed=11,000/49,792
+processed=11,504/49,792
+processed=12,000/49,792
+processed=12,504/49,792
+processed=13,000/49,792
+processed=13,504/49,792
+processed=14,000/49,792
+processed=14,504/49,792
+processed=15,000/49,792
+processed=15,504/49,792
+processed=16,000/49,792
+processed=16,504/49,792
+processed=17,000/49,792
+processed=17,504/49,792
+processed=18,000/49,792
+processed=18,504/49,792
+processed=19,000/49,792
+processed=19,504/49,792
+processed=20,000/49,792
+processed=20,504/49,792
+processed=21,000/49,792
+processed=21,504/49,792
+processed=22,000/49,792
+processed=22,504/49,792
+processed=23,000/49,792
+processed=23,504/49,792
+processed=24,000/49,792
+processed=24,504/49,792
+processed=25,000/49,792
+processed=25,504/49,792
+processed=26,000/49,792
+processed=26,504/49,792
+processed=27,000/49,792
+processed=27,504/49,792
+processed=28,000/49,792
+processed=28,504/49,792
+processed=29,000/49,792
+processed=29,504/49,792
+processed=30,000/49,792
+processed=30,504/49,792
+processed=31,000/49,792
+processed=31,504/49,792
+processed=32,000/49,792
+processed=32,504/49,792
+processed=33,000/49,792
+processed=33,504/49,792
+processed=34,000/49,792
+processed=34,504/49,792
+processed=35,000/49,792
+processed=35,504/49,792
+processed=36,000/49,792
+processed=36,504/49,792
+processed=37,000/49,792
+processed=37,504/49,792
+processed=38,000/49,792
+processed=38,504/49,792
+processed=39,000/49,792
+processed=39,504/49,792
+processed=40,000/49,792
+processed=40,504/49,792
+processed=41,000/49,792
+processed=41,504/49,792
+processed=42,000/49,792
+processed=42,504/49,792
+processed=43,000/49,792
+processed=43,504/49,792
+processed=44,000/49,792
+processed=44,504/49,792
+processed=45,000/49,792
+processed=45,504/49,792
+processed=46,000/49,792
+processed=46,504/49,792
+processed=47,000/49,792
+processed=47,504/49,792
+processed=48,000/49,792
+processed=48,504/49,792
+processed=49,000/49,792
+processed=49,504/49,792
+processed=49,792/49,792
+complete: artifacts/scores/human_rodentia_five_seed_lr1e4_v1_uniann/seed43/chr1
+donor: AUPRC=0.863737 positives=9,687/11,629,291
+acceptor: AUPRC=0.831691 positives=9,948/16,448,644
+start: AUPRC=0.421937 positives=1,950/4,110,209
+stop: AUPRC=0.386823 positives=1,817/12,025,506
+mean AUPRC=0.626047: /zfs/bchen103/cnn-mamba/artifacts/scores/human_rodentia_five_seed_lr1e4_v1_uniann/seed43/chr1/candidate_auprc.tsv
+motif audit passed: {'donor': {'matches': 11629291, 'total': 11629291, 'fraction': 1.0}, 'acceptor': {'matches': 16448644, 'total': 16448644, 'fraction': 1.0}, 'start': {'matches': 4110209, 'total': 4110209, 'fraction': 1.0}, 'stop': {'matches': 12025506, 'total': 12025506, 'fraction': 1.0}}
+chr1_plus_scores.tsv: 5,000,000/44,213,650 rows, 121,729 rows/s
+chr1_plus_scores.tsv: 10,000,000/44,213,650 rows, 139,508 rows/s
+chr1_plus_scores.tsv: 15,000,000/44,213,650 rows, 149,834 rows/s
+chr1_plus_scores.tsv: 20,000,000/44,213,650 rows, 145,878 rows/s
+chr1_plus_scores.tsv: 25,000,000/44,213,650 rows, 147,736 rows/s
+chr1_plus_scores.tsv: 30,000,000/44,213,650 rows, 148,527 rows/s
+chr1_plus_scores.tsv: 35,000,000/44,213,650 rows, 151,843 rows/s
+chr1_plus_scores.tsv: 40,000,000/44,213,650 rows, 152,960 rows/s
+chr1_plus_scores.tsv: 44,213,650/44,213,650 rows, 151,893 rows/s
+finished in 4.9 min: /zfs/bchen103/cnn-mamba/artifacts/scores/human_rodentia_five_seed_lr1e4_v1_uniann/seed43/chr1/chr1_plus_scores.tsv

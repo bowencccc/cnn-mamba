@@ -1,0 +1,138 @@
+Parsing annotations...
+Extracting canonical CDS sites...
+Parsing EviAnn and RefSeq CDS phase records...
+[train] chr3: 6,532 windows
+[train] chr4: 4,980 windows
+[train] chr6: 5,398 windows
+[train] chr7: 5,389 windows
+[train] chr8: 4,201 windows
+[train] chr11: 5,145 windows
+[train] chr12: 4,781 windows
+[train] chr13: 2,352 windows
+[train] chr14: 3,023 windows
+[train] chr15: 3,111 windows
+[train] chr16: 3,119 windows
+[train] chr17: 3,768 windows
+[train] chr18: 1,996 windows
+[train] chr19: 3,253 windows
+[train] chr20: 2,235 windows
+[train] chr21: 1,068 windows
+[train] chrX: 3,989 windows
+[train] chrY: 361 windows
+[val] chr2: 7,435 windows
+[val] chr5: 5,048 windows
+[val] chr9: 3,934 windows
+[val] chr10: 4,628 windows
+[val] chr22: 1,672 windows
+[test] chr1: 8,890 windows
+{
+  "train": {
+    "windows": 64701,
+    "eviann_positive_positions": {
+      "donor": 225844,
+      "acceptor": 229246,
+      "start": 42168,
+      "stop": 37158
+    },
+    "reference_positive_positions": {
+      "donor": 251030,
+      "acceptor": 257544,
+      "start": 50599,
+      "stop": 46810
+    },
+    "masked_excluded_eviann_positions": {
+      "donor": 0,
+      "acceptor": 0,
+      "start": 0,
+      "stop": 0
+    },
+    "medium_weight_start_stop_positions": {
+      "start": 0,
+      "stop": 0
+    },
+    "joint_frame_masked_bases": 0,
+    "by_chrom": {
+      "chr3": 6532,
+      "chr4": 4980,
+      "chr6": 5398,
+      "chr7": 5389,
+      "chr8": 4201,
+      "chr11": 5145,
+      "chr12": 4781,
+      "chr13": 2352,
+      "chr14": 3023,
+      "chr15": 3111,
+      "chr16": 3119,
+      "chr17": 3768,
+      "chr18": 1996,
+      "chr19": 3253,
+      "chr20": 2235,
+      "chr21": 1068,
+      "chrX": 3989,
+      "chrY": 361
+    }
+  },
+  "val": {
+    "windows": 22717,
+    "eviann_positive_positions": {
+      "donor": 75367,
+      "acceptor": 76495,
+      "start": 13270,
+      "stop": 11904
+    },
+    "reference_positive_positions": {
+      "donor": 84070,
+      "acceptor": 86214,
+      "start": 16373,
+      "stop": 14990
+    },
+    "masked_excluded_eviann_positions": {
+      "donor": 0,
+      "acceptor": 0,
+      "start": 0,
+      "stop": 0
+    },
+    "medium_weight_start_stop_positions": {
+      "start": 0,
+      "stop": 0
+    },
+    "joint_frame_masked_bases": 0,
+    "by_chrom": {
+      "chr2": 7435,
+      "chr5": 5048,
+      "chr9": 3934,
+      "chr10": 4628,
+      "chr22": 1672
+    }
+  },
+  "test": {
+    "windows": 8890,
+    "eviann_positive_positions": {
+      "donor": 34392,
+      "acceptor": 35026,
+      "start": 6467,
+      "stop": 5635
+    },
+    "reference_positive_positions": {
+      "donor": 38466,
+      "acceptor": 39431,
+      "start": 7574,
+      "stop": 6904
+    },
+    "masked_excluded_eviann_positions": {
+      "donor": 0,
+      "acceptor": 0,
+      "start": 0,
+      "stop": 0
+    },
+    "medium_weight_start_stop_positions": {
+      "start": 0,
+      "stop": 0
+    },
+    "joint_frame_masked_bases": 0,
+    "by_chrom": {
+      "chr1": 8890
+    }
+  }
+}
+Finished in 30.1 min: /zfs/bchen103/processed/human_rodentia_refseq_union_w40_chr1held

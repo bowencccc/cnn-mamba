@@ -1,0 +1,17 @@
+{
+  "label": "union_rodentia ap3",
+  "checkpoint_dir": "runs/human/human_union_rodentia_labels_v1/chr1held/epoch_checkpoints",
+  "epochs": [
+    6,
+    7,
+    8
+  ],
+  "pairwise": {
+    "6-7": 0.04015398025512695,
+    "6-8": 0.06771836429834366,
+    "7-8": 0.03852057084441185
+  },
+  "max_pairwise": 0.06771836429834366,
+  "mean_pairwise": 0.04879763846596082,
+  "epoch_span": 2
+}

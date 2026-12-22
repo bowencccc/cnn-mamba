@@ -1,0 +1,550 @@
+[2026-12-15T15:38:27-05:00] seed 42: training
++ /home/bchen103/miniforge3/envs/cnn_mamba_k7/bin/python -m cnn_mamba.train --data-root /home/bchen103/cnn-mamba/data/processed/coleoptera_eviann_w10_perisoform_v1/w10 --mode baseline --architecture cnn_mamba --cnn-kernel-size 7 --epochs 15 --batch-size 4 --grad-accum 2 --window-size 10000 --stride 5000 --workers 4 --seed 42 --output-dir /home/bchen103/cnn-mamba/runs/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10 --reference-name FlyBase --test-name chrX --frame-dilation 3 --phase-aux-weight 0.0 --cds-aux-weight 0.0 --cds-boundary-radius 0 --cds-far-loss-weight 0.1 --joint-frame-aux-weight 0.1 --joint-noncoding-weight 0.1 --candidate-negative-weight 1.0 --backbone-lr-multiplier 1.0 --freeze-pretrained-layers 0 --freeze-pretrained-epochs 0 --lr 0.0001 --warmup-epoch-fraction 0.0 --scheduler-epochs 15 --include-test-in-train --amp --amp-dtype bf16 --dropout 0.0 --gradient-checkpointing --init-checkpoint /home/bchen103/cnn-mamba/runs/human/human_mouse_chicken_refseq_perisoform_splicehuman_screen_v1/seed42/chr1held/best_model.pt
+mode=baseline device=NVIDIA RTX A4500 train=32,139 isoform_sampling=False quality_order=None training_labels=eviann train_per_epoch=32,139 val=5,056 test=0 epochs=15 scheduler_epochs=15 scheduler_steps=60255 lr=0.0001 warmup_steps=1 start_epoch=1 early_stopping_patience=0 early_stopping_min_delta=0 candidate_negative_weight=1 candidate_propensity_root=None candidate_propensity_negative_weight=1 use_start_stop_weights=False frame_dilation=3 phase_aux_weight=0 cds_aux_weight=0 cds_boundary_radius=0 cds_far_loss_weight=0.1 joint_frame_aux_weight=0.1 joint_noncoding_weight=0.1 backbone_lr_multiplier=1 freeze_pretrained_layers=0 freeze_pretrained_epochs=0 frozen_parameter_count=0 record_gradient_norms=False shared_backbone_parameters=4,404,416 gradient_probe=None
+initialized model_state_dict_only from /zfs/bchen103/cnn-mamba/runs/human/human_mouse_chicken_refseq_perisoform_splicehuman_screen_v1/seed42/chr1held/best_model.pt epoch=3; optimizer/scheduler/history start fresh
+epoch=1 batch=500/8,034 loss=0.02140 lr=1.00e-04
+epoch=1 batch=1,000/8,034 loss=0.02000 lr=1.00e-04
+epoch=1 batch=1,500/8,034 loss=0.01910 lr=1.00e-04
+epoch=1 batch=2,000/8,034 loss=0.01858 lr=9.99e-05
+epoch=1 batch=2,500/8,034 loss=0.01810 lr=9.99e-05
+epoch=1 batch=3,000/8,034 loss=0.01773 lr=9.99e-05
+epoch=1 batch=3,500/8,034 loss=0.01736 lr=9.98e-05
+epoch=1 batch=4,000/8,034 loss=0.01720 lr=9.98e-05
+epoch=1 batch=4,500/8,034 loss=0.01711 lr=9.97e-05
+epoch=1 batch=5,000/8,034 loss=0.01697 lr=9.96e-05
+epoch=1 batch=5,500/8,034 loss=0.01678 lr=9.95e-05
+epoch=1 batch=6,000/8,034 loss=0.01666 lr=9.95e-05
+epoch=1 batch=6,500/8,034 loss=0.01654 lr=9.94e-05
+epoch=1 batch=7,000/8,034 loss=0.01646 lr=9.93e-05
+epoch=1 batch=7,500/8,034 loss=0.01632 lr=9.91e-05
+epoch=1 batch=8,000/8,034 loss=0.01622 lr=9.90e-05
+Epoch 1: train loss=0.01621; validation loss=0.01408; mean FlyBase AP=0.8742
+    donor    AP=0.9484 F1=0.9074 P=0.9133 R=0.9016 thr=0.2694 pos=7,289/1,315,839
+    acceptor AP=0.9339 F1=0.8932 P=0.9226 R=0.8655 thr=0.3768 pos=7,399/1,402,090
+    start    AP=0.7934 F1=0.7626 P=0.7625 R=0.7627 thr=0.2694 pos=2,727/427,636
+    stop     AP=0.8209 F1=0.8130 P=0.8694 R=0.7636 thr=0.2694 pos=2,711/1,187,305
+    Joint CDS AP=0.9842 F1=0.9487 P=0.9521 R=0.9453 thr=0.9726
+epoch=2 batch=500/8,034 loss=0.01479 lr=9.89e-05
+epoch=2 batch=1,000/8,034 loss=0.01466 lr=9.88e-05
+epoch=2 batch=1,500/8,034 loss=0.01433 lr=9.86e-05
+epoch=2 batch=2,000/8,034 loss=0.01418 lr=9.85e-05
+epoch=2 batch=2,500/8,034 loss=0.01410 lr=9.83e-05
+epoch=2 batch=3,000/8,034 loss=0.01429 lr=9.82e-05
+epoch=2 batch=3,500/8,034 loss=0.01420 lr=9.80e-05
+epoch=2 batch=4,000/8,034 loss=0.01419 lr=9.78e-05
+epoch=2 batch=4,500/8,034 loss=0.01416 lr=9.76e-05
+epoch=2 batch=5,000/8,034 loss=0.01414 lr=9.74e-05
+epoch=2 batch=5,500/8,034 loss=0.01420 lr=9.72e-05
+epoch=2 batch=6,000/8,034 loss=0.01417 lr=9.70e-05
+epoch=2 batch=6,500/8,034 loss=0.01414 lr=9.68e-05
+epoch=2 batch=7,000/8,034 loss=0.01409 lr=9.66e-05
+epoch=2 batch=7,500/8,034 loss=0.01404 lr=9.64e-05
+epoch=2 batch=8,000/8,034 loss=0.01398 lr=9.61e-05
+Epoch 2: train loss=0.01397; validation loss=0.01551; mean FlyBase AP=0.8662
+    donor    AP=0.9369 F1=0.9103 P=0.9494 R=0.8743 thr=0.4999 pos=7,289/1,315,839
+    acceptor AP=0.9226 F1=0.8985 P=0.9394 R=0.8611 thr=0.4999 pos=7,399/1,402,090
+    start    AP=0.7789 F1=0.7685 P=0.8355 R=0.7114 thr=0.2694 pos=2,727/427,636
+    stop     AP=0.8263 F1=0.8171 P=0.8817 R=0.7613 thr=0.2694 pos=2,711/1,187,305
+    Joint CDS AP=0.9882 F1=0.9602 P=0.9614 R=0.9589 thr=0.9258
+epoch=3 batch=500/8,034 loss=0.01357 lr=9.59e-05
+epoch=3 batch=1,000/8,034 loss=0.01356 lr=9.56e-05
+epoch=3 batch=1,500/8,034 loss=0.01351 lr=9.54e-05
+epoch=3 batch=2,000/8,034 loss=0.01326 lr=9.51e-05
+epoch=3 batch=2,500/8,034 loss=0.01320 lr=9.48e-05
+epoch=3 batch=3,000/8,034 loss=0.01312 lr=9.46e-05
+epoch=3 batch=3,500/8,034 loss=0.01311 lr=9.43e-05
+epoch=3 batch=4,000/8,034 loss=0.01310 lr=9.40e-05
+epoch=3 batch=4,500/8,034 loss=0.01309 lr=9.37e-05
+epoch=3 batch=5,000/8,034 loss=0.01307 lr=9.34e-05
+epoch=3 batch=5,500/8,034 loss=0.01303 lr=9.31e-05
+epoch=3 batch=6,000/8,034 loss=0.01300 lr=9.28e-05
+epoch=3 batch=6,500/8,034 loss=0.01294 lr=9.24e-05
+epoch=3 batch=7,000/8,034 loss=0.01292 lr=9.21e-05
+epoch=3 batch=7,500/8,034 loss=0.01288 lr=9.18e-05
+epoch=3 batch=8,000/8,034 loss=0.01290 lr=9.14e-05
+Epoch 3: train loss=0.01291; validation loss=0.01619; mean FlyBase AP=0.8594
+    donor    AP=0.9368 F1=0.9124 P=0.9508 R=0.8771 thr=0.4999 pos=7,289/1,315,839
+    acceptor AP=0.9234 F1=0.9012 P=0.9433 R=0.8628 thr=0.2694 pos=7,399/1,402,090
+    start    AP=0.7641 F1=0.7649 P=0.8624 R=0.6872 thr=0.4999 pos=2,727/427,636
+    stop     AP=0.8132 F1=0.8064 P=0.8828 R=0.7422 thr=0.2694 pos=2,711/1,187,305
+    Joint CDS AP=0.9858 F1=0.9529 P=0.9536 R=0.9521 thr=0.8789
+epoch=4 batch=500/8,034 loss=0.01282 lr=9.11e-05
+epoch=4 batch=1,000/8,034 loss=0.01252 lr=9.07e-05
+epoch=4 batch=1,500/8,034 loss=0.01228 lr=9.03e-05
+epoch=4 batch=2,000/8,034 loss=0.01223 lr=9.00e-05
+epoch=4 batch=2,500/8,034 loss=0.01226 lr=8.96e-05
+epoch=4 batch=3,000/8,034 loss=0.01231 lr=8.92e-05
+epoch=4 batch=3,500/8,034 loss=0.01228 lr=8.88e-05
+epoch=4 batch=4,000/8,034 loss=0.01224 lr=8.85e-05
+epoch=4 batch=4,500/8,034 loss=0.01213 lr=8.81e-05
+epoch=4 batch=5,000/8,034 loss=0.01211 lr=8.77e-05
+epoch=4 batch=5,500/8,034 loss=0.01212 lr=8.73e-05
+epoch=4 batch=6,000/8,034 loss=0.01210 lr=8.68e-05
+epoch=4 batch=6,500/8,034 loss=0.01208 lr=8.64e-05
+epoch=4 batch=7,000/8,034 loss=0.01204 lr=8.60e-05
+epoch=4 batch=7,500/8,034 loss=0.01204 lr=8.56e-05
+epoch=4 batch=8,000/8,034 loss=0.01205 lr=8.51e-05
+Epoch 4: train loss=0.01205; validation loss=0.01584; mean FlyBase AP=0.8639
+    donor    AP=0.9364 F1=0.9139 P=0.9349 R=0.8938 thr=0.2694 pos=7,289/1,315,839
+    acceptor AP=0.9226 F1=0.9035 P=0.9214 R=0.8862 thr=0.2694 pos=7,399/1,402,090
+    start    AP=0.7752 F1=0.7702 P=0.8761 R=0.6872 thr=0.4999 pos=2,727/427,636
+    stop     AP=0.8215 F1=0.8165 P=0.9232 R=0.7318 thr=0.4999 pos=2,711/1,187,305
+    Joint CDS AP=0.9858 F1=0.9556 P=0.9570 R=0.9543 thr=0.9258
+epoch=5 batch=500/8,034 loss=0.01182 lr=8.47e-05
+epoch=5 batch=1,000/8,034 loss=0.01142 lr=8.42e-05
+epoch=5 batch=1,500/8,034 loss=0.01151 lr=8.38e-05
+epoch=5 batch=2,000/8,034 loss=0.01151 lr=8.33e-05
+epoch=5 batch=2,500/8,034 loss=0.01150 lr=8.29e-05
+epoch=5 batch=3,000/8,034 loss=0.01145 lr=8.24e-05
+epoch=5 batch=3,500/8,034 loss=0.01150 lr=8.19e-05
+epoch=5 batch=4,000/8,034 loss=0.01152 lr=8.15e-05
+epoch=5 batch=4,500/8,034 loss=0.01145 lr=8.10e-05
+epoch=5 batch=5,000/8,034 loss=0.01143 lr=8.05e-05
+epoch=5 batch=5,500/8,034 loss=0.01141 lr=8.00e-05
+epoch=5 batch=6,000/8,034 loss=0.01134 lr=7.95e-05
+epoch=5 batch=6,500/8,034 loss=0.01139 lr=7.90e-05
+epoch=5 batch=7,000/8,034 loss=0.01136 lr=7.85e-05
+epoch=5 batch=7,500/8,034 loss=0.01141 lr=7.80e-05
+epoch=5 batch=8,000/8,034 loss=0.01139 lr=7.75e-05
+Epoch 5: train loss=0.01139; validation loss=0.01762; mean FlyBase AP=0.8576
+    donor    AP=0.9373 F1=0.9117 P=0.9111 R=0.9123 thr=0.4999 pos=7,289/1,315,839
+    acceptor AP=0.9256 F1=0.9058 P=0.9167 R=0.8953 thr=0.2694 pos=7,399/1,402,090
+    start    AP=0.7575 F1=0.7689 P=0.8340 R=0.7132 thr=0.4999 pos=2,727/427,636
+    stop     AP=0.8101 F1=0.8050 P=0.9355 R=0.7064 thr=0.4999 pos=2,711/1,187,305
+    Joint CDS AP=0.9850 F1=0.9573 P=0.9575 R=0.9571 thr=0.9179
+epoch=6 batch=500/8,034 loss=0.01098 lr=7.70e-05
+epoch=6 batch=1,000/8,034 loss=0.01084 lr=7.65e-05
+epoch=6 batch=1,500/8,034 loss=0.01074 lr=7.60e-05
+epoch=6 batch=2,000/8,034 loss=0.01063 lr=7.54e-05
+epoch=6 batch=2,500/8,034 loss=0.01061 lr=7.49e-05
+epoch=6 batch=3,000/8,034 loss=0.01070 lr=7.44e-05
+epoch=6 batch=3,500/8,034 loss=0.01075 lr=7.39e-05
+epoch=6 batch=4,000/8,034 loss=0.01072 lr=7.33e-05
+epoch=6 batch=4,500/8,034 loss=0.01070 lr=7.28e-05
+epoch=6 batch=5,000/8,034 loss=0.01071 lr=7.22e-05
+epoch=6 batch=5,500/8,034 loss=0.01076 lr=7.17e-05
+epoch=6 batch=6,000/8,034 loss=0.01083 lr=7.12e-05
+epoch=6 batch=6,500/8,034 loss=0.01079 lr=7.06e-05
+epoch=6 batch=7,000/8,034 loss=0.01073 lr=7.01e-05
+epoch=6 batch=7,500/8,034 loss=0.01072 lr=6.95e-05
+epoch=6 batch=8,000/8,034 loss=0.01069 lr=6.89e-05
+Epoch 6: train loss=0.01069; validation loss=0.02583; mean FlyBase AP=0.8429
+    donor    AP=0.9301 F1=0.9072 P=0.9469 R=0.8706 thr=0.2694 pos=7,289/1,315,839
+    acceptor AP=0.9193 F1=0.8958 P=0.9473 R=0.8497 thr=0.2694 pos=7,399/1,402,090
+    start    AP=0.7410 F1=0.7476 P=0.8427 R=0.6718 thr=0.4999 pos=2,727/427,636
+    stop     AP=0.7811 F1=0.7898 P=0.8369 R=0.7477 thr=0.1189 pos=2,711/1,187,305
+    Joint CDS AP=0.9817 F1=0.9477 P=0.9498 R=0.9455 thr=0.7617
+epoch=7 batch=500/8,034 loss=0.01049 lr=6.84e-05
+epoch=7 batch=1,000/8,034 loss=0.00998 lr=6.78e-05
+epoch=7 batch=1,500/8,034 loss=0.01001 lr=6.72e-05
+epoch=7 batch=2,000/8,034 loss=0.01012 lr=6.67e-05
+epoch=7 batch=2,500/8,034 loss=0.01011 lr=6.61e-05
+epoch=7 batch=3,000/8,034 loss=0.01009 lr=6.55e-05
+epoch=7 batch=3,500/8,034 loss=0.01009 lr=6.50e-05
+epoch=7 batch=4,000/8,034 loss=0.01011 lr=6.44e-05
+epoch=7 batch=4,500/8,034 loss=0.01014 lr=6.38e-05
+epoch=7 batch=5,000/8,034 loss=0.01015 lr=6.32e-05
+epoch=7 batch=5,500/8,034 loss=0.01012 lr=6.27e-05
+epoch=7 batch=6,000/8,034 loss=0.01010 lr=6.21e-05
+epoch=7 batch=6,500/8,034 loss=0.01007 lr=6.15e-05
+epoch=7 batch=7,000/8,034 loss=0.01005 lr=6.09e-05
+epoch=7 batch=7,500/8,034 loss=0.01004 lr=6.03e-05
+epoch=7 batch=8,000/8,034 loss=0.01003 lr=5.97e-05
+Epoch 7: train loss=0.01003; validation loss=0.01899; mean FlyBase AP=0.8474
+    donor    AP=0.9323 F1=0.9116 P=0.9276 R=0.8961 thr=0.2694 pos=7,289/1,315,839
+    acceptor AP=0.9208 F1=0.9017 P=0.9199 R=0.8843 thr=0.4999 pos=7,399/1,402,090
+    start    AP=0.7452 F1=0.7592 P=0.7920 R=0.7290 thr=0.4999 pos=2,727/427,636
+    stop     AP=0.7915 F1=0.8032 P=0.9052 R=0.7219 thr=0.4999 pos=2,711/1,187,305
+    Joint CDS AP=0.9790 F1=0.9477 P=0.9492 R=0.9462 thr=0.9453
+epoch=8 batch=500/8,034 loss=0.00946 lr=5.91e-05
+epoch=8 batch=1,000/8,034 loss=0.00974 lr=5.85e-05
+epoch=8 batch=1,500/8,034 loss=0.00950 lr=5.80e-05
+epoch=8 batch=2,000/8,034 loss=0.00958 lr=5.74e-05
+epoch=8 batch=2,500/8,034 loss=0.00956 lr=5.68e-05
+epoch=8 batch=3,000/8,034 loss=0.00951 lr=5.62e-05
+epoch=8 batch=3,500/8,034 loss=0.00954 lr=5.56e-05
+epoch=8 batch=4,000/8,034 loss=0.00952 lr=5.50e-05
+epoch=8 batch=4,500/8,034 loss=0.00949 lr=5.44e-05
+epoch=8 batch=5,000/8,034 loss=0.00943 lr=5.39e-05
+epoch=8 batch=5,500/8,034 loss=0.00942 lr=5.33e-05
+epoch=8 batch=6,000/8,034 loss=0.00948 lr=5.27e-05
+epoch=8 batch=6,500/8,034 loss=0.00952 lr=5.21e-05
+epoch=8 batch=7,000/8,034 loss=0.00949 lr=5.15e-05
+epoch=8 batch=7,500/8,034 loss=0.00949 lr=5.09e-05
+epoch=8 batch=8,000/8,034 loss=0.00946 lr=5.03e-05
+Epoch 8: train loss=0.00946; validation loss=0.02849; mean FlyBase AP=0.8340
+    donor    AP=0.9290 F1=0.9017 P=0.9493 R=0.8586 thr=0.4999 pos=7,289/1,315,839
+    acceptor AP=0.9169 F1=0.8920 P=0.9462 R=0.8436 thr=0.2694 pos=7,399/1,402,090
+    start    AP=0.7223 F1=0.7329 P=0.8676 R=0.6344 thr=0.4999 pos=2,727/427,636
+    stop     AP=0.7677 F1=0.7710 P=0.9269 R=0.6599 thr=0.4999 pos=2,711/1,187,305
+    Joint CDS AP=0.9780 F1=0.9421 P=0.9450 R=0.9391 thr=0.7617
+epoch=9 batch=500/8,034 loss=0.00893 lr=4.97e-05
+epoch=9 batch=1,000/8,034 loss=0.00903 lr=4.91e-05
+epoch=9 batch=1,500/8,034 loss=0.00903 lr=4.86e-05
+epoch=9 batch=2,000/8,034 loss=0.00896 lr=4.80e-05
+epoch=9 batch=2,500/8,034 loss=0.00895 lr=4.74e-05
+epoch=9 batch=3,000/8,034 loss=0.00893 lr=4.68e-05
+epoch=9 batch=3,500/8,034 loss=0.00895 lr=4.62e-05
+epoch=9 batch=4,000/8,034 loss=0.00890 lr=4.57e-05
+epoch=9 batch=4,500/8,034 loss=0.00887 lr=4.51e-05
+epoch=9 batch=5,000/8,034 loss=0.00891 lr=4.45e-05
+epoch=9 batch=5,500/8,034 loss=0.00885 lr=4.40e-05
+epoch=9 batch=6,000/8,034 loss=0.00886 lr=4.34e-05
+epoch=9 batch=6,500/8,034 loss=0.00888 lr=4.28e-05
+epoch=9 batch=7,000/8,034 loss=0.00890 lr=4.23e-05
+epoch=9 batch=7,500/8,034 loss=0.00892 lr=4.17e-05
+epoch=9 batch=8,000/8,034 loss=0.00891 lr=4.11e-05
+Epoch 9: train loss=0.00891; validation loss=0.02860; mean FlyBase AP=0.8330
+    donor    AP=0.9309 F1=0.9032 P=0.9509 R=0.8601 thr=0.4999 pos=7,289/1,315,839
+    acceptor AP=0.9172 F1=0.8969 P=0.9284 R=0.8675 thr=0.4999 pos=7,399/1,402,090
+    start    AP=0.7166 F1=0.7367 P=0.8562 R=0.6465 thr=0.4999 pos=2,727/427,636
+    stop     AP=0.7674 F1=0.7798 P=0.9116 R=0.6813 thr=0.4999 pos=2,711/1,187,305
+    Joint CDS AP=0.9772 F1=0.9435 P=0.9497 R=0.9373 thr=0.8437
+epoch=10 batch=500/8,034 loss=0.00838 lr=4.05e-05
+epoch=10 batch=1,000/8,034 loss=0.00860 lr=4.00e-05
+epoch=10 batch=1,500/8,034 loss=0.00848 lr=3.94e-05
+epoch=10 batch=2,000/8,034 loss=0.00839 lr=3.89e-05
+epoch=10 batch=2,500/8,034 loss=0.00847 lr=3.83e-05
+epoch=10 batch=3,000/8,034 loss=0.00849 lr=3.78e-05
+epoch=10 batch=3,500/8,034 loss=0.00849 lr=3.73e-05
+epoch=10 batch=4,000/8,034 loss=0.00847 lr=3.67e-05
+epoch=10 batch=4,500/8,034 loss=0.00848 lr=3.62e-05
+epoch=10 batch=5,000/8,034 loss=0.00848 lr=3.57e-05
+epoch=10 batch=5,500/8,034 loss=0.00847 lr=3.51e-05
+epoch=10 batch=6,000/8,034 loss=0.00848 lr=3.46e-05
+epoch=10 batch=6,500/8,034 loss=0.00847 lr=3.41e-05
+epoch=10 batch=7,000/8,034 loss=0.00846 lr=3.36e-05
+epoch=10 batch=7,500/8,034 loss=0.00847 lr=3.30e-05
+epoch=10 batch=8,000/8,034 loss=0.00854 lr=3.25e-05
+Epoch 10: train loss=0.00854; validation loss=0.03497; mean FlyBase AP=0.8295
+    donor    AP=0.9296 F1=0.9029 P=0.9474 R=0.8624 thr=0.4999 pos=7,289/1,315,839
+    acceptor AP=0.9141 F1=0.8910 P=0.9413 R=0.8458 thr=0.2694 pos=7,399/1,402,090
+    start    AP=0.7104 F1=0.7369 P=0.8270 R=0.6645 thr=0.4999 pos=2,727/427,636
+    stop     AP=0.7637 F1=0.7796 P=0.9013 R=0.6868 thr=0.4999 pos=2,711/1,187,305
+    Joint CDS AP=0.9739 F1=0.9413 P=0.9414 R=0.9413 thr=0.6640
+epoch=11 batch=500/8,034 loss=0.00797 lr=3.20e-05
+epoch=11 batch=1,000/8,034 loss=0.00798 lr=3.15e-05
+epoch=11 batch=1,500/8,034 loss=0.00806 lr=3.10e-05
+epoch=11 batch=2,000/8,034 loss=0.00815 lr=3.05e-05
+epoch=11 batch=2,500/8,034 loss=0.00813 lr=3.00e-05
+epoch=11 batch=3,000/8,034 loss=0.00817 lr=2.95e-05
+epoch=11 batch=3,500/8,034 loss=0.00813 lr=2.90e-05
+epoch=11 batch=4,000/8,034 loss=0.00812 lr=2.86e-05
+epoch=11 batch=4,500/8,034 loss=0.00809 lr=2.81e-05
+epoch=11 batch=5,000/8,034 loss=0.00809 lr=2.76e-05
+epoch=11 batch=5,500/8,034 loss=0.00810 lr=2.72e-05
+epoch=11 batch=6,000/8,034 loss=0.00809 lr=2.67e-05
+epoch=11 batch=6,500/8,034 loss=0.00812 lr=2.63e-05
+epoch=11 batch=7,000/8,034 loss=0.00809 lr=2.58e-05
+epoch=11 batch=7,500/8,034 loss=0.00807 lr=2.54e-05
+epoch=11 batch=8,000/8,034 loss=0.00806 lr=2.49e-05
+Epoch 11: train loss=0.00805; validation loss=0.03714; mean FlyBase AP=0.8239
+    donor    AP=0.9282 F1=0.9023 P=0.9450 R=0.8632 thr=0.4999 pos=7,289/1,315,839
+    acceptor AP=0.9126 F1=0.8920 P=0.9359 R=0.8520 thr=0.4999 pos=7,399/1,402,090
+    start    AP=0.7004 F1=0.7211 P=0.8471 R=0.6278 thr=0.4999 pos=2,727/427,636
+    stop     AP=0.7546 F1=0.7729 P=0.9088 R=0.6724 thr=0.4999 pos=2,711/1,187,305
+    Joint CDS AP=0.9710 F1=0.9413 P=0.9426 R=0.9401 thr=0.6952
+epoch=12 batch=500/8,034 loss=0.00788 lr=2.45e-05
+epoch=12 batch=1,000/8,034 loss=0.00763 lr=2.40e-05
+epoch=12 batch=1,500/8,034 loss=0.00757 lr=2.36e-05
+epoch=12 batch=2,000/8,034 loss=0.00754 lr=2.32e-05
+epoch=12 batch=2,500/8,034 loss=0.00759 lr=2.28e-05
+epoch=12 batch=3,000/8,034 loss=0.00759 lr=2.24e-05
+epoch=12 batch=3,500/8,034 loss=0.00757 lr=2.20e-05
+epoch=12 batch=4,000/8,034 loss=0.00764 lr=2.16e-05
+epoch=12 batch=4,500/8,034 loss=0.00769 lr=2.12e-05
+epoch=12 batch=5,000/8,034 loss=0.00771 lr=2.08e-05
+epoch=12 batch=5,500/8,034 loss=0.00769 lr=2.04e-05
+epoch=12 batch=6,000/8,034 loss=0.00769 lr=2.00e-05
+epoch=12 batch=6,500/8,034 loss=0.00770 lr=1.97e-05
+epoch=12 batch=7,000/8,034 loss=0.00770 lr=1.93e-05
+epoch=12 batch=7,500/8,034 loss=0.00769 lr=1.90e-05
+epoch=12 batch=8,000/8,034 loss=0.00769 lr=1.86e-05
+Epoch 12: train loss=0.00769; validation loss=0.04758; mean FlyBase AP=0.8168
+    donor    AP=0.9274 F1=0.8984 P=0.9529 R=0.8498 thr=0.2694 pos=7,289/1,315,839
+    acceptor AP=0.9106 F1=0.8890 P=0.9371 R=0.8457 thr=0.2694 pos=7,399/1,402,090
+    start    AP=0.6865 F1=0.7065 P=0.8504 R=0.6043 thr=0.4999 pos=2,727/427,636
+    stop     AP=0.7426 F1=0.7651 P=0.8196 R=0.7174 thr=0.1189 pos=2,711/1,187,305
+    Joint CDS AP=0.9662 F1=0.9362 P=0.9475 R=0.9252 thr=0.6249
+epoch=13 batch=500/8,034 loss=0.00742 lr=1.83e-05
+epoch=13 batch=1,000/8,034 loss=0.00739 lr=1.79e-05
+epoch=13 batch=1,500/8,034 loss=0.00729 lr=1.76e-05
+epoch=13 batch=2,000/8,034 loss=0.00739 lr=1.73e-05
+epoch=13 batch=2,500/8,034 loss=0.00737 lr=1.70e-05
+epoch=13 batch=3,000/8,034 loss=0.00739 lr=1.66e-05
+epoch=13 batch=3,500/8,034 loss=0.00736 lr=1.63e-05
+epoch=13 batch=4,000/8,034 loss=0.00735 lr=1.60e-05
+epoch=13 batch=4,500/8,034 loss=0.00737 lr=1.57e-05
+epoch=13 batch=5,000/8,034 loss=0.00737 lr=1.55e-05
+epoch=13 batch=5,500/8,034 loss=0.00741 lr=1.52e-05
+epoch=13 batch=6,000/8,034 loss=0.00738 lr=1.49e-05
+epoch=13 batch=6,500/8,034 loss=0.00738 lr=1.47e-05
+epoch=13 batch=7,000/8,034 loss=0.00737 lr=1.44e-05
+epoch=13 batch=7,500/8,034 loss=0.00739 lr=1.42e-05
+epoch=13 batch=8,000/8,034 loss=0.00741 lr=1.39e-05
+Epoch 13: train loss=0.00741; validation loss=0.04972; mean FlyBase AP=0.8135
+    donor    AP=0.9254 F1=0.8989 P=0.9459 R=0.8564 thr=0.2694 pos=7,289/1,315,839
+    acceptor AP=0.9079 F1=0.8843 P=0.9380 R=0.8363 thr=0.4999 pos=7,399/1,402,090
+    start    AP=0.6834 F1=0.7135 P=0.8408 R=0.6197 thr=0.4999 pos=2,727/427,636
+    stop     AP=0.7373 F1=0.7593 P=0.8035 R=0.7197 thr=0.1189 pos=2,711/1,187,305
+    Joint CDS AP=0.9635 F1=0.9357 P=0.9445 R=0.9270 thr=0.5624
+epoch=14 batch=500/8,034 loss=0.00681 lr=1.37e-05
+epoch=14 batch=1,000/8,034 loss=0.00688 lr=1.34e-05
+epoch=14 batch=1,500/8,034 loss=0.00698 lr=1.32e-05
+epoch=14 batch=2,000/8,034 loss=0.00701 lr=1.30e-05
+epoch=14 batch=2,500/8,034 loss=0.00706 lr=1.28e-05
+epoch=14 batch=3,000/8,034 loss=0.00711 lr=1.26e-05
+epoch=14 batch=3,500/8,034 loss=0.00712 lr=1.24e-05
+epoch=14 batch=4,000/8,034 loss=0.00708 lr=1.22e-05
+epoch=14 batch=4,500/8,034 loss=0.00709 lr=1.20e-05
+epoch=14 batch=5,000/8,034 loss=0.00711 lr=1.19e-05
+epoch=14 batch=5,500/8,034 loss=0.00712 lr=1.17e-05
+epoch=14 batch=6,000/8,034 loss=0.00712 lr=1.15e-05
+epoch=14 batch=6,500/8,034 loss=0.00714 lr=1.14e-05
+epoch=14 batch=7,000/8,034 loss=0.00714 lr=1.13e-05
+epoch=14 batch=7,500/8,034 loss=0.00715 lr=1.11e-05
+epoch=14 batch=8,000/8,034 loss=0.00714 lr=1.10e-05
+Epoch 14: train loss=0.00714; validation loss=0.05543; mean FlyBase AP=0.8111
+    donor    AP=0.9241 F1=0.8993 P=0.9430 R=0.8595 thr=0.2694 pos=7,289/1,315,839
+    acceptor AP=0.9062 F1=0.8869 P=0.9320 R=0.8461 thr=0.4999 pos=7,399/1,402,090
+    start    AP=0.6755 F1=0.7070 P=0.8314 R=0.6150 thr=0.4999 pos=2,727/427,636
+    stop     AP=0.7385 F1=0.7573 P=0.9086 R=0.6492 thr=0.4999 pos=2,711/1,187,305
+    Joint CDS AP=0.9604 F1=0.9331 P=0.9451 R=0.9213 thr=0.4999
+epoch=15 batch=500/8,034 loss=0.00679 lr=1.09e-05
+epoch=15 batch=1,000/8,034 loss=0.00685 lr=1.08e-05
+epoch=15 batch=1,500/8,034 loss=0.00688 lr=1.07e-05
+epoch=15 batch=2,000/8,034 loss=0.00688 lr=1.06e-05
+epoch=15 batch=2,500/8,034 loss=0.00688 lr=1.05e-05
+epoch=15 batch=3,000/8,034 loss=0.00690 lr=1.04e-05
+epoch=15 batch=3,500/8,034 loss=0.00690 lr=1.03e-05
+epoch=15 batch=4,000/8,034 loss=0.00693 lr=1.02e-05
+epoch=15 batch=4,500/8,034 loss=0.00694 lr=1.02e-05
+epoch=15 batch=5,000/8,034 loss=0.00695 lr=1.01e-05
+epoch=15 batch=5,500/8,034 loss=0.00695 lr=1.01e-05
+epoch=15 batch=6,000/8,034 loss=0.00695 lr=1.01e-05
+epoch=15 batch=6,500/8,034 loss=0.00698 lr=1.00e-05
+epoch=15 batch=7,000/8,034 loss=0.00703 lr=1.00e-05
+epoch=15 batch=7,500/8,034 loss=0.00706 lr=1.00e-05
+epoch=15 batch=8,000/8,034 loss=0.00704 lr=1.00e-05
+Epoch 15: train loss=0.00704; validation loss=0.06032; mean FlyBase AP=0.8069
+    donor    AP=0.9220 F1=0.8945 P=0.9514 R=0.8440 thr=0.2694 pos=7,289/1,315,839
+    acceptor AP=0.9037 F1=0.8829 P=0.8698 R=0.8963 thr=0.1189 pos=7,399/1,402,090
+    start    AP=0.6702 F1=0.7086 P=0.8265 R=0.6201 thr=0.4999 pos=2,727/427,636
+    stop     AP=0.7316 F1=0.7540 P=0.8104 R=0.7049 thr=0.1189 pos=2,711/1,187,305
+    Joint CDS AP=0.9574 F1=0.9308 P=0.9408 R=0.9210 thr=0.3788
+finished in 23.49 h
+[2026-12-16T15:08:07-05:00] seed 42 (last): score, AUPRC, site export
++ /home/bchen103/miniforge3/envs/cnn_mamba_k7/bin/python -m cnn_mamba.score_chromosome --checkpoint /home/bchen103/cnn-mamba/runs/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last_model.pt --output-dir /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last --fasta /home/bchen103/cnn-mamba/data/raw/dmel_genome.fa --chrom NC_004354.4 --display-chrom chrX --batch-size 8
+processed=504/4,709
+processed=1,000/4,709
+processed=1,504/4,709
+processed=2,000/4,709
+processed=2,504/4,709
+processed=3,000/4,709
+processed=3,504/4,709
+processed=4,000/4,709
+processed=4,504/4,709
+processed=4,709/4,709
+complete: /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last
++ /home/bchen103/miniforge3/envs/cnn_mamba_k7/bin/python -m cnn_mamba.evaluate_candidates --score-dir /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last --reference-gtf /home/bchen103/cnn-mamba/data/raw/dmel_reference.gtf --fasta /home/bchen103/cnn-mamba/data/raw/dmel_genome.fa --chrom NC_004354.4 --output /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last/candidate_auprc.tsv
+donor: AUPRC=0.948273 positives=3,403/1,236,362
+acceptor: AUPRC=0.941275 positives=3,438/1,245,749
+start: AUPRC=0.771211 positives=1,281/411,520
+stop: AUPRC=0.813512 positives=1,265/1,060,569
+mean AUPRC=0.868568: /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last/candidate_auprc.tsv
++ /home/bchen103/miniforge3/envs/cnn_mamba_k7/bin/python -m cnn_mamba.export_uniann_scores --score-dir /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last --output /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last/chrX_plus_scores.tsv --chrom X --fasta /home/bchen103/cnn-mamba/data/raw/dmel_genome.fa --accession NC_004354.4
+motif audit passed: {'donor': {'matches': 1236362, 'total': 1236362, 'fraction': 1.0}, 'acceptor': {'matches': 1245749, 'total': 1245749, 'fraction': 1.0}, 'start': {'matches': 411520, 'total': 411520, 'fraction': 1.0}, 'stop': {'matches': 1060569, 'total': 1060569, 'fraction': 1.0}}
+chrX_plus_scores.tsv: 3,954,200/3,954,200 rows, 192,406 rows/s
+finished in 0.3 min: /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last/chrX_plus_scores.tsv
+[2026-12-16T15:11:59-05:00] seed 42 (last): vector scaling (fit on validation split)
+batches=500/632 sampled=127,977
+batches=632/632 sampled=161,759
+{
+  "temperature": 1.7380764573956649,
+  "diagnostic_group_balanced_temperature": 2.0788547499805143,
+  "before": {
+    "nll": 0.09717374294996262,
+    "brier": 0.036269087344408035,
+    "ece": 0.014303076080977917,
+    "mean_max_probability": 0.9931062459945679,
+    "fraction_max_ge_0.99": 0.943273663520813
+  },
+  "after": {
+    "nll": 0.07342051714658737,
+    "brier": 0.03441037982702255,
+    "ece": 0.00169407669454813,
+    "mean_max_probability": 0.9803590178489685,
+    "fraction_max_ge_0.99": 0.7587954998016357
+  },
+  "argmax_changes": 0,
+  "output": "results/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last/calibration/temperature.json"
+}
+results/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last/vector_scaling/vector_scaling.json
+processed=504/4,709
+processed=1,000/4,709
+processed=1,504/4,709
+processed=2,000/4,709
+processed=2,504/4,709
+processed=3,000/4,709
+processed=3,504/4,709
+processed=4,000/4,709
+processed=4,504/4,709
+processed=4,709/4,709
+complete: artifacts/joint_frame_predictions/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last/chrX_plus_vector_scaled
+written=2,500,000/23,542,271
+written=5,000,000/23,542,271
+written=7,500,000/23,542,271
+written=10,000,000/23,542,271
+written=12,500,000/23,542,271
+written=15,000,000/23,542,271
+written=17,500,000/23,542,271
+written=20,000,000/23,542,271
+written=22,500,000/23,542,271
+written=23,542,271/23,542,271
+complete: artifacts/joint_frame_predictions/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last/chrX_plus_vector_scaled/chrX_plus_joint_frame_probabilities_vector.tsv
+[2026-12-16T15:23:47-05:00] UniAnn: /home/bchen103/UniAnn-latest @ 08eaf15 (fixed usage)
+[2026-12-16T15:23:47-05:00] seed 42 (last): UniAnn (built-in coding-frame scaling) + strict gffcompare
++ /home/bchen103/UniAnn-latest/bin/uniann.sh -f genome.fa -c coding.txt -s scores.txt -n
++ /home/bchen103/UniAnn-latest/bin/gffread -M /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last/vector_uniann_builtin_header/genome.fa.uniann.gff -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last/vector_uniann_builtin_header/uniann.merged.gff
++ /home/bchen103/UniAnn-latest/bin/gffcompare --strict-match -e 0 -r /zfs/bchen103/raw/uniann_ref/NC_004354.4.p.CDS.uniq.gtf /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last/vector_uniann_builtin_header/uniann.merged.gff -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last/vector_uniann_builtin_header/uniann
++ /home/bchen103/UniAnn-latest/bin/gffread -T /zfs/bchen103/cnn-mamba/data/processed/coleoptera_eviann_v1/chrX_plus_EviAnn_CDS.gff -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last/vector_uniann_builtin_header/eviann.normalized.gtf
++ /home/bchen103/UniAnn-latest/bin/gffread -T /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last/vector_uniann_builtin_header/genome.fa.uniann.gff -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last/vector_uniann_builtin_header/uniann.normalized.gtf
++ /home/bchen103/UniAnn-latest/bin/gffread -M /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last/vector_uniann_builtin_header/eviann.normalized.gtf -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last/vector_uniann_builtin_header/eviann.merged.gff
++ /home/bchen103/UniAnn-latest/bin/gffcompare --strict-match -e 0 -r /zfs/bchen103/raw/uniann_ref/NC_004354.4.p.CDS.uniq.gtf /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last/vector_uniann_builtin_header/eviann.merged.gff -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last/vector_uniann_builtin_header/eviann
++ /home/bchen103/UniAnn-latest/bin/gffread -M /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last/vector_uniann_builtin_header/eviann_uniann.concat.gtf -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last/vector_uniann_builtin_header/eviann_uniann.merged.gff
++ /home/bchen103/UniAnn-latest/bin/gffcompare --strict-match -e 0 -r /zfs/bchen103/raw/uniann_ref/NC_004354.4.p.CDS.uniq.gtf /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last/vector_uniann_builtin_header/eviann_uniann.merged.gff -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/last/vector_uniann_builtin_header/eviann_uniann
+       method   sn   pr        f1  reference_loci  predicted_loci  matched_loci  missed_loci  novel_loci
+       UniAnn 64.9 77.0 70.434109            1070             901           694          181          19
+EviAnn+UniAnn 73.8 86.7 79.731589            1070             908           790          169          20
+[2026-12-16T15:32:22-05:00] seed 42 (last) complete (UniAnn 08eaf15)
+[2026-12-16T15:32:22-05:00] seed 42 (best): score, AUPRC, site export
++ /home/bchen103/miniforge3/envs/cnn_mamba_k7/bin/python -m cnn_mamba.score_chromosome --checkpoint /home/bchen103/cnn-mamba/runs/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/best_model.pt --output-dir /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10 --fasta /home/bchen103/cnn-mamba/data/raw/dmel_genome.fa --chrom NC_004354.4 --display-chrom chrX --batch-size 8
+processed=504/4,709
+processed=1,000/4,709
+processed=1,504/4,709
+processed=2,000/4,709
+processed=2,504/4,709
+processed=3,000/4,709
+processed=3,504/4,709
+processed=4,000/4,709
+processed=4,504/4,709
+processed=4,709/4,709
+complete: /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10
++ /home/bchen103/miniforge3/envs/cnn_mamba_k7/bin/python -m cnn_mamba.evaluate_candidates --score-dir /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10 --reference-gtf /home/bchen103/cnn-mamba/data/raw/dmel_reference.gtf --fasta /home/bchen103/cnn-mamba/data/raw/dmel_genome.fa --chrom NC_004354.4 --output /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/candidate_auprc.tsv
+donor: AUPRC=0.946545 positives=3,403/1,236,362
+acceptor: AUPRC=0.939626 positives=3,438/1,245,749
+start: AUPRC=0.820375 positives=1,281/411,520
+stop: AUPRC=0.861798 positives=1,265/1,060,569
+mean AUPRC=0.892086: /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/candidate_auprc.tsv
++ /home/bchen103/miniforge3/envs/cnn_mamba_k7/bin/python -m cnn_mamba.export_uniann_scores --score-dir /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10 --output /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/chrX_plus_scores.tsv --chrom X --fasta /home/bchen103/cnn-mamba/data/raw/dmel_genome.fa --accession NC_004354.4
+motif audit passed: {'donor': {'matches': 1236362, 'total': 1236362, 'fraction': 1.0}, 'acceptor': {'matches': 1245749, 'total': 1245749, 'fraction': 1.0}, 'start': {'matches': 411520, 'total': 411520, 'fraction': 1.0}, 'stop': {'matches': 1060569, 'total': 1060569, 'fraction': 1.0}}
+chrX_plus_scores.tsv: 3,954,200/3,954,200 rows, 138,509 rows/s
+finished in 0.5 min: /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/chrX_plus_scores.tsv
+[2026-12-16T15:36:42-05:00] seed 42 (best): vector scaling (fit on validation split)
+batches=500/632 sampled=127,977
+batches=632/632 sampled=161,759
+{
+  "temperature": 1.0379366648478014,
+  "diagnostic_group_balanced_temperature": 0.9016046293103172,
+  "before": {
+    "nll": 0.12970861792564392,
+    "brier": 0.06889192014932632,
+    "ece": 0.007557674311101437,
+    "mean_max_probability": 0.9626002311706543,
+    "fraction_max_ge_0.99": 0.6400200128555298
+  },
+  "after": {
+    "nll": 0.12951678037643433,
+    "brier": 0.06876552850008011,
+    "ece": 0.005423190537840128,
+    "mean_max_probability": 0.9600269794464111,
+    "fraction_max_ge_0.99": 0.602655827999115
+  },
+  "argmax_changes": 0,
+  "output": "results/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/calibration/temperature.json"
+}
+results/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/vector_scaling/vector_scaling.json
+processed=504/4,709
+processed=1,000/4,709
+processed=1,504/4,709
+processed=2,000/4,709
+processed=2,504/4,709
+processed=3,000/4,709
+processed=3,504/4,709
+processed=4,000/4,709
+processed=4,504/4,709
+processed=4,709/4,709
+complete: artifacts/joint_frame_predictions/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/chrX_plus_vector_scaled
+written=2,500,000/23,542,271
+written=5,000,000/23,542,271
+written=7,500,000/23,542,271
+written=10,000,000/23,542,271
+written=12,500,000/23,542,271
+written=15,000,000/23,542,271
+written=17,500,000/23,542,271
+written=20,000,000/23,542,271
+written=22,500,000/23,542,271
+written=23,542,271/23,542,271
+complete: artifacts/joint_frame_predictions/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/chrX_plus_vector_scaled/chrX_plus_joint_frame_probabilities_vector.tsv
+[2026-12-16T15:49:52-05:00] UniAnn: /home/bchen103/UniAnn-latest @ 08eaf15 (fixed usage)
+[2026-12-16T15:49:52-05:00] seed 42 (best): UniAnn (built-in coding-frame scaling) + strict gffcompare
++ /home/bchen103/UniAnn-latest/bin/uniann.sh -f genome.fa -c coding.txt -s scores.txt -n
++ /home/bchen103/UniAnn-latest/bin/gffread -M /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/vector_uniann_builtin_header/genome.fa.uniann.gff -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/vector_uniann_builtin_header/uniann.merged.gff
++ /home/bchen103/UniAnn-latest/bin/gffcompare --strict-match -e 0 -r /zfs/bchen103/raw/uniann_ref/NC_004354.4.p.CDS.uniq.gtf /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/vector_uniann_builtin_header/uniann.merged.gff -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/vector_uniann_builtin_header/uniann
++ /home/bchen103/UniAnn-latest/bin/gffread -T /zfs/bchen103/cnn-mamba/data/processed/coleoptera_eviann_v1/chrX_plus_EviAnn_CDS.gff -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/vector_uniann_builtin_header/eviann.normalized.gtf
++ /home/bchen103/UniAnn-latest/bin/gffread -T /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/vector_uniann_builtin_header/genome.fa.uniann.gff -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/vector_uniann_builtin_header/uniann.normalized.gtf
++ /home/bchen103/UniAnn-latest/bin/gffread -M /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/vector_uniann_builtin_header/eviann.normalized.gtf -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/vector_uniann_builtin_header/eviann.merged.gff
++ /home/bchen103/UniAnn-latest/bin/gffcompare --strict-match -e 0 -r /zfs/bchen103/raw/uniann_ref/NC_004354.4.p.CDS.uniq.gtf /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/vector_uniann_builtin_header/eviann.merged.gff -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/vector_uniann_builtin_header/eviann
++ /home/bchen103/UniAnn-latest/bin/gffread -M /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/vector_uniann_builtin_header/eviann_uniann.concat.gtf -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/vector_uniann_builtin_header/eviann_uniann.merged.gff
++ /home/bchen103/UniAnn-latest/bin/gffcompare --strict-match -e 0 -r /zfs/bchen103/raw/uniann_ref/NC_004354.4.p.CDS.uniq.gtf /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/vector_uniann_builtin_header/eviann_uniann.merged.gff -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w10_perisoform_lr1e4_nowarmup_init_hmcsplicehuman_shuffle_v1/seed42/chrxtrain/w10/vector_uniann_builtin_header/eviann_uniann
+       method   sn   pr        f1  reference_loci  predicted_loci  matched_loci  missed_loci  novel_loci
+       UniAnn 69.1 75.3 72.066898            1070             981           739          102          16
+EviAnn+UniAnn 82.1 87.0 84.479007            1070             999           878           75          22
+[2026-12-16T15:58:28-05:00] seed 42 (best) complete (UniAnn 08eaf15)
+ seed  best_epoch stopped_epoch  train_hours  val_mean_AP  chrX_AUPRC_donor  chrX_AUPRC_acceptor  chrX_AUPRC_start  chrX_AUPRC_stop  chrX_AUPRC_mean uniann_commit  UniAnn_sn  UniAnn_pr  UniAnn_f1  UniAnn_predicted_loci  UniAnn_matched_loci  EviAnn+UniAnn_sn  EviAnn+UniAnn_pr  EviAnn+UniAnn_f1  EviAnn+UniAnn_predicted_loci  EviAnn+UniAnn_matched_loci
+   42           1          None        23.49     0.874165          0.948273             0.941275          0.771211         0.813512         0.868568       08eaf15       64.9       77.0  70.434108                    901                  694              73.8              86.7         79.731589                           908                         790
+
+                              n        mean  sd         min         max  range
+metric                                                                        
+best_epoch                    1    1.000000 NaN    1.000000    1.000000    0.0
+train_hours                   1   23.490000 NaN   23.490000   23.490000    0.0
+val_mean_AP                   1    0.874165 NaN    0.874165    0.874165    0.0
+chrX_AUPRC_donor              1    0.948273 NaN    0.948273    0.948273    0.0
+chrX_AUPRC_acceptor           1    0.941275 NaN    0.941275    0.941275    0.0
+chrX_AUPRC_start              1    0.771211 NaN    0.771211    0.771211    0.0
+chrX_AUPRC_stop               1    0.813512 NaN    0.813512    0.813512    0.0
+chrX_AUPRC_mean               1    0.868568 NaN    0.868568    0.868568    0.0
+UniAnn_sn                     1   64.900000 NaN   64.900000   64.900000    0.0
+UniAnn_pr                     1   77.000000 NaN   77.000000   77.000000    0.0
+UniAnn_f1                     1   70.434108 NaN   70.434108   70.434108    0.0
+UniAnn_predicted_loci         1  901.000000 NaN  901.000000  901.000000    0.0
+UniAnn_matched_loci           1  694.000000 NaN  694.000000  694.000000    0.0
+EviAnn+UniAnn_sn              1   73.800000 NaN   73.800000   73.800000    0.0
+EviAnn+UniAnn_pr              1   86.700000 NaN   86.700000   86.700000    0.0
+EviAnn+UniAnn_f1              1   79.731589 NaN   79.731589   79.731589    0.0
+EviAnn+UniAnn_predicted_loci  1  908.000000 NaN  908.000000  908.000000    0.0
+EviAnn+UniAnn_matched_loci    1  790.000000 NaN  790.000000  790.000000    0.0
+ seed  best_epoch stopped_epoch  train_hours  val_mean_AP  chrX_AUPRC_donor  chrX_AUPRC_acceptor  chrX_AUPRC_start  chrX_AUPRC_stop  chrX_AUPRC_mean uniann_commit  UniAnn_sn  UniAnn_pr  UniAnn_f1  UniAnn_predicted_loci  UniAnn_matched_loci  EviAnn+UniAnn_sn  EviAnn+UniAnn_pr  EviAnn+UniAnn_f1  EviAnn+UniAnn_predicted_loci  EviAnn+UniAnn_matched_loci
+   42           1          None        23.49     0.874165          0.946545             0.939626          0.820375         0.861798         0.892086       08eaf15       69.1       75.3  72.066897                    981                  739              82.1              87.0         84.479006                           999                         878
+
+                              n        mean  sd         min         max  range
+metric                                                                        
+best_epoch                    1    1.000000 NaN    1.000000    1.000000    0.0
+train_hours                   1   23.490000 NaN   23.490000   23.490000    0.0
+val_mean_AP                   1    0.874165 NaN    0.874165    0.874165    0.0
+chrX_AUPRC_donor              1    0.946545 NaN    0.946545    0.946545    0.0
+chrX_AUPRC_acceptor           1    0.939626 NaN    0.939626    0.939626    0.0
+chrX_AUPRC_start              1    0.820375 NaN    0.820375    0.820375    0.0
+chrX_AUPRC_stop               1    0.861798 NaN    0.861798    0.861798    0.0
+chrX_AUPRC_mean               1    0.892086 NaN    0.892086    0.892086    0.0
+UniAnn_sn                     1   69.100000 NaN   69.100000   69.100000    0.0
+UniAnn_pr                     1   75.300000 NaN   75.300000   75.300000    0.0
+UniAnn_f1                     1   72.066897 NaN   72.066897   72.066897    0.0
+UniAnn_predicted_loci         1  981.000000 NaN  981.000000  981.000000    0.0
+UniAnn_matched_loci           1  739.000000 NaN  739.000000  739.000000    0.0
+EviAnn+UniAnn_sn              1   82.100000 NaN   82.100000   82.100000    0.0
+EviAnn+UniAnn_pr              1   87.000000 NaN   87.000000   87.000000    0.0
+EviAnn+UniAnn_f1              1   84.479006 NaN   84.479006   84.479006    0.0
+EviAnn+UniAnn_predicted_loci  1  999.000000 NaN  999.000000  999.000000    0.0
+EviAnn+UniAnn_matched_loci    1  878.000000 NaN  878.000000  878.000000    0.0
+[2026-12-16T15:58:29-05:00] seed sweep complete

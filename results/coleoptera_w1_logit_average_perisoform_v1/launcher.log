@@ -1,0 +1,134 @@
+[2026-11-24T11:51:35-05:00] coleoptera_w1_checkpoint_average_perisoform_v1/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed42/pm1: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed42/chrxtrain/w1/checkpoint_averages/avg_epoch04_06.pt)
+[2026-11-24T11:55:41-05:00] coleoptera_w1_checkpoint_average_perisoform_v1/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed43/pm1: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed43/chrxtrain/w1/checkpoint_averages/avg_epoch04_06.pt)
+[2026-11-24T11:59:48-05:00] coleoptera_w1_checkpoint_average_perisoform_v1/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed44/pm1: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed44/chrxtrain/w1/checkpoint_averages/avg_epoch07_09.pt)
+[2026-11-24T12:03:44-05:00] coleoptera_w1_checkpoint_average_perisoform_v1/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed45/pm1: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed45/chrxtrain/w1/checkpoint_averages/avg_epoch05_07.pt)
+[2026-11-24T12:07:38-05:00] coleoptera_w1_checkpoint_average_perisoform_v1/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed46/pm1: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed46/chrxtrain/w1/checkpoint_averages/avg_epoch05_07.pt)
+[2026-11-24T12:11:44-05:00] coleoptera_w1_checkpoint_average_perisoform_v1/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed42/pm1: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed42/chrxtrain/w1/checkpoint_averages/avg_epoch03_05.pt)
+[2026-11-24T12:15:51-05:00] coleoptera_w1_checkpoint_average_perisoform_v1/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed43/pm1: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed43/chrxtrain/w1/checkpoint_averages/avg_epoch05_07.pt)
+[2026-11-24T12:19:55-05:00] coleoptera_w1_checkpoint_average_perisoform_v1/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed44/pm1: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed44/chrxtrain/w1/checkpoint_averages/avg_epoch06_08.pt)
+[2026-11-24T12:23:50-05:00] coleoptera_w1_checkpoint_average_perisoform_v1/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed45/pm1: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed45/chrxtrain/w1/checkpoint_averages/avg_epoch05_07.pt)
+[2026-11-24T12:28:04-05:00] coleoptera_w1_checkpoint_average_perisoform_v1/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed46/pm1: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed46/chrxtrain/w1/checkpoint_averages/avg_epoch05_07.pt)
+[2026-11-24T12:32:06-05:00] coleoptera_w1_checkpoint_average_perisoform_v1/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed42/pm1: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed42/chrxtrain/w1/checkpoint_averages/avg_epoch06_08.pt)
+[2026-11-24T12:36:10-05:00] coleoptera_w1_checkpoint_average_perisoform_v1/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed43/pm1: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed43/chrxtrain/w1/checkpoint_averages/avg_epoch05_07.pt)
+[2026-11-24T12:40:07-05:00] coleoptera_w1_checkpoint_average_perisoform_v1/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed44/pm1: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed44/chrxtrain/w1/checkpoint_averages/avg_epoch04_06.pt)
+[2026-11-24T12:44:03-05:00] coleoptera_w1_checkpoint_average_perisoform_v1/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed45/pm1: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed45/chrxtrain/w1/checkpoint_averages/avg_epoch07_09.pt)
+[2026-11-24T12:48:00-05:00] coleoptera_w1_checkpoint_average_perisoform_v1/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed46/pm1: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed46/chrxtrain/w1/checkpoint_averages/avg_epoch04_06.pt)
+[2026-11-24T12:52:07-05:00] coleoptera_w1_gap_selection_perisoform_lr1e4_v1/seed42/epoch004: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed42/chrxtrain/w1/epoch_checkpoints/epoch_004.pt)
+[2026-11-24T12:56:04-05:00] coleoptera_w1_gap_selection_perisoform_lr1e4_v1/seed42/epoch005: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed42/chrxtrain/w1/epoch_checkpoints/epoch_005.pt)
+[2026-11-24T13:00:14-05:00] coleoptera_w1_gap_selection_perisoform_lr1e4_v1/seed42/epoch006: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed42/chrxtrain/w1/epoch_checkpoints/epoch_006.pt)
+[2026-11-24T13:04:08-05:00] coleoptera_w1_gap_selection_perisoform_lr1e4_v1/seed43/epoch004: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed43/chrxtrain/w1/epoch_checkpoints/epoch_004.pt)
+[2026-11-24T13:07:58-05:00] coleoptera_w1_gap_selection_perisoform_lr1e4_v1/seed43/epoch005: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed43/chrxtrain/w1/epoch_checkpoints/epoch_005.pt)
+[2026-11-24T13:11:38-05:00] coleoptera_w1_gap_selection_perisoform_lr1e4_v1/seed43/epoch006: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed43/chrxtrain/w1/epoch_checkpoints/epoch_006.pt)
+[2026-11-24T13:15:31-05:00] coleoptera_w1_gap_selection_perisoform_lr1e4_v1/seed44/epoch007: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed44/chrxtrain/w1/epoch_checkpoints/epoch_007.pt)
+[2026-11-24T13:19:06-05:00] coleoptera_w1_gap_selection_perisoform_lr1e4_v1/seed44/epoch008: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed44/chrxtrain/w1/epoch_checkpoints/epoch_008.pt)
+[2026-11-24T13:22:58-05:00] coleoptera_w1_gap_selection_perisoform_lr1e4_v1/seed44/epoch009: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed44/chrxtrain/w1/epoch_checkpoints/epoch_009.pt)
+[2026-11-24T13:26:34-05:00] coleoptera_w1_gap_selection_perisoform_lr1e4_v1/seed45/epoch005: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed45/chrxtrain/w1/epoch_checkpoints/epoch_005.pt)
+[2026-11-24T13:30:11-05:00] coleoptera_w1_gap_selection_perisoform_lr1e4_v1/seed45/epoch006: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed45/chrxtrain/w1/epoch_checkpoints/epoch_006.pt)
+[2026-11-24T13:34:16-05:00] coleoptera_w1_gap_selection_perisoform_lr1e4_v1/seed45/epoch007: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed45/chrxtrain/w1/epoch_checkpoints/epoch_007.pt)
+[2026-11-24T13:38:25-05:00] coleoptera_w1_gap_selection_perisoform_lr1e4_v1/seed46/epoch005: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed46/chrxtrain/w1/epoch_checkpoints/epoch_005.pt)
+[2026-11-24T13:42:20-05:00] coleoptera_w1_gap_selection_perisoform_lr1e4_v1/seed46/epoch006: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed46/chrxtrain/w1/epoch_checkpoints/epoch_006.pt)
+[2026-11-24T13:46:18-05:00] coleoptera_w1_gap_selection_perisoform_lr1e4_v1/seed46/epoch007: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_v1/seed46/chrxtrain/w1/epoch_checkpoints/epoch_007.pt)
+[2026-11-24T13:50:24-05:00] coleoptera_w1_gap_selection_perisoform_lr1p5e4_v1/seed42/epoch003: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed42/chrxtrain/w1/epoch_checkpoints/epoch_003.pt)
+[2026-11-24T13:54:23-05:00] coleoptera_w1_gap_selection_perisoform_lr1p5e4_v1/seed42/epoch004: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed42/chrxtrain/w1/epoch_checkpoints/epoch_004.pt)
+[2026-11-24T13:58:21-05:00] coleoptera_w1_gap_selection_perisoform_lr1p5e4_v1/seed42/epoch005: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed42/chrxtrain/w1/epoch_checkpoints/epoch_005.pt)
+[2026-11-24T14:02:28-05:00] coleoptera_w1_gap_selection_perisoform_lr1p5e4_v1/seed43/epoch005: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed43/chrxtrain/w1/epoch_checkpoints/epoch_005.pt)
+[2026-11-24T14:06:37-05:00] coleoptera_w1_gap_selection_perisoform_lr1p5e4_v1/seed43/epoch006: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed43/chrxtrain/w1/epoch_checkpoints/epoch_006.pt)
+[2026-11-24T14:10:43-05:00] coleoptera_w1_gap_selection_perisoform_lr1p5e4_v1/seed43/epoch007: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed43/chrxtrain/w1/epoch_checkpoints/epoch_007.pt)
+[2026-11-24T14:14:39-05:00] coleoptera_w1_gap_selection_perisoform_lr1p5e4_v1/seed44/epoch006: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed44/chrxtrain/w1/epoch_checkpoints/epoch_006.pt)
+[2026-11-24T14:18:47-05:00] coleoptera_w1_gap_selection_perisoform_lr1p5e4_v1/seed44/epoch007: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed44/chrxtrain/w1/epoch_checkpoints/epoch_007.pt)
+[2026-11-24T14:22:46-05:00] coleoptera_w1_gap_selection_perisoform_lr1p5e4_v1/seed44/epoch008: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed44/chrxtrain/w1/epoch_checkpoints/epoch_008.pt)
+[2026-11-24T14:26:45-05:00] coleoptera_w1_gap_selection_perisoform_lr1p5e4_v1/seed45/epoch005: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed45/chrxtrain/w1/epoch_checkpoints/epoch_005.pt)
+[2026-11-24T14:30:42-05:00] coleoptera_w1_gap_selection_perisoform_lr1p5e4_v1/seed45/epoch006: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed45/chrxtrain/w1/epoch_checkpoints/epoch_006.pt)
+[2026-11-24T14:34:51-05:00] coleoptera_w1_gap_selection_perisoform_lr1p5e4_v1/seed45/epoch007: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed45/chrxtrain/w1/epoch_checkpoints/epoch_007.pt)
+[2026-11-24T14:38:47-05:00] coleoptera_w1_gap_selection_perisoform_lr1p5e4_v1/seed46/epoch005: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed46/chrxtrain/w1/epoch_checkpoints/epoch_005.pt)
+[2026-11-24T14:42:56-05:00] coleoptera_w1_gap_selection_perisoform_lr1p5e4_v1/seed46/epoch006: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed46/chrxtrain/w1/epoch_checkpoints/epoch_006.pt)
+[2026-11-24T14:47:02-05:00] coleoptera_w1_gap_selection_perisoform_lr1p5e4_v1/seed46/epoch007: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1p5e4_v1/seed46/chrxtrain/w1/epoch_checkpoints/epoch_007.pt)
+[2026-11-24T14:50:56-05:00] coleoptera_w1_gap_selection_perisoform_v1/seed42/epoch006: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed42/chrxtrain/w1/epoch_checkpoints/epoch_006.pt)
+[2026-11-24T14:54:52-05:00] coleoptera_w1_gap_selection_perisoform_v1/seed42/epoch007: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed42/chrxtrain/w1/epoch_checkpoints/epoch_007.pt)
+[2026-11-24T14:58:50-05:00] coleoptera_w1_gap_selection_perisoform_v1/seed42/epoch008: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed42/chrxtrain/w1/epoch_checkpoints/epoch_008.pt)
+[2026-11-24T15:02:47-05:00] coleoptera_w1_gap_selection_perisoform_v1/seed43/epoch005: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed43/chrxtrain/w1/epoch_checkpoints/epoch_005.pt)
+[2026-11-24T15:06:46-05:00] coleoptera_w1_gap_selection_perisoform_v1/seed43/epoch006: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed43/chrxtrain/w1/epoch_checkpoints/epoch_006.pt)
+[2026-11-24T15:10:43-05:00] coleoptera_w1_gap_selection_perisoform_v1/seed43/epoch007: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed43/chrxtrain/w1/epoch_checkpoints/epoch_007.pt)
+[2026-11-24T15:14:39-05:00] coleoptera_w1_gap_selection_perisoform_v1/seed44/epoch004: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed44/chrxtrain/w1/epoch_checkpoints/epoch_004.pt)
+[2026-11-24T15:18:36-05:00] coleoptera_w1_gap_selection_perisoform_v1/seed44/epoch005: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed44/chrxtrain/w1/epoch_checkpoints/epoch_005.pt)
+[2026-11-24T15:22:37-05:00] coleoptera_w1_gap_selection_perisoform_v1/seed44/epoch006: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed44/chrxtrain/w1/epoch_checkpoints/epoch_006.pt)
+[2026-11-24T15:26:45-05:00] coleoptera_w1_gap_selection_perisoform_v1/seed45/epoch007: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed45/chrxtrain/w1/epoch_checkpoints/epoch_007.pt)
+[2026-11-24T15:30:50-05:00] coleoptera_w1_gap_selection_perisoform_v1/seed45/epoch008: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed45/chrxtrain/w1/epoch_checkpoints/epoch_008.pt)
+[2026-11-24T15:34:56-05:00] coleoptera_w1_gap_selection_perisoform_v1/seed45/epoch009: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed45/chrxtrain/w1/epoch_checkpoints/epoch_009.pt)
+[2026-11-24T15:39:01-05:00] coleoptera_w1_gap_selection_perisoform_v1/seed46/epoch004: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed46/chrxtrain/w1/epoch_checkpoints/epoch_004.pt)
+[2026-11-24T15:43:07-05:00] coleoptera_w1_gap_selection_perisoform_v1/seed46/epoch005: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed46/chrxtrain/w1/epoch_checkpoints/epoch_005.pt)
+[2026-11-24T15:47:04-05:00] coleoptera_w1_gap_selection_perisoform_v1/seed46/epoch006: site log-probs (/zfs/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_v1/seed46/chrxtrain/w1/epoch_checkpoints/epoch_006.pt)
+[2026-11-24T15:51:01-05:00] member log-probs complete
+[2026-11-24T15:51:01-05:00] 3e-4/seed42/epoch_pm1: logit-averaging 3 predictions
+[2026-11-24T15:57:34-05:00] 3e-4/seed42/epoch_pm1: UniAnn (background)
+[2026-11-24T15:57:34-05:00] 3e-4/seed43/epoch_pm1: logit-averaging 3 predictions
+[2026-11-24T16:03:53-05:00] 3e-4/seed43/epoch_pm1: UniAnn (background)
+[2026-11-24T16:03:53-05:00] 3e-4/seed44/epoch_pm1: logit-averaging 3 predictions
+[2026-11-24T16:06:06-05:00] 3e-4/seed42/epoch_pm1: UniAnn done
+[2026-11-24T16:11:03-05:00] 3e-4/seed44/epoch_pm1: UniAnn (background)
+[2026-11-24T16:11:03-05:00] 3e-4/seed45/epoch_pm1: logit-averaging 3 predictions
+[2026-11-24T16:13:22-05:00] 3e-4/seed43/epoch_pm1: UniAnn done
+[2026-11-24T16:17:49-05:00] 3e-4/seed45/epoch_pm1: UniAnn (background)
+[2026-11-24T16:17:49-05:00] 3e-4/seed46/epoch_pm1: logit-averaging 3 predictions
+[2026-11-24T16:19:53-05:00] 3e-4/seed44/epoch_pm1: UniAnn done
+[2026-11-24T16:24:29-05:00] 3e-4/seed46/epoch_pm1: UniAnn (background)
+[2026-11-24T16:24:29-05:00] 3e-4/seeds_single: logit-averaging 5 predictions
+[2026-11-24T16:25:45-05:00] 3e-4/seed45/epoch_pm1: UniAnn done
+[2026-11-24T16:28:47-05:00] 3e-4/seeds_single: UniAnn (background)
+[2026-11-24T16:28:47-05:00] 3e-4/seeds_weight_pm1: logit-averaging 5 predictions
+[2026-11-24T16:31:17-05:00] 3e-4/seed46/epoch_pm1: UniAnn done
+[2026-11-24T16:34:30-05:00] 3e-4/seeds_weight_pm1: UniAnn (background)
+[2026-11-24T16:34:30-05:00] 3e-4/seeds_epoch_pm1: logit-averaging 15 predictions
+[2026-11-24T16:35:22-05:00] 3e-4/seeds_single: UniAnn done
+[2026-11-24T16:39:14-05:00] 3e-4/seeds_epoch_pm1: UniAnn (background)
+[2026-11-24T16:39:14-05:00] 1e-4/seed42/epoch_pm1: logit-averaging 3 predictions
+[2026-11-24T16:42:03-05:00] 3e-4/seeds_weight_pm1: UniAnn done
+[2026-11-24T16:43:45-05:00] 1e-4/seed42/epoch_pm1: UniAnn (background)
+[2026-11-24T16:43:45-05:00] 1e-4/seed43/epoch_pm1: logit-averaging 3 predictions
+[2026-11-24T16:45:37-05:00] 3e-4/seeds_epoch_pm1: UniAnn done
+[2026-11-24T16:47:57-05:00] 1e-4/seed43/epoch_pm1: UniAnn (background)
+[2026-11-24T16:47:57-05:00] 1e-4/seed44/epoch_pm1: logit-averaging 3 predictions
+[2026-11-24T16:50:58-05:00] 1e-4/seed42/epoch_pm1: UniAnn done
+[2026-11-24T16:52:14-05:00] 1e-4/seed44/epoch_pm1: UniAnn (background)
+[2026-11-24T16:52:14-05:00] 1e-4/seed45/epoch_pm1: logit-averaging 3 predictions
+[2026-11-24T16:55:08-05:00] 1e-4/seed43/epoch_pm1: UniAnn done
+[2026-11-24T16:58:02-05:00] 1e-4/seed45/epoch_pm1: UniAnn (background)
+[2026-11-24T16:58:02-05:00] 1e-4/seed46/epoch_pm1: logit-averaging 3 predictions
+[2026-11-24T17:00:57-05:00] 1e-4/seed44/epoch_pm1: UniAnn done
+[2026-11-24T17:04:35-05:00] 1e-4/seed46/epoch_pm1: UniAnn (background)
+[2026-11-24T17:04:35-05:00] 1e-4/seeds_single: logit-averaging 5 predictions
+[2026-11-24T17:07:35-05:00] 1e-4/seed45/epoch_pm1: UniAnn done
+[2026-11-24T17:11:35-05:00] 1e-4/seeds_single: UniAnn (background)
+[2026-11-24T17:11:35-05:00] 1e-4/seeds_weight_pm1: logit-averaging 5 predictions
+[2026-11-24T17:13:55-05:00] 1e-4/seed46/epoch_pm1: UniAnn done
+[2026-11-24T17:18:20-05:00] 1e-4/seeds_weight_pm1: UniAnn (background)
+[2026-11-24T17:18:20-05:00] 1e-4/seeds_epoch_pm1: logit-averaging 15 predictions
+[2026-11-24T17:21:00-05:00] 1e-4/seeds_single: UniAnn done
+[2026-11-24T17:25:32-05:00] 1e-4/seeds_epoch_pm1: UniAnn (background)
+[2026-11-24T17:25:32-05:00] 1.5e-4/seed42/epoch_pm1: logit-averaging 3 predictions
+[2026-11-24T17:28:03-05:00] 1e-4/seeds_weight_pm1: UniAnn done
+[2026-11-24T17:32:13-05:00] 1.5e-4/seed42/epoch_pm1: UniAnn (background)
+[2026-11-24T17:32:13-05:00] 1.5e-4/seed43/epoch_pm1: logit-averaging 3 predictions
+[2026-11-24T17:34:45-05:00] 1e-4/seeds_epoch_pm1: UniAnn done
+[2026-11-24T17:39:09-05:00] 1.5e-4/seed43/epoch_pm1: UniAnn (background)
+[2026-11-24T17:39:09-05:00] 1.5e-4/seed44/epoch_pm1: logit-averaging 3 predictions
+[2026-11-24T17:42:02-05:00] 1.5e-4/seed42/epoch_pm1: UniAnn done
+[2026-11-24T17:45:54-05:00] 1.5e-4/seed44/epoch_pm1: UniAnn (background)
+[2026-11-24T17:45:55-05:00] 1.5e-4/seed45/epoch_pm1: logit-averaging 3 predictions
+[2026-11-24T17:49:08-05:00] 1.5e-4/seed43/epoch_pm1: UniAnn done
+[2026-11-24T17:52:15-05:00] 1.5e-4/seed45/epoch_pm1: UniAnn (background)
+[2026-11-24T17:52:15-05:00] 1.5e-4/seed46/epoch_pm1: logit-averaging 3 predictions
+[2026-11-24T17:55:16-05:00] 1.5e-4/seed44/epoch_pm1: UniAnn done
+[2026-11-24T17:59:08-05:00] 1.5e-4/seed46/epoch_pm1: UniAnn (background)
+[2026-11-24T17:59:08-05:00] 1.5e-4/seeds_single: logit-averaging 5 predictions
+[2026-11-24T18:01:20-05:00] 1.5e-4/seed45/epoch_pm1: UniAnn done
+[2026-11-24T18:05:40-05:00] 1.5e-4/seeds_single: UniAnn (background)
+[2026-11-24T18:05:40-05:00] 1.5e-4/seeds_weight_pm1: logit-averaging 5 predictions
+[2026-11-24T18:08:11-05:00] 1.5e-4/seed46/epoch_pm1: UniAnn done
+[2026-11-24T18:12:09-05:00] 1.5e-4/seeds_weight_pm1: UniAnn (background)
+[2026-11-24T18:12:09-05:00] 1.5e-4/seeds_epoch_pm1: logit-averaging 15 predictions
+[2026-11-24T18:14:54-05:00] 1.5e-4/seeds_single: UniAnn done
+[2026-11-24T18:18:47-05:00] 1.5e-4/seeds_epoch_pm1: UniAnn (background)
+[2026-11-24T18:21:23-05:00] 1.5e-4/seeds_weight_pm1: UniAnn done
+[2026-11-24T18:27:22-05:00] 1.5e-4/seeds_epoch_pm1: UniAnn done
+[2026-11-24T18:27:22-05:00] logit averaging evaluation complete

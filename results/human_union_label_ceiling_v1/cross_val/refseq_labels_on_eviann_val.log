@@ -1,0 +1,5 @@
+mean AP=0.6722 windows=63,263
+  donor    AP=0.9172
+  acceptor AP=0.8814
+  start    AP=0.4741
+  stop     AP=0.4162

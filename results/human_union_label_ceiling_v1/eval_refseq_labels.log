@@ -1,0 +1,7 @@
+[2026-12-01T12:25:55-05:00] UniAnn: /home/bchen103/UniAnn-latest @ 08eaf15 (fixed usage)
+[2026-12-01T12:25:55-05:00] refseq_labels: vector scaling (val split of human_rodentia_refseq_union_w10_chr1held)
+[2026-12-01T13:42:06-05:00] refseq_labels: chr1 site scores
+[2026-12-01T14:38:12-05:00] refseq_labels: chr1 joint-frame scores
+[2026-12-01T16:24:09-05:00] refseq_labels: UniAnn (background)
+[2026-12-01T17:47:09-05:00] refseq_labels: UniAnn done
+[2026-12-01T17:47:09-05:00] human Rodentia UniAnn evaluation complete (status=0)

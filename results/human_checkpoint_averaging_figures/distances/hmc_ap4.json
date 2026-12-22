@@ -1,0 +1,21 @@
+{
+  "label": "HMC RefSeq seed42 ap4",
+  "checkpoint_dir": "models/full/human_mouse_chicken_refseq_splicehuman_seed42_chr1held",
+  "epochs": [
+    2,
+    3,
+    5,
+    6
+  ],
+  "pairwise": {
+    "2-3": 0.297762393951416,
+    "2-5": 0.443389356136322,
+    "2-6": 0.4746626317501068,
+    "3-5": 0.22081433236598969,
+    "3-6": 0.2592889964580536,
+    "5-6": 0.05726952105760574
+  },
+  "max_pairwise": 0.4746626317501068,
+  "mean_pairwise": 0.292197871953249,
+  "epoch_span": 4
+}

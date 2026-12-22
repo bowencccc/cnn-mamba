@@ -1,0 +1,55 @@
+method	stratum	bin	ref_loci	found	sn	pred_loci	pr
+EviAnn	span	<10kb	942	587	62.3	643.0	91.0
+EviAnn	span	10-30kb	90	60	66.7	72.0	83.3
+EviAnn	span	30-100kb	35	18	51.4	23.0	78.3
+EviAnn	span	>=100kb	3	2	66.7	2.0	100.0
+EviAnn	exons	1-3	617	338	54.8		
+EviAnn	exons	4-6	277	212	76.5		
+EviAnn	exons	7-11	131	85	64.9		
+EviAnn	exons	>=12	45	32	71.1		
+EviAnn	all	all	1070	667	62.3	740.0	89.9
+OrionGeno	span	<10kb	942	763	81.0	982.0	78.4
+OrionGeno	span	10-30kb	90	58	64.4	96.0	57.3
+OrionGeno	span	30-100kb	35	15	42.9	27.0	40.7
+OrionGeno	span	>=100kb	3	1	33.3	2.0	50.0
+OrionGeno	exons	1-3	617	489	79.3		
+OrionGeno	exons	4-6	277	235	84.8		
+OrionGeno	exons	7-11	131	92	70.2		
+OrionGeno	exons	>=12	45	21	46.7		
+OrionGeno	all	all	1070	837	78.2	1107.0	75.6
+logitavg_UniAnn	span	<10kb	942	764	81.1	928.0	83.7
+logitavg_UniAnn	span	10-30kb	90	59	65.6	82.0	65.9
+logitavg_UniAnn	span	30-100kb	35	14	40.0	18.0	33.3
+logitavg_UniAnn	span	>=100kb	3	0	0.0	0.0	
+logitavg_UniAnn	exons	1-3	617	497	80.6		
+logitavg_UniAnn	exons	4-6	277	227	81.9		
+logitavg_UniAnn	exons	7-11	131	91	69.5		
+logitavg_UniAnn	exons	>=12	45	22	48.9		
+logitavg_UniAnn	all	all	1070	837	78.2	1028.0	81.4
+seed45_UniAnn	span	<10kb	942	724	76.9	928.0	79.4
+seed45_UniAnn	span	10-30kb	90	55	61.1	87.0	56.3
+seed45_UniAnn	span	30-100kb	35	14	40.0	16.0	43.8
+seed45_UniAnn	span	>=100kb	3	0	0.0	0.0	
+seed45_UniAnn	exons	1-3	617	491	79.6		
+seed45_UniAnn	exons	4-6	277	205	74.0		
+seed45_UniAnn	exons	7-11	131	82	62.6		
+seed45_UniAnn	exons	>=12	45	15	33.3		
+seed45_UniAnn	all	all	1070	793	74.1	1031.0	76.9
+EviAnn+OrionGeno	span	<10kb	942	808	85.8	957.0	83.9
+EviAnn+OrionGeno	span	10-30kb	90	75	83.3	101.0	77.2
+EviAnn+OrionGeno	span	30-100kb	35	23	65.7	30.0	70.0
+EviAnn+OrionGeno	span	>=100kb	3	2	66.7	2.0	100.0
+EviAnn+OrionGeno	exons	1-3	617	511	82.8		
+EviAnn+OrionGeno	exons	4-6	277	249	89.9		
+EviAnn+OrionGeno	exons	7-11	131	115	87.8		
+EviAnn+OrionGeno	exons	>=12	45	33	73.3		
+EviAnn+OrionGeno	all	all	1070	908	84.9	1090.0	82.9
+EviAnn+logitavg	span	<10kb	942	803	85.2	912.0	87.7
+EviAnn+logitavg	span	10-30kb	90	73	81.1	90.0	83.3
+EviAnn+logitavg	span	30-100kb	35	25	71.4	27.0	77.8
+EviAnn+logitavg	span	>=100kb	3	2	66.7	2.0	100.0
+EviAnn+logitavg	exons	1-3	617	517	83.8		
+EviAnn+logitavg	exons	4-6	277	244	88.1		
+EviAnn+logitavg	exons	7-11	131	108	82.4		
+EviAnn+logitavg	exons	>=12	45	34	75.6		
+EviAnn+logitavg	all	all	1070	903	84.4	1031.0	87.1

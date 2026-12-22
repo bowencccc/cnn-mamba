@@ -1,0 +1,138 @@
+Parsing annotations...
+Extracting canonical CDS sites...
+Parsing EviAnn and RefSeq CDS phase records...
+[train] chr3: 21,452 windows
+[train] chr4: 16,244 windows
+[train] chr6: 17,268 windows
+[train] chr7: 17,470 windows
+[train] chr8: 13,590 windows
+[train] chr11: 16,013 windows
+[train] chr12: 15,086 windows
+[train] chr13: 7,714 windows
+[train] chr14: 9,501 windows
+[train] chr15: 9,892 windows
+[train] chr16: 9,683 windows
+[train] chr17: 11,341 windows
+[train] chr18: 6,560 windows
+[train] chr19: 9,336 windows
+[train] chr20: 6,817 windows
+[train] chr21: 3,273 windows
+[train] chrX: 12,170 windows
+[train] chrY: 1,098 windows
+[val] chr2: 24,037 windows
+[val] chr5: 16,275 windows
+[val] chr9: 12,499 windows
+[val] chr10: 15,099 windows
+[val] chr22: 5,111 windows
+[test] chr1: 27,704 windows
+{
+  "train": {
+    "windows": 204508,
+    "eviann_positive_positions": {
+      "donor": 221426,
+      "acceptor": 224685,
+      "start": 31686,
+      "stop": 27720
+    },
+    "reference_positive_positions": {
+      "donor": 251033,
+      "acceptor": 257552,
+      "start": 50614,
+      "stop": 46823
+    },
+    "masked_excluded_eviann_positions": {
+      "donor": 4440,
+      "acceptor": 4586,
+      "start": 10499,
+      "stop": 9451
+    },
+    "medium_weight_start_stop_positions": {
+      "start": 0,
+      "stop": 0
+    },
+    "joint_frame_masked_bases": 10592604,
+    "by_chrom": {
+      "chr3": 21452,
+      "chr4": 16244,
+      "chr6": 17268,
+      "chr7": 17470,
+      "chr8": 13590,
+      "chr11": 16013,
+      "chr12": 15086,
+      "chr13": 7714,
+      "chr14": 9501,
+      "chr15": 9892,
+      "chr16": 9683,
+      "chr17": 11341,
+      "chr18": 6560,
+      "chr19": 9336,
+      "chr20": 6817,
+      "chr21": 3273,
+      "chrX": 12170,
+      "chrY": 1098
+    }
+  },
+  "val": {
+    "windows": 73021,
+    "eviann_positive_positions": {
+      "donor": 74015,
+      "acceptor": 75119,
+      "start": 10048,
+      "stop": 8906
+    },
+    "reference_positive_positions": {
+      "donor": 84072,
+      "acceptor": 86221,
+      "start": 16383,
+      "stop": 14999
+    },
+    "masked_excluded_eviann_positions": {
+      "donor": 1350,
+      "acceptor": 1378,
+      "start": 3222,
+      "stop": 2999
+    },
+    "medium_weight_start_stop_positions": {
+      "start": 0,
+      "stop": 0
+    },
+    "joint_frame_masked_bases": 3612696,
+    "by_chrom": {
+      "chr2": 24037,
+      "chr5": 16275,
+      "chr9": 12499,
+      "chr10": 15099,
+      "chr22": 5111
+    }
+  },
+  "test": {
+    "windows": 27704,
+    "eviann_positive_positions": {
+      "donor": 33538,
+      "acceptor": 34153,
+      "start": 4953,
+      "stop": 4285
+    },
+    "reference_positive_positions": {
+      "donor": 38473,
+      "acceptor": 39446,
+      "start": 7574,
+      "stop": 6905
+    },
+    "masked_excluded_eviann_positions": {
+      "donor": 860,
+      "acceptor": 884,
+      "start": 1514,
+      "stop": 1350
+    },
+    "medium_weight_start_stop_positions": {
+      "start": 0,
+      "stop": 0
+    },
+    "joint_frame_masked_bases": 1569679,
+    "by_chrom": {
+      "chr1": 27704
+    }
+  }
+}
+Finished in 27.9 min: /zfs/bchen103/processed/human_rodentia_task_hq_union_w10_chr1held

@@ -1,0 +1,6 @@
+[2026-12-11T08:07:57-05:00] seed43: continuing training (resume, at most 30 epochs)
+[2026-12-14T12:21:47-05:00] waiting for seed 43 training (PID 2976535)
+[2026-12-14T18:48:48-05:00] seed 43 training finished; starting queue for seeds 43 (eval only), 45, 46
+[2026-12-14T18:48:48-05:00] seed43_final: chr1 held-out evaluation
+[2026-12-14T18:48:48-05:00] seed45: continuing training (resume, at most 30 epochs)
+[2026-12-15T00:51:14-05:00] seed43_final: evaluation done

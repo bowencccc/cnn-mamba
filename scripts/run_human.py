@@ -49,6 +49,9 @@ def main():
                         help="training seed (train.py default when omitted)")
     parser.add_argument("--splice-unsupervised-prefixes",
                         help="comma-separated species prefixes with no splice supervision, e.g. mouse,chicken")
+    parser.add_argument("--snapshot-every-steps", type=int, default=0,
+                        help="train.py --snapshot-every-steps (0 = off)")
+    parser.add_argument("--snapshot-start-epoch", type=int, default=1)
     args = parser.parse_args()
     stages = [value.strip() for value in args.stages.split(",") if value.strip()]
     unknown = set(stages) - {"train", "score", "auprc"}
@@ -123,6 +126,9 @@ def main():
             command.extend(("--amp", "--amp-dtype", config.get("amp_dtype", "bf16")))
         if config.get("dropout") is not None:
             command.extend(("--dropout", str(config["dropout"])))
+        if args.snapshot_every_steps:
+            command.extend(("--snapshot-every-steps", str(args.snapshot_every_steps),
+                            "--snapshot-start-epoch", str(args.snapshot_start_epoch)))
         if args.regime == "chr1train":
             command.append("--include-test-in-train")
         if (run_dir / "last_model.pt").is_file():

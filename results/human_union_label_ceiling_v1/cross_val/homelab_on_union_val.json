@@ -1,0 +1,63 @@
+{
+  "checkpoint": "/zfs/bchen103/cnn-mamba/runs/human/human_rodentia_joint_frame_beta010_es5_bf16_homelab/chr1train/best_model.pt",
+  "checkpoint_epoch": 5,
+  "data_root": "/zfs/bchen103/processed/human_rodentia_refseq_union_w10_chr1held",
+  "split": "val",
+  "windows": 73021,
+  "mean_AP": 0.6705635503173326,
+  "metrics": {
+    "donor": {
+      "AP": 0.9154784726852887,
+      "F1": 0.8687005260828949,
+      "P": 0.898840107849621,
+      "R": 0.840516626230912,
+      "threshold": 0.6405372405372405,
+      "positives": 42042,
+      "candidates": 19717293
+    },
+    "acceptor": {
+      "AP": 0.8818484752152627,
+      "F1": 0.8404813477737666,
+      "P": 0.8733775165687133,
+      "R": 0.8099733271483243,
+      "threshold": 0.6249084249084249,
+      "positives": 43115,
+      "candidates": 25646070
+    },
+    "start": {
+      "AP": 0.46385154483484475,
+      "F1": 0.47690815489069616,
+      "P": 0.6133179811936289,
+      "R": 0.39013671875,
+      "threshold": 0.3006105006105006,
+      "positives": 8192,
+      "candidates": 6502648
+    },
+    "stop": {
+      "AP": 0.42107570853393406,
+      "F1": 0.47912824811399823,
+      "P": 0.6451467268623025,
+      "R": 0.38106666666666666,
+      "threshold": 0.32405372405372407,
+      "positives": 7500,
+      "candidates": 19046211
+    },
+    "joint_cds": {
+      "AP": 0.8380991980319763,
+      "F1": 0.8747261839357202,
+      "P": 0.879548313792921,
+      "R": 0.8699566404952789,
+      "threshold": 1.0,
+      "positives": 7964805,
+      "candidates": 365105000
+    }
+  },
+  "losses": {
+    "loss": 0.02331431337640682,
+    "splice_loss": 0.002014767136363076,
+    "start_stop_loss": 0.0025534924436107866,
+    "phase_loss": 0.0,
+    "cds_loss": 0.0,
+    "joint_frame_loss": 0.2025712878245568
+  }
+}

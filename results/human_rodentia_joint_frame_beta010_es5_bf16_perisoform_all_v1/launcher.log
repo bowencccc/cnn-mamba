@@ -1,0 +1,1233 @@
++ /home/bchen103/miniforge3/envs/cnn_mamba_k7/bin/python -m cnn_mamba.train --data-root /home/bchen103/cnn-mamba/data/processed/human_rodentia_joint_frame_w10_perisoform_chr1held --mode baseline --output-dir /home/bchen103/cnn-mamba/runs/human/human_rodentia_joint_frame_beta010_es5_bf16_perisoform_all_v1/chr1train --epochs 30 --batch-size 4 --grad-accum 2 --workers 4 --architecture cnn_mamba --cnn-kernel-size 7 --window-size 10000 --stride 5000 --reference-name RefSeq --test-name chr1 --frame-dilation 3 --joint-frame-aux-weight 0.1 --joint-noncoding-weight 0.1 --early-stopping-patience 3 --early-stopping-min-delta 0.0001 --scheduler-epochs 5 --record-gradient-norms --amp --amp-dtype bf16 --dropout 0.1 --include-test-in-train
+mode=baseline device=NVIDIA RTX A4500 train=266,598 isoform_sampling=False train_per_epoch=266,598 val=63,263 test=0 epochs=30 scheduler_epochs=5 scheduler_steps=166625 lr=0.0003 warmup_steps=200 start_epoch=1 early_stopping_patience=3 early_stopping_min_delta=0.0001 candidate_negative_weight=1 candidate_propensity_root=None candidate_propensity_negative_weight=1 use_start_stop_weights=False frame_dilation=3 phase_aux_weight=0 cds_aux_weight=0 cds_boundary_radius=0 cds_far_loss_weight=0.1 joint_frame_aux_weight=0.1 joint_noncoding_weight=0.1 backbone_lr_multiplier=1 freeze_pretrained_layers=0 freeze_pretrained_epochs=0 frozen_parameter_count=0 record_gradient_norms=True shared_backbone_parameters=4,404,416 gradient_probe=/home/bchen103/cnn-mamba/data/processed/human_rodentia_joint_frame_w10_perisoform_chr1held/train/11_minus_10000000_0.npz
+epoch=1 shared-backbone gradient norms (weighted): splice=4.89586 start_stop=17.0642 phase=0 cds=0 joint_frame=10.2087
+epoch=1 batch=500/66,649 loss=0.37511 lr=3.00e-04
+epoch=1 batch=1,000/66,649 loss=0.23999 lr=3.00e-04
+epoch=1 batch=1,500/66,649 loss=0.19140 lr=3.00e-04
+epoch=1 batch=2,000/66,649 loss=0.16604 lr=3.00e-04
+epoch=1 batch=2,500/66,649 loss=0.15029 lr=3.00e-04
+epoch=1 batch=3,000/66,649 loss=0.13954 lr=3.00e-04
+epoch=1 batch=3,500/66,649 loss=0.13175 lr=3.00e-04
+epoch=1 batch=4,000/66,649 loss=0.12513 lr=3.00e-04
+epoch=1 batch=4,500/66,649 loss=0.11951 lr=3.00e-04
+epoch=1 batch=5,000/66,649 loss=0.11499 lr=3.00e-04
+epoch=1 batch=5,500/66,649 loss=0.11113 lr=3.00e-04
+epoch=1 batch=6,000/66,649 loss=0.10759 lr=3.00e-04
+epoch=1 batch=6,500/66,649 loss=0.10450 lr=3.00e-04
+epoch=1 batch=7,000/66,649 loss=0.10151 lr=3.00e-04
+epoch=1 batch=7,500/66,649 loss=0.09885 lr=3.00e-04
+epoch=1 batch=8,000/66,649 loss=0.09621 lr=3.00e-04
+epoch=1 batch=8,500/66,649 loss=0.09388 lr=3.00e-04
+epoch=1 batch=9,000/66,649 loss=0.09168 lr=3.00e-04
+epoch=1 batch=9,500/66,649 loss=0.08953 lr=3.00e-04
+epoch=1 batch=10,000/66,649 loss=0.08753 lr=2.99e-04
+epoch=1 batch=10,500/66,649 loss=0.08570 lr=2.99e-04
+epoch=1 batch=11,000/66,649 loss=0.08395 lr=2.99e-04
+epoch=1 batch=11,500/66,649 loss=0.08229 lr=2.99e-04
+epoch=1 batch=12,000/66,649 loss=0.08074 lr=2.99e-04
+epoch=1 batch=12,500/66,649 loss=0.07923 lr=2.99e-04
+epoch=1 batch=13,000/66,649 loss=0.07781 lr=2.99e-04
+epoch=1 batch=13,500/66,649 loss=0.07641 lr=2.99e-04
+epoch=1 batch=14,000/66,649 loss=0.07520 lr=2.99e-04
+epoch=1 batch=14,500/66,649 loss=0.07411 lr=2.99e-04
+epoch=1 batch=15,000/66,649 loss=0.07308 lr=2.99e-04
+epoch=1 batch=15,500/66,649 loss=0.07215 lr=2.99e-04
+epoch=1 batch=16,000/66,649 loss=0.07125 lr=2.99e-04
+epoch=1 batch=16,500/66,649 loss=0.07034 lr=2.98e-04
+epoch=1 batch=17,000/66,649 loss=0.06932 lr=2.98e-04
+epoch=1 batch=17,500/66,649 loss=0.06858 lr=2.98e-04
+epoch=1 batch=18,000/66,649 loss=0.06774 lr=2.98e-04
+epoch=1 batch=18,500/66,649 loss=0.06697 lr=2.98e-04
+epoch=1 batch=19,000/66,649 loss=0.06625 lr=2.98e-04
+epoch=1 batch=19,500/66,649 loss=0.06544 lr=2.98e-04
+epoch=1 batch=20,000/66,649 loss=0.06475 lr=2.98e-04
+epoch=1 batch=20,500/66,649 loss=0.06408 lr=2.98e-04
+epoch=1 batch=21,000/66,649 loss=0.06348 lr=2.97e-04
+epoch=1 batch=21,500/66,649 loss=0.06284 lr=2.97e-04
+epoch=1 batch=22,000/66,649 loss=0.06221 lr=2.97e-04
+epoch=1 batch=22,500/66,649 loss=0.06154 lr=2.97e-04
+epoch=1 batch=23,000/66,649 loss=0.06101 lr=2.97e-04
+epoch=1 batch=23,500/66,649 loss=0.06048 lr=2.97e-04
+epoch=1 batch=24,000/66,649 loss=0.05998 lr=2.97e-04
+epoch=1 batch=24,500/66,649 loss=0.05950 lr=2.97e-04
+epoch=1 batch=25,000/66,649 loss=0.05899 lr=2.96e-04
+epoch=1 batch=25,500/66,649 loss=0.05854 lr=2.96e-04
+epoch=1 batch=26,000/66,649 loss=0.05815 lr=2.96e-04
+epoch=1 batch=26,500/66,649 loss=0.05781 lr=2.96e-04
+epoch=1 batch=27,000/66,649 loss=0.05740 lr=2.96e-04
+epoch=1 batch=27,500/66,649 loss=0.05697 lr=2.96e-04
+epoch=1 batch=28,000/66,649 loss=0.05654 lr=2.95e-04
+epoch=1 batch=28,500/66,649 loss=0.05615 lr=2.95e-04
+epoch=1 batch=29,000/66,649 loss=0.05574 lr=2.95e-04
+epoch=1 batch=29,500/66,649 loss=0.05535 lr=2.95e-04
+epoch=1 batch=30,000/66,649 loss=0.05500 lr=2.95e-04
+epoch=1 batch=30,500/66,649 loss=0.05460 lr=2.95e-04
+epoch=1 batch=31,000/66,649 loss=0.05427 lr=2.94e-04
+epoch=1 batch=31,500/66,649 loss=0.05397 lr=2.94e-04
+epoch=1 batch=32,000/66,649 loss=0.05364 lr=2.94e-04
+epoch=1 batch=32,500/66,649 loss=0.05332 lr=2.94e-04
+epoch=1 batch=33,000/66,649 loss=0.05306 lr=2.94e-04
+epoch=1 batch=33,500/66,649 loss=0.05279 lr=2.93e-04
+epoch=1 batch=34,000/66,649 loss=0.05248 lr=2.93e-04
+epoch=1 batch=34,500/66,649 loss=0.05222 lr=2.93e-04
+epoch=1 batch=35,000/66,649 loss=0.05198 lr=2.93e-04
+epoch=1 batch=35,500/66,649 loss=0.05167 lr=2.93e-04
+epoch=1 batch=36,000/66,649 loss=0.05142 lr=2.92e-04
+epoch=1 batch=36,500/66,649 loss=0.05115 lr=2.92e-04
+epoch=1 batch=37,000/66,649 loss=0.05089 lr=2.92e-04
+epoch=1 batch=37,500/66,649 loss=0.05063 lr=2.92e-04
+epoch=1 batch=38,000/66,649 loss=0.05034 lr=2.92e-04
+epoch=1 batch=38,500/66,649 loss=0.05007 lr=2.91e-04
+epoch=1 batch=39,000/66,649 loss=0.04982 lr=2.91e-04
+epoch=1 batch=39,500/66,649 loss=0.04958 lr=2.91e-04
+epoch=1 batch=40,000/66,649 loss=0.04937 lr=2.91e-04
+epoch=1 batch=40,500/66,649 loss=0.04910 lr=2.90e-04
+epoch=1 batch=41,000/66,649 loss=0.04884 lr=2.90e-04
+epoch=1 batch=41,500/66,649 loss=0.04863 lr=2.90e-04
+epoch=1 batch=42,000/66,649 loss=0.04845 lr=2.90e-04
+epoch=1 batch=42,500/66,649 loss=0.04824 lr=2.89e-04
+epoch=1 batch=43,000/66,649 loss=0.04803 lr=2.89e-04
+epoch=1 batch=43,500/66,649 loss=0.04780 lr=2.89e-04
+epoch=1 batch=44,000/66,649 loss=0.04760 lr=2.89e-04
+epoch=1 batch=44,500/66,649 loss=0.04738 lr=2.88e-04
+epoch=1 batch=45,000/66,649 loss=0.04717 lr=2.88e-04
+epoch=1 batch=45,500/66,649 loss=0.04706 lr=2.88e-04
+epoch=1 batch=46,000/66,649 loss=0.04688 lr=2.88e-04
+epoch=1 batch=46,500/66,649 loss=0.04673 lr=2.87e-04
+epoch=1 batch=47,000/66,649 loss=0.04656 lr=2.87e-04
+epoch=1 batch=47,500/66,649 loss=0.04637 lr=2.87e-04
+epoch=1 batch=48,000/66,649 loss=0.04618 lr=2.87e-04
+epoch=1 batch=48,500/66,649 loss=0.04600 lr=2.86e-04
+epoch=1 batch=49,000/66,649 loss=0.04582 lr=2.86e-04
+epoch=1 batch=49,500/66,649 loss=0.04569 lr=2.86e-04
+epoch=1 batch=50,000/66,649 loss=0.04552 lr=2.85e-04
+epoch=1 batch=50,500/66,649 loss=0.04536 lr=2.85e-04
+epoch=1 batch=51,000/66,649 loss=0.04521 lr=2.85e-04
+epoch=1 batch=51,500/66,649 loss=0.04506 lr=2.85e-04
+epoch=1 batch=52,000/66,649 loss=0.04489 lr=2.84e-04
+epoch=1 batch=52,500/66,649 loss=0.04472 lr=2.84e-04
+epoch=1 batch=53,000/66,649 loss=0.04455 lr=2.84e-04
+epoch=1 batch=53,500/66,649 loss=0.04440 lr=2.83e-04
+epoch=1 batch=54,000/66,649 loss=0.04425 lr=2.83e-04
+epoch=1 batch=54,500/66,649 loss=0.04414 lr=2.83e-04
+epoch=1 batch=55,000/66,649 loss=0.04402 lr=2.82e-04
+epoch=1 batch=55,500/66,649 loss=0.04390 lr=2.82e-04
+epoch=1 batch=56,000/66,649 loss=0.04376 lr=2.82e-04
+epoch=1 batch=56,500/66,649 loss=0.04359 lr=2.82e-04
+epoch=1 batch=57,000/66,649 loss=0.04349 lr=2.81e-04
+epoch=1 batch=57,500/66,649 loss=0.04335 lr=2.81e-04
+epoch=1 batch=58,000/66,649 loss=0.04322 lr=2.81e-04
+epoch=1 batch=58,500/66,649 loss=0.04309 lr=2.80e-04
+epoch=1 batch=59,000/66,649 loss=0.04298 lr=2.80e-04
+epoch=1 batch=59,500/66,649 loss=0.04285 lr=2.80e-04
+epoch=1 batch=60,000/66,649 loss=0.04274 lr=2.79e-04
+epoch=1 batch=60,500/66,649 loss=0.04265 lr=2.79e-04
+epoch=1 batch=61,000/66,649 loss=0.04252 lr=2.79e-04
+epoch=1 batch=61,500/66,649 loss=0.04240 lr=2.78e-04
+epoch=1 batch=62,000/66,649 loss=0.04227 lr=2.78e-04
+epoch=1 batch=62,500/66,649 loss=0.04217 lr=2.77e-04
+epoch=1 batch=63,000/66,649 loss=0.04211 lr=2.77e-04
+epoch=1 batch=63,500/66,649 loss=0.04201 lr=2.77e-04
+epoch=1 batch=64,000/66,649 loss=0.04191 lr=2.76e-04
+epoch=1 batch=64,500/66,649 loss=0.04181 lr=2.76e-04
+epoch=1 batch=65,000/66,649 loss=0.04173 lr=2.76e-04
+epoch=1 batch=65,500/66,649 loss=0.04162 lr=2.75e-04
+epoch=1 batch=66,000/66,649 loss=0.04152 lr=2.75e-04
+epoch=1 batch=66,500/66,649 loss=0.04141 lr=2.75e-04
+Epoch 1: train loss=0.04137; validation loss=0.02907; mean RefSeq AP=0.6181
+    donor    AP=0.8804 F1=0.8255 P=0.8541 R=0.7987 thr=0.3026 pos=39,588/17,166,339
+    acceptor AP=0.8440 F1=0.8007 P=0.8337 R=0.7703 thr=0.2733 pos=40,592/22,262,891
+    start    AP=0.4027 F1=0.4219 P=0.4858 R=0.3729 thr=0.0891 pos=7,512/5,597,802
+    stop     AP=0.3454 F1=0.4041 P=0.5450 R=0.3211 thr=0.0501 pos=6,870/16,453,028
+    Joint CDS AP=0.8639 F1=0.8439 P=0.8685 R=0.8206 thr=0.9961
+epoch=2 shared-backbone gradient norms (weighted): splice=0.0166575 start_stop=0.0828937 phase=0 cds=0 joint_frame=0.0734854
+epoch=2 batch=500/66,649 loss=0.02766 lr=2.74e-04
+epoch=2 batch=1,000/66,649 loss=0.02606 lr=2.74e-04
+epoch=2 batch=1,500/66,649 loss=0.02603 lr=2.73e-04
+epoch=2 batch=2,000/66,649 loss=0.02724 lr=2.73e-04
+epoch=2 batch=2,500/66,649 loss=0.02745 lr=2.73e-04
+epoch=2 batch=3,000/66,649 loss=0.02738 lr=2.72e-04
+epoch=2 batch=3,500/66,649 loss=0.02746 lr=2.72e-04
+epoch=2 batch=4,000/66,649 loss=0.02716 lr=2.71e-04
+epoch=2 batch=4,500/66,649 loss=0.02727 lr=2.71e-04
+epoch=2 batch=5,000/66,649 loss=0.02731 lr=2.71e-04
+epoch=2 batch=5,500/66,649 loss=0.02746 lr=2.70e-04
+epoch=2 batch=6,000/66,649 loss=0.02792 lr=2.70e-04
+epoch=2 batch=6,500/66,649 loss=0.02791 lr=2.69e-04
+epoch=2 batch=7,000/66,649 loss=0.02808 lr=2.69e-04
+epoch=2 batch=7,500/66,649 loss=0.02803 lr=2.69e-04
+epoch=2 batch=8,000/66,649 loss=0.02797 lr=2.68e-04
+epoch=2 batch=8,500/66,649 loss=0.02810 lr=2.68e-04
+epoch=2 batch=9,000/66,649 loss=0.02803 lr=2.67e-04
+epoch=2 batch=9,500/66,649 loss=0.02802 lr=2.67e-04
+epoch=2 batch=10,000/66,649 loss=0.02791 lr=2.67e-04
+epoch=2 batch=10,500/66,649 loss=0.02791 lr=2.66e-04
+epoch=2 batch=11,000/66,649 loss=0.02803 lr=2.66e-04
+epoch=2 batch=11,500/66,649 loss=0.02800 lr=2.65e-04
+epoch=2 batch=12,000/66,649 loss=0.02798 lr=2.65e-04
+epoch=2 batch=12,500/66,649 loss=0.02787 lr=2.64e-04
+epoch=2 batch=13,000/66,649 loss=0.02774 lr=2.64e-04
+epoch=2 batch=13,500/66,649 loss=0.02767 lr=2.64e-04
+epoch=2 batch=14,000/66,649 loss=0.02781 lr=2.63e-04
+epoch=2 batch=14,500/66,649 loss=0.02777 lr=2.63e-04
+epoch=2 batch=15,000/66,649 loss=0.02776 lr=2.62e-04
+epoch=2 batch=15,500/66,649 loss=0.02777 lr=2.62e-04
+epoch=2 batch=16,000/66,649 loss=0.02783 lr=2.61e-04
+epoch=2 batch=16,500/66,649 loss=0.02788 lr=2.61e-04
+epoch=2 batch=17,000/66,649 loss=0.02789 lr=2.60e-04
+epoch=2 batch=17,500/66,649 loss=0.02793 lr=2.60e-04
+epoch=2 batch=18,000/66,649 loss=0.02791 lr=2.60e-04
+epoch=2 batch=18,500/66,649 loss=0.02786 lr=2.59e-04
+epoch=2 batch=19,000/66,649 loss=0.02789 lr=2.59e-04
+epoch=2 batch=19,500/66,649 loss=0.02793 lr=2.58e-04
+epoch=2 batch=20,000/66,649 loss=0.02790 lr=2.58e-04
+epoch=2 batch=20,500/66,649 loss=0.02789 lr=2.57e-04
+epoch=2 batch=21,000/66,649 loss=0.02785 lr=2.57e-04
+epoch=2 batch=21,500/66,649 loss=0.02783 lr=2.56e-04
+epoch=2 batch=22,000/66,649 loss=0.02788 lr=2.56e-04
+epoch=2 batch=22,500/66,649 loss=0.02783 lr=2.55e-04
+epoch=2 batch=23,000/66,649 loss=0.02783 lr=2.55e-04
+epoch=2 batch=23,500/66,649 loss=0.02777 lr=2.54e-04
+epoch=2 batch=24,000/66,649 loss=0.02783 lr=2.54e-04
+epoch=2 batch=24,500/66,649 loss=0.02779 lr=2.53e-04
+epoch=2 batch=25,000/66,649 loss=0.02776 lr=2.53e-04
+epoch=2 batch=25,500/66,649 loss=0.02775 lr=2.52e-04
+epoch=2 batch=26,000/66,649 loss=0.02766 lr=2.52e-04
+epoch=2 batch=26,500/66,649 loss=0.02765 lr=2.51e-04
+epoch=2 batch=27,000/66,649 loss=0.02765 lr=2.51e-04
+epoch=2 batch=27,500/66,649 loss=0.02760 lr=2.51e-04
+epoch=2 batch=28,000/66,649 loss=0.02758 lr=2.50e-04
+epoch=2 batch=28,500/66,649 loss=0.02751 lr=2.50e-04
+epoch=2 batch=29,000/66,649 loss=0.02749 lr=2.49e-04
+epoch=2 batch=29,500/66,649 loss=0.02748 lr=2.49e-04
+epoch=2 batch=30,000/66,649 loss=0.02743 lr=2.48e-04
+epoch=2 batch=30,500/66,649 loss=0.02742 lr=2.48e-04
+epoch=2 batch=31,000/66,649 loss=0.02736 lr=2.47e-04
+epoch=2 batch=31,500/66,649 loss=0.02735 lr=2.47e-04
+epoch=2 batch=32,000/66,649 loss=0.02733 lr=2.46e-04
+epoch=2 batch=32,500/66,649 loss=0.02731 lr=2.45e-04
+epoch=2 batch=33,000/66,649 loss=0.02728 lr=2.45e-04
+epoch=2 batch=33,500/66,649 loss=0.02725 lr=2.44e-04
+epoch=2 batch=34,000/66,649 loss=0.02727 lr=2.44e-04
+epoch=2 batch=34,500/66,649 loss=0.02724 lr=2.43e-04
+epoch=2 batch=35,000/66,649 loss=0.02720 lr=2.43e-04
+epoch=2 batch=35,500/66,649 loss=0.02720 lr=2.42e-04
+epoch=2 batch=36,000/66,649 loss=0.02718 lr=2.42e-04
+epoch=2 batch=36,500/66,649 loss=0.02719 lr=2.41e-04
+epoch=2 batch=37,000/66,649 loss=0.02723 lr=2.41e-04
+epoch=2 batch=37,500/66,649 loss=0.02721 lr=2.40e-04
+epoch=2 batch=38,000/66,649 loss=0.02719 lr=2.40e-04
+epoch=2 batch=38,500/66,649 loss=0.02719 lr=2.39e-04
+epoch=2 batch=39,000/66,649 loss=0.02720 lr=2.39e-04
+epoch=2 batch=39,500/66,649 loss=0.02715 lr=2.38e-04
+epoch=2 batch=40,000/66,649 loss=0.02715 lr=2.38e-04
+epoch=2 batch=40,500/66,649 loss=0.02715 lr=2.37e-04
+epoch=2 batch=41,000/66,649 loss=0.02718 lr=2.37e-04
+epoch=2 batch=41,500/66,649 loss=0.02719 lr=2.36e-04
+epoch=2 batch=42,000/66,649 loss=0.02724 lr=2.35e-04
+epoch=2 batch=42,500/66,649 loss=0.02722 lr=2.35e-04
+epoch=2 batch=43,000/66,649 loss=0.02722 lr=2.34e-04
+epoch=2 batch=43,500/66,649 loss=0.02720 lr=2.34e-04
+epoch=2 batch=44,000/66,649 loss=0.02720 lr=2.33e-04
+epoch=2 batch=44,500/66,649 loss=0.02721 lr=2.33e-04
+epoch=2 batch=45,000/66,649 loss=0.02722 lr=2.32e-04
+epoch=2 batch=45,500/66,649 loss=0.02722 lr=2.32e-04
+epoch=2 batch=46,000/66,649 loss=0.02719 lr=2.31e-04
+epoch=2 batch=46,500/66,649 loss=0.02722 lr=2.31e-04
+epoch=2 batch=47,000/66,649 loss=0.02722 lr=2.30e-04
+epoch=2 batch=47,500/66,649 loss=0.02722 lr=2.29e-04
+epoch=2 batch=48,000/66,649 loss=0.02721 lr=2.29e-04
+epoch=2 batch=48,500/66,649 loss=0.02722 lr=2.28e-04
+epoch=2 batch=49,000/66,649 loss=0.02720 lr=2.28e-04
+epoch=2 batch=49,500/66,649 loss=0.02716 lr=2.27e-04
+epoch=2 batch=50,000/66,649 loss=0.02714 lr=2.27e-04
+epoch=2 batch=50,500/66,649 loss=0.02714 lr=2.26e-04
+epoch=2 batch=51,000/66,649 loss=0.02712 lr=2.25e-04
+epoch=2 batch=51,500/66,649 loss=0.02717 lr=2.25e-04
+epoch=2 batch=52,000/66,649 loss=0.02718 lr=2.24e-04
+epoch=2 batch=52,500/66,649 loss=0.02720 lr=2.24e-04
+epoch=2 batch=53,000/66,649 loss=0.02717 lr=2.23e-04
+epoch=2 batch=53,500/66,649 loss=0.02714 lr=2.23e-04
+epoch=2 batch=54,000/66,649 loss=0.02711 lr=2.22e-04
+epoch=2 batch=54,500/66,649 loss=0.02710 lr=2.21e-04
+epoch=2 batch=55,000/66,649 loss=0.02708 lr=2.21e-04
+epoch=2 batch=55,500/66,649 loss=0.02706 lr=2.20e-04
+epoch=2 batch=56,000/66,649 loss=0.02706 lr=2.20e-04
+epoch=2 batch=56,500/66,649 loss=0.02705 lr=2.19e-04
+epoch=2 batch=57,000/66,649 loss=0.02703 lr=2.19e-04
+epoch=2 batch=57,500/66,649 loss=0.02701 lr=2.18e-04
+epoch=2 batch=58,000/66,649 loss=0.02701 lr=2.17e-04
+epoch=2 batch=58,500/66,649 loss=0.02702 lr=2.17e-04
+epoch=2 batch=59,000/66,649 loss=0.02701 lr=2.16e-04
+epoch=2 batch=59,500/66,649 loss=0.02698 lr=2.16e-04
+epoch=2 batch=60,000/66,649 loss=0.02698 lr=2.15e-04
+epoch=2 batch=60,500/66,649 loss=0.02697 lr=2.14e-04
+epoch=2 batch=61,000/66,649 loss=0.02698 lr=2.14e-04
+epoch=2 batch=61,500/66,649 loss=0.02697 lr=2.13e-04
+epoch=2 batch=62,000/66,649 loss=0.02695 lr=2.13e-04
+epoch=2 batch=62,500/66,649 loss=0.02695 lr=2.12e-04
+epoch=2 batch=63,000/66,649 loss=0.02694 lr=2.11e-04
+epoch=2 batch=63,500/66,649 loss=0.02690 lr=2.11e-04
+epoch=2 batch=64,000/66,649 loss=0.02688 lr=2.10e-04
+epoch=2 batch=64,500/66,649 loss=0.02686 lr=2.10e-04
+epoch=2 batch=65,000/66,649 loss=0.02685 lr=2.09e-04
+epoch=2 batch=65,500/66,649 loss=0.02685 lr=2.08e-04
+epoch=2 batch=66,000/66,649 loss=0.02686 lr=2.08e-04
+epoch=2 batch=66,500/66,649 loss=0.02686 lr=2.07e-04
+Epoch 2: train loss=0.02686; validation loss=0.02467; mean RefSeq AP=0.6245
+    donor    AP=0.8943 F1=0.8411 P=0.8745 R=0.8102 thr=0.6679 pos=39,588/17,166,339
+    acceptor AP=0.8542 F1=0.8094 P=0.8219 R=0.7972 thr=0.5702 pos=40,592/22,262,891
+    start    AP=0.3975 F1=0.4273 P=0.5418 R=0.3528 thr=0.2752 pos=7,512/5,597,802
+    stop     AP=0.3520 F1=0.4178 P=0.5299 R=0.3448 thr=0.1096 pos=6,870/16,453,028
+    Joint CDS AP=0.8147 F1=0.8614 P=0.8592 R=0.8636 thr=1.0000
+epoch=3 shared-backbone gradient norms (weighted): splice=0.00687874 start_stop=0.0677595 phase=0 cds=0 joint_frame=0.0525885
+epoch=3 batch=500/66,649 loss=0.02304 lr=2.06e-04
+epoch=3 batch=1,000/66,649 loss=0.02444 lr=2.06e-04
+epoch=3 batch=1,500/66,649 loss=0.02465 lr=2.05e-04
+epoch=3 batch=2,000/66,649 loss=0.02534 lr=2.05e-04
+epoch=3 batch=2,500/66,649 loss=0.02565 lr=2.04e-04
+epoch=3 batch=3,000/66,649 loss=0.02627 lr=2.03e-04
+epoch=3 batch=3,500/66,649 loss=0.02606 lr=2.03e-04
+epoch=3 batch=4,000/66,649 loss=0.02574 lr=2.02e-04
+epoch=3 batch=4,500/66,649 loss=0.02570 lr=2.02e-04
+epoch=3 batch=5,000/66,649 loss=0.02551 lr=2.01e-04
+epoch=3 batch=5,500/66,649 loss=0.02575 lr=2.00e-04
+epoch=3 batch=6,000/66,649 loss=0.02565 lr=2.00e-04
+epoch=3 batch=6,500/66,649 loss=0.02572 lr=1.99e-04
+epoch=3 batch=7,000/66,649 loss=0.02564 lr=1.98e-04
+epoch=3 batch=7,500/66,649 loss=0.02551 lr=1.98e-04
+epoch=3 batch=8,000/66,649 loss=0.02545 lr=1.97e-04
+epoch=3 batch=8,500/66,649 loss=0.02554 lr=1.97e-04
+epoch=3 batch=9,000/66,649 loss=0.02549 lr=1.96e-04
+epoch=3 batch=9,500/66,649 loss=0.02535 lr=1.95e-04
+epoch=3 batch=10,000/66,649 loss=0.02548 lr=1.95e-04
+epoch=3 batch=10,500/66,649 loss=0.02545 lr=1.94e-04
+epoch=3 batch=11,000/66,649 loss=0.02531 lr=1.93e-04
+epoch=3 batch=11,500/66,649 loss=0.02522 lr=1.93e-04
+epoch=3 batch=12,000/66,649 loss=0.02512 lr=1.92e-04
+epoch=3 batch=12,500/66,649 loss=0.02512 lr=1.92e-04
+epoch=3 batch=13,000/66,649 loss=0.02512 lr=1.91e-04
+epoch=3 batch=13,500/66,649 loss=0.02504 lr=1.90e-04
+epoch=3 batch=14,000/66,649 loss=0.02513 lr=1.90e-04
+epoch=3 batch=14,500/66,649 loss=0.02513 lr=1.89e-04
+epoch=3 batch=15,000/66,649 loss=0.02503 lr=1.88e-04
+epoch=3 batch=15,500/66,649 loss=0.02504 lr=1.88e-04
+epoch=3 batch=16,000/66,649 loss=0.02509 lr=1.87e-04
+epoch=3 batch=16,500/66,649 loss=0.02502 lr=1.87e-04
+epoch=3 batch=17,000/66,649 loss=0.02501 lr=1.86e-04
+epoch=3 batch=17,500/66,649 loss=0.02499 lr=1.85e-04
+epoch=3 batch=18,000/66,649 loss=0.02489 lr=1.85e-04
+epoch=3 batch=18,500/66,649 loss=0.02482 lr=1.84e-04
+epoch=3 batch=19,000/66,649 loss=0.02483 lr=1.83e-04
+epoch=3 batch=19,500/66,649 loss=0.02483 lr=1.83e-04
+epoch=3 batch=20,000/66,649 loss=0.02476 lr=1.82e-04
+epoch=3 batch=20,500/66,649 loss=0.02477 lr=1.82e-04
+epoch=3 batch=21,000/66,649 loss=0.02491 lr=1.81e-04
+epoch=3 batch=21,500/66,649 loss=0.02484 lr=1.80e-04
+epoch=3 batch=22,000/66,649 loss=0.02479 lr=1.80e-04
+epoch=3 batch=22,500/66,649 loss=0.02475 lr=1.79e-04
+epoch=3 batch=23,000/66,649 loss=0.02477 lr=1.78e-04
+epoch=3 batch=23,500/66,649 loss=0.02468 lr=1.78e-04
+epoch=3 batch=24,000/66,649 loss=0.02464 lr=1.77e-04
+epoch=3 batch=24,500/66,649 loss=0.02459 lr=1.76e-04
+epoch=3 batch=25,000/66,649 loss=0.02451 lr=1.76e-04
+epoch=3 batch=25,500/66,649 loss=0.02450 lr=1.75e-04
+epoch=3 batch=26,000/66,649 loss=0.02450 lr=1.75e-04
+epoch=3 batch=26,500/66,649 loss=0.02450 lr=1.74e-04
+epoch=3 batch=27,000/66,649 loss=0.02444 lr=1.73e-04
+epoch=3 batch=27,500/66,649 loss=0.02446 lr=1.73e-04
+epoch=3 batch=28,000/66,649 loss=0.02444 lr=1.72e-04
+epoch=3 batch=28,500/66,649 loss=0.02439 lr=1.71e-04
+epoch=3 batch=29,000/66,649 loss=0.02434 lr=1.71e-04
+epoch=3 batch=29,500/66,649 loss=0.02439 lr=1.70e-04
+epoch=3 batch=30,000/66,649 loss=0.02439 lr=1.69e-04
+epoch=3 batch=30,500/66,649 loss=0.02437 lr=1.69e-04
+epoch=3 batch=31,000/66,649 loss=0.02439 lr=1.68e-04
+epoch=3 batch=31,500/66,649 loss=0.02440 lr=1.68e-04
+epoch=3 batch=32,000/66,649 loss=0.02438 lr=1.67e-04
+epoch=3 batch=32,500/66,649 loss=0.02439 lr=1.66e-04
+epoch=3 batch=33,000/66,649 loss=0.02440 lr=1.66e-04
+epoch=3 batch=33,500/66,649 loss=0.02441 lr=1.65e-04
+epoch=3 batch=34,000/66,649 loss=0.02442 lr=1.64e-04
+epoch=3 batch=34,500/66,649 loss=0.02443 lr=1.64e-04
+epoch=3 batch=35,000/66,649 loss=0.02443 lr=1.63e-04
+epoch=3 batch=35,500/66,649 loss=0.02440 lr=1.62e-04
+epoch=3 batch=36,000/66,649 loss=0.02440 lr=1.62e-04
+epoch=3 batch=36,500/66,649 loss=0.02441 lr=1.61e-04
+epoch=3 batch=37,000/66,649 loss=0.02442 lr=1.61e-04
+epoch=3 batch=37,500/66,649 loss=0.02439 lr=1.60e-04
+epoch=3 batch=38,000/66,649 loss=0.02436 lr=1.59e-04
+epoch=3 batch=38,500/66,649 loss=0.02438 lr=1.59e-04
+epoch=3 batch=39,000/66,649 loss=0.02436 lr=1.58e-04
+epoch=3 batch=39,500/66,649 loss=0.02435 lr=1.57e-04
+epoch=3 batch=40,000/66,649 loss=0.02430 lr=1.57e-04
+epoch=3 batch=40,500/66,649 loss=0.02430 lr=1.56e-04
+epoch=3 batch=41,000/66,649 loss=0.02435 lr=1.55e-04
+epoch=3 batch=41,500/66,649 loss=0.02433 lr=1.55e-04
+epoch=3 batch=42,000/66,649 loss=0.02435 lr=1.54e-04
+epoch=3 batch=42,500/66,649 loss=0.02434 lr=1.54e-04
+epoch=3 batch=43,000/66,649 loss=0.02433 lr=1.53e-04
+epoch=3 batch=43,500/66,649 loss=0.02427 lr=1.52e-04
+epoch=3 batch=44,000/66,649 loss=0.02424 lr=1.52e-04
+epoch=3 batch=44,500/66,649 loss=0.02422 lr=1.51e-04
+epoch=3 batch=45,000/66,649 loss=0.02428 lr=1.50e-04
+epoch=3 batch=45,500/66,649 loss=0.02427 lr=1.50e-04
+epoch=3 batch=46,000/66,649 loss=0.02426 lr=1.49e-04
+epoch=3 batch=46,500/66,649 loss=0.02427 lr=1.49e-04
+epoch=3 batch=47,000/66,649 loss=0.02429 lr=1.48e-04
+epoch=3 batch=47,500/66,649 loss=0.02428 lr=1.47e-04
+epoch=3 batch=48,000/66,649 loss=0.02427 lr=1.47e-04
+epoch=3 batch=48,500/66,649 loss=0.02427 lr=1.46e-04
+epoch=3 batch=49,000/66,649 loss=0.02427 lr=1.45e-04
+epoch=3 batch=49,500/66,649 loss=0.02425 lr=1.45e-04
+epoch=3 batch=50,000/66,649 loss=0.02426 lr=1.44e-04
+epoch=3 batch=50,500/66,649 loss=0.02427 lr=1.43e-04
+epoch=3 batch=51,000/66,649 loss=0.02425 lr=1.43e-04
+epoch=3 batch=51,500/66,649 loss=0.02425 lr=1.42e-04
+epoch=3 batch=52,000/66,649 loss=0.02428 lr=1.42e-04
+epoch=3 batch=52,500/66,649 loss=0.02429 lr=1.41e-04
+epoch=3 batch=53,000/66,649 loss=0.02429 lr=1.40e-04
+epoch=3 batch=53,500/66,649 loss=0.02428 lr=1.40e-04
+epoch=3 batch=54,000/66,649 loss=0.02428 lr=1.39e-04
+epoch=3 batch=54,500/66,649 loss=0.02428 lr=1.38e-04
+epoch=3 batch=55,000/66,649 loss=0.02428 lr=1.38e-04
+epoch=3 batch=55,500/66,649 loss=0.02429 lr=1.37e-04
+epoch=3 batch=56,000/66,649 loss=0.02427 lr=1.37e-04
+epoch=3 batch=56,500/66,649 loss=0.02428 lr=1.36e-04
+epoch=3 batch=57,000/66,649 loss=0.02427 lr=1.35e-04
+epoch=3 batch=57,500/66,649 loss=0.02428 lr=1.35e-04
+epoch=3 batch=58,000/66,649 loss=0.02425 lr=1.34e-04
+epoch=3 batch=58,500/66,649 loss=0.02422 lr=1.33e-04
+epoch=3 batch=59,000/66,649 loss=0.02419 lr=1.33e-04
+epoch=3 batch=59,500/66,649 loss=0.02419 lr=1.32e-04
+epoch=3 batch=60,000/66,649 loss=0.02418 lr=1.32e-04
+epoch=3 batch=60,500/66,649 loss=0.02414 lr=1.31e-04
+epoch=3 batch=61,000/66,649 loss=0.02413 lr=1.30e-04
+epoch=3 batch=61,500/66,649 loss=0.02412 lr=1.30e-04
+epoch=3 batch=62,000/66,649 loss=0.02412 lr=1.29e-04
+epoch=3 batch=62,500/66,649 loss=0.02412 lr=1.29e-04
+epoch=3 batch=63,000/66,649 loss=0.02411 lr=1.28e-04
+epoch=3 batch=63,500/66,649 loss=0.02411 lr=1.27e-04
+epoch=3 batch=64,000/66,649 loss=0.02409 lr=1.27e-04
+epoch=3 batch=64,500/66,649 loss=0.02407 lr=1.26e-04
+epoch=3 batch=65,000/66,649 loss=0.02408 lr=1.25e-04
+epoch=3 batch=65,500/66,649 loss=0.02404 lr=1.25e-04
+epoch=3 batch=66,000/66,649 loss=0.02401 lr=1.24e-04
+epoch=3 batch=66,500/66,649 loss=0.02400 lr=1.24e-04
+Epoch 3: train loss=0.02399; validation loss=0.02326; mean RefSeq AP=0.6574
+    donor    AP=0.9131 F1=0.8648 P=0.8941 R=0.8374 thr=0.6405 pos=39,588/17,166,339
+    acceptor AP=0.8756 F1=0.8350 P=0.8686 R=0.8038 thr=0.6249 pos=40,592/22,262,891
+    start    AP=0.4371 F1=0.4622 P=0.5822 R=0.3833 thr=0.2195 pos=7,512/5,597,802
+    stop     AP=0.4036 F1=0.4671 P=0.6247 R=0.3731 thr=0.2449 pos=6,870/16,453,028
+    Joint CDS AP=0.8568 F1=0.8811 P=0.8960 R=0.8667 thr=1.0000
+epoch=4 shared-backbone gradient norms (weighted): splice=0.00497848 start_stop=0.0469587 phase=0 cds=0 joint_frame=0.0385006
+epoch=4 batch=500/66,649 loss=0.01990 lr=1.23e-04
+epoch=4 batch=1,000/66,649 loss=0.02165 lr=1.22e-04
+epoch=4 batch=1,500/66,649 loss=0.02227 lr=1.22e-04
+epoch=4 batch=2,000/66,649 loss=0.02241 lr=1.21e-04
+epoch=4 batch=2,500/66,649 loss=0.02195 lr=1.20e-04
+epoch=4 batch=3,000/66,649 loss=0.02171 lr=1.20e-04
+epoch=4 batch=3,500/66,649 loss=0.02163 lr=1.19e-04
+epoch=4 batch=4,000/66,649 loss=0.02181 lr=1.19e-04
+epoch=4 batch=4,500/66,649 loss=0.02190 lr=1.18e-04
+epoch=4 batch=5,000/66,649 loss=0.02212 lr=1.17e-04
+epoch=4 batch=5,500/66,649 loss=0.02212 lr=1.17e-04
+epoch=4 batch=6,000/66,649 loss=0.02196 lr=1.16e-04
+epoch=4 batch=6,500/66,649 loss=0.02198 lr=1.16e-04
+epoch=4 batch=7,000/66,649 loss=0.02186 lr=1.15e-04
+epoch=4 batch=7,500/66,649 loss=0.02176 lr=1.14e-04
+epoch=4 batch=8,000/66,649 loss=0.02170 lr=1.14e-04
+epoch=4 batch=8,500/66,649 loss=0.02160 lr=1.13e-04
+epoch=4 batch=9,000/66,649 loss=0.02174 lr=1.13e-04
+epoch=4 batch=9,500/66,649 loss=0.02169 lr=1.12e-04
+epoch=4 batch=10,000/66,649 loss=0.02178 lr=1.12e-04
+epoch=4 batch=10,500/66,649 loss=0.02187 lr=1.11e-04
+epoch=4 batch=11,000/66,649 loss=0.02175 lr=1.10e-04
+epoch=4 batch=11,500/66,649 loss=0.02181 lr=1.10e-04
+epoch=4 batch=12,000/66,649 loss=0.02190 lr=1.09e-04
+epoch=4 batch=12,500/66,649 loss=0.02181 lr=1.09e-04
+epoch=4 batch=13,000/66,649 loss=0.02178 lr=1.08e-04
+epoch=4 batch=13,500/66,649 loss=0.02184 lr=1.07e-04
+epoch=4 batch=14,000/66,649 loss=0.02192 lr=1.07e-04
+epoch=4 batch=14,500/66,649 loss=0.02194 lr=1.06e-04
+epoch=4 batch=15,000/66,649 loss=0.02205 lr=1.06e-04
+epoch=4 batch=15,500/66,649 loss=0.02215 lr=1.05e-04
+epoch=4 batch=16,000/66,649 loss=0.02217 lr=1.05e-04
+epoch=4 batch=16,500/66,649 loss=0.02225 lr=1.04e-04
+epoch=4 batch=17,000/66,649 loss=0.02227 lr=1.03e-04
+epoch=4 batch=17,500/66,649 loss=0.02222 lr=1.03e-04
+epoch=4 batch=18,000/66,649 loss=0.02223 lr=1.02e-04
+epoch=4 batch=18,500/66,649 loss=0.02221 lr=1.02e-04
+epoch=4 batch=19,000/66,649 loss=0.02217 lr=1.01e-04
+epoch=4 batch=19,500/66,649 loss=0.02218 lr=1.01e-04
+epoch=4 batch=20,000/66,649 loss=0.02215 lr=1.00e-04
+epoch=4 batch=20,500/66,649 loss=0.02219 lr=9.96e-05
+epoch=4 batch=21,000/66,649 loss=0.02219 lr=9.90e-05
+epoch=4 batch=21,500/66,649 loss=0.02219 lr=9.84e-05
+epoch=4 batch=22,000/66,649 loss=0.02224 lr=9.79e-05
+epoch=4 batch=22,500/66,649 loss=0.02229 lr=9.73e-05
+epoch=4 batch=23,000/66,649 loss=0.02230 lr=9.68e-05
+epoch=4 batch=23,500/66,649 loss=0.02224 lr=9.62e-05
+epoch=4 batch=24,000/66,649 loss=0.02225 lr=9.57e-05
+epoch=4 batch=24,500/66,649 loss=0.02224 lr=9.51e-05
+epoch=4 batch=25,000/66,649 loss=0.02224 lr=9.46e-05
+epoch=4 batch=25,500/66,649 loss=0.02221 lr=9.41e-05
+epoch=4 batch=26,000/66,649 loss=0.02217 lr=9.35e-05
+epoch=4 batch=26,500/66,649 loss=0.02221 lr=9.30e-05
+epoch=4 batch=27,000/66,649 loss=0.02220 lr=9.24e-05
+epoch=4 batch=27,500/66,649 loss=0.02222 lr=9.19e-05
+epoch=4 batch=28,000/66,649 loss=0.02227 lr=9.14e-05
+epoch=4 batch=28,500/66,649 loss=0.02225 lr=9.08e-05
+epoch=4 batch=29,000/66,649 loss=0.02227 lr=9.03e-05
+epoch=4 batch=29,500/66,649 loss=0.02227 lr=8.98e-05
+epoch=4 batch=30,000/66,649 loss=0.02224 lr=8.92e-05
+epoch=4 batch=30,500/66,649 loss=0.02221 lr=8.87e-05
+epoch=4 batch=31,000/66,649 loss=0.02218 lr=8.82e-05
+epoch=4 batch=31,500/66,649 loss=0.02216 lr=8.77e-05
+epoch=4 batch=32,000/66,649 loss=0.02222 lr=8.71e-05
+epoch=4 batch=32,500/66,649 loss=0.02222 lr=8.66e-05
+epoch=4 batch=33,000/66,649 loss=0.02220 lr=8.61e-05
+epoch=4 batch=33,500/66,649 loss=0.02218 lr=8.56e-05
+epoch=4 batch=34,000/66,649 loss=0.02220 lr=8.51e-05
+epoch=4 batch=34,500/66,649 loss=0.02221 lr=8.46e-05
+epoch=4 batch=35,000/66,649 loss=0.02218 lr=8.41e-05
+epoch=4 batch=35,500/66,649 loss=0.02214 lr=8.35e-05
+epoch=4 batch=36,000/66,649 loss=0.02211 lr=8.30e-05
+epoch=4 batch=36,500/66,649 loss=0.02213 lr=8.25e-05
+epoch=4 batch=37,000/66,649 loss=0.02212 lr=8.20e-05
+epoch=4 batch=37,500/66,649 loss=0.02212 lr=8.15e-05
+epoch=4 batch=38,000/66,649 loss=0.02212 lr=8.10e-05
+epoch=4 batch=38,500/66,649 loss=0.02212 lr=8.05e-05
+epoch=4 batch=39,000/66,649 loss=0.02210 lr=8.00e-05
+epoch=4 batch=39,500/66,649 loss=0.02209 lr=7.95e-05
+epoch=4 batch=40,000/66,649 loss=0.02211 lr=7.90e-05
+epoch=4 batch=40,500/66,649 loss=0.02209 lr=7.86e-05
+epoch=4 batch=41,000/66,649 loss=0.02206 lr=7.81e-05
+epoch=4 batch=41,500/66,649 loss=0.02208 lr=7.76e-05
+epoch=4 batch=42,000/66,649 loss=0.02205 lr=7.71e-05
+epoch=4 batch=42,500/66,649 loss=0.02205 lr=7.66e-05
+epoch=4 batch=43,000/66,649 loss=0.02204 lr=7.61e-05
+epoch=4 batch=43,500/66,649 loss=0.02198 lr=7.57e-05
+epoch=4 batch=44,000/66,649 loss=0.02198 lr=7.52e-05
+epoch=4 batch=44,500/66,649 loss=0.02197 lr=7.47e-05
+epoch=4 batch=45,000/66,649 loss=0.02197 lr=7.42e-05
+epoch=4 batch=45,500/66,649 loss=0.02196 lr=7.38e-05
+epoch=4 batch=46,000/66,649 loss=0.02194 lr=7.33e-05
+epoch=4 batch=46,500/66,649 loss=0.02197 lr=7.28e-05
+epoch=4 batch=47,000/66,649 loss=0.02199 lr=7.24e-05
+epoch=4 batch=47,500/66,649 loss=0.02196 lr=7.19e-05
+epoch=4 batch=48,000/66,649 loss=0.02199 lr=7.14e-05
+epoch=4 batch=48,500/66,649 loss=0.02197 lr=7.10e-05
+epoch=4 batch=49,000/66,649 loss=0.02198 lr=7.05e-05
+epoch=4 batch=49,500/66,649 loss=0.02195 lr=7.01e-05
+epoch=4 batch=50,000/66,649 loss=0.02193 lr=6.96e-05
+epoch=4 batch=50,500/66,649 loss=0.02191 lr=6.92e-05
+epoch=4 batch=51,000/66,649 loss=0.02192 lr=6.87e-05
+epoch=4 batch=51,500/66,649 loss=0.02191 lr=6.83e-05
+epoch=4 batch=52,000/66,649 loss=0.02188 lr=6.78e-05
+epoch=4 batch=52,500/66,649 loss=0.02187 lr=6.74e-05
+epoch=4 batch=53,000/66,649 loss=0.02188 lr=6.70e-05
+epoch=4 batch=53,500/66,649 loss=0.02191 lr=6.65e-05
+epoch=4 batch=54,000/66,649 loss=0.02192 lr=6.61e-05
+epoch=4 batch=54,500/66,649 loss=0.02194 lr=6.57e-05
+epoch=4 batch=55,000/66,649 loss=0.02193 lr=6.52e-05
+epoch=4 batch=55,500/66,649 loss=0.02194 lr=6.48e-05
+epoch=4 batch=56,000/66,649 loss=0.02193 lr=6.44e-05
+epoch=4 batch=56,500/66,649 loss=0.02192 lr=6.39e-05
+epoch=4 batch=57,000/66,649 loss=0.02192 lr=6.35e-05
+epoch=4 batch=57,500/66,649 loss=0.02188 lr=6.31e-05
+epoch=4 batch=58,000/66,649 loss=0.02188 lr=6.27e-05
+epoch=4 batch=58,500/66,649 loss=0.02185 lr=6.23e-05
+epoch=4 batch=59,000/66,649 loss=0.02186 lr=6.19e-05
+epoch=4 batch=59,500/66,649 loss=0.02184 lr=6.14e-05
+epoch=4 batch=60,000/66,649 loss=0.02185 lr=6.10e-05
+epoch=4 batch=60,500/66,649 loss=0.02183 lr=6.06e-05
+epoch=4 batch=61,000/66,649 loss=0.02182 lr=6.02e-05
+epoch=4 batch=61,500/66,649 loss=0.02182 lr=5.98e-05
+epoch=4 batch=62,000/66,649 loss=0.02183 lr=5.94e-05
+epoch=4 batch=62,500/66,649 loss=0.02182 lr=5.90e-05
+epoch=4 batch=63,000/66,649 loss=0.02183 lr=5.86e-05
+epoch=4 batch=63,500/66,649 loss=0.02181 lr=5.83e-05
+epoch=4 batch=64,000/66,649 loss=0.02181 lr=5.79e-05
+epoch=4 batch=64,500/66,649 loss=0.02179 lr=5.75e-05
+epoch=4 batch=65,000/66,649 loss=0.02178 lr=5.71e-05
+epoch=4 batch=65,500/66,649 loss=0.02175 lr=5.67e-05
+epoch=4 batch=66,000/66,649 loss=0.02174 lr=5.63e-05
+epoch=4 batch=66,500/66,649 loss=0.02173 lr=5.60e-05
+Epoch 4: train loss=0.02172; validation loss=0.02221; mean RefSeq AP=0.6734
+    donor    AP=0.9149 F1=0.8639 P=0.8847 R=0.8440 thr=0.5311 pos=39,588/17,166,339
+    acceptor AP=0.8837 F1=0.8431 P=0.8678 R=0.8198 thr=0.5077 pos=40,592/22,262,891
+    start    AP=0.4695 F1=0.4841 P=0.6029 R=0.4044 thr=0.2020 pos=7,512/5,597,802
+    stop     AP=0.4255 F1=0.4861 P=0.6462 R=0.3895 thr=0.1824 pos=6,870/16,453,028
+    Joint CDS AP=0.8663 F1=0.8811 P=0.9070 R=0.8566 thr=1.0000
+epoch=5 shared-backbone gradient norms (weighted): splice=0.00956633 start_stop=0.089984 phase=0 cds=0 joint_frame=0.035285
+epoch=5 batch=500/66,649 loss=0.01724 lr=5.55e-05
+epoch=5 batch=1,000/66,649 loss=0.01971 lr=5.51e-05
+epoch=5 batch=1,500/66,649 loss=0.02187 lr=5.47e-05
+epoch=5 batch=2,000/66,649 loss=0.02197 lr=5.44e-05
+epoch=5 batch=2,500/66,649 loss=0.02173 lr=5.40e-05
+epoch=5 batch=3,000/66,649 loss=0.02139 lr=5.36e-05
+epoch=5 batch=3,500/66,649 loss=0.02094 lr=5.33e-05
+epoch=5 batch=4,000/66,649 loss=0.02089 lr=5.29e-05
+epoch=5 batch=4,500/66,649 loss=0.02082 lr=5.26e-05
+epoch=5 batch=5,000/66,649 loss=0.02100 lr=5.22e-05
+epoch=5 batch=5,500/66,649 loss=0.02069 lr=5.19e-05
+epoch=5 batch=6,000/66,649 loss=0.02063 lr=5.15e-05
+epoch=5 batch=6,500/66,649 loss=0.02055 lr=5.12e-05
+epoch=5 batch=7,000/66,649 loss=0.02049 lr=5.08e-05
+epoch=5 batch=7,500/66,649 loss=0.02037 lr=5.05e-05
+epoch=5 batch=8,000/66,649 loss=0.02036 lr=5.02e-05
+epoch=5 batch=8,500/66,649 loss=0.02046 lr=4.98e-05
+epoch=5 batch=9,000/66,649 loss=0.02045 lr=4.95e-05
+epoch=5 batch=9,500/66,649 loss=0.02046 lr=4.92e-05
+epoch=5 batch=10,000/66,649 loss=0.02026 lr=4.88e-05
+epoch=5 batch=10,500/66,649 loss=0.02032 lr=4.85e-05
+epoch=5 batch=11,000/66,649 loss=0.02030 lr=4.82e-05
+epoch=5 batch=11,500/66,649 loss=0.02034 lr=4.79e-05
+epoch=5 batch=12,000/66,649 loss=0.02043 lr=4.76e-05
+epoch=5 batch=12,500/66,649 loss=0.02039 lr=4.73e-05
+epoch=5 batch=13,000/66,649 loss=0.02033 lr=4.69e-05
+epoch=5 batch=13,500/66,649 loss=0.02038 lr=4.66e-05
+epoch=5 batch=14,000/66,649 loss=0.02039 lr=4.63e-05
+epoch=5 batch=14,500/66,649 loss=0.02049 lr=4.60e-05
+epoch=5 batch=15,000/66,649 loss=0.02043 lr=4.57e-05
+epoch=5 batch=15,500/66,649 loss=0.02049 lr=4.54e-05
+epoch=5 batch=16,000/66,649 loss=0.02050 lr=4.51e-05
+epoch=5 batch=16,500/66,649 loss=0.02054 lr=4.48e-05
+epoch=5 batch=17,000/66,649 loss=0.02051 lr=4.46e-05
+epoch=5 batch=17,500/66,649 loss=0.02046 lr=4.43e-05
+epoch=5 batch=18,000/66,649 loss=0.02049 lr=4.40e-05
+epoch=5 batch=18,500/66,649 loss=0.02047 lr=4.37e-05
+epoch=5 batch=19,000/66,649 loss=0.02052 lr=4.34e-05
+epoch=5 batch=19,500/66,649 loss=0.02048 lr=4.32e-05
+epoch=5 batch=20,000/66,649 loss=0.02044 lr=4.29e-05
+epoch=5 batch=20,500/66,649 loss=0.02046 lr=4.26e-05
+epoch=5 batch=21,000/66,649 loss=0.02037 lr=4.23e-05
+epoch=5 batch=21,500/66,649 loss=0.02039 lr=4.21e-05
+epoch=5 batch=22,000/66,649 loss=0.02038 lr=4.18e-05
+epoch=5 batch=22,500/66,649 loss=0.02036 lr=4.16e-05
+epoch=5 batch=23,000/66,649 loss=0.02040 lr=4.13e-05
+epoch=5 batch=23,500/66,649 loss=0.02041 lr=4.10e-05
+epoch=5 batch=24,000/66,649 loss=0.02042 lr=4.08e-05
+epoch=5 batch=24,500/66,649 loss=0.02044 lr=4.05e-05
+epoch=5 batch=25,000/66,649 loss=0.02044 lr=4.03e-05
+epoch=5 batch=25,500/66,649 loss=0.02042 lr=4.01e-05
+epoch=5 batch=26,000/66,649 loss=0.02047 lr=3.98e-05
+epoch=5 batch=26,500/66,649 loss=0.02049 lr=3.96e-05
+epoch=5 batch=27,000/66,649 loss=0.02047 lr=3.93e-05
+epoch=5 batch=27,500/66,649 loss=0.02043 lr=3.91e-05
+epoch=5 batch=28,000/66,649 loss=0.02042 lr=3.89e-05
+epoch=5 batch=28,500/66,649 loss=0.02040 lr=3.87e-05
+epoch=5 batch=29,000/66,649 loss=0.02041 lr=3.84e-05
+epoch=5 batch=29,500/66,649 loss=0.02050 lr=3.82e-05
+epoch=5 batch=30,000/66,649 loss=0.02048 lr=3.80e-05
+epoch=5 batch=30,500/66,649 loss=0.02049 lr=3.78e-05
+epoch=5 batch=31,000/66,649 loss=0.02048 lr=3.76e-05
+epoch=5 batch=31,500/66,649 loss=0.02051 lr=3.74e-05
+epoch=5 batch=32,000/66,649 loss=0.02052 lr=3.72e-05
+epoch=5 batch=32,500/66,649 loss=0.02050 lr=3.70e-05
+epoch=5 batch=33,000/66,649 loss=0.02045 lr=3.68e-05
+epoch=5 batch=33,500/66,649 loss=0.02046 lr=3.66e-05
+epoch=5 batch=34,000/66,649 loss=0.02044 lr=3.64e-05
+epoch=5 batch=34,500/66,649 loss=0.02046 lr=3.62e-05
+epoch=5 batch=35,000/66,649 loss=0.02047 lr=3.60e-05
+epoch=5 batch=35,500/66,649 loss=0.02047 lr=3.58e-05
+epoch=5 batch=36,000/66,649 loss=0.02043 lr=3.56e-05
+epoch=5 batch=36,500/66,649 loss=0.02042 lr=3.54e-05
+epoch=5 batch=37,000/66,649 loss=0.02041 lr=3.53e-05
+epoch=5 batch=37,500/66,649 loss=0.02039 lr=3.51e-05
+epoch=5 batch=38,000/66,649 loss=0.02037 lr=3.49e-05
+epoch=5 batch=38,500/66,649 loss=0.02035 lr=3.47e-05
+epoch=5 batch=39,000/66,649 loss=0.02036 lr=3.46e-05
+epoch=5 batch=39,500/66,649 loss=0.02037 lr=3.44e-05
+epoch=5 batch=40,000/66,649 loss=0.02036 lr=3.42e-05
+epoch=5 batch=40,500/66,649 loss=0.02036 lr=3.41e-05
+epoch=5 batch=41,000/66,649 loss=0.02035 lr=3.39e-05
+epoch=5 batch=41,500/66,649 loss=0.02036 lr=3.38e-05
+epoch=5 batch=42,000/66,649 loss=0.02035 lr=3.36e-05
+epoch=5 batch=42,500/66,649 loss=0.02034 lr=3.35e-05
+epoch=5 batch=43,000/66,649 loss=0.02033 lr=3.33e-05
+epoch=5 batch=43,500/66,649 loss=0.02030 lr=3.32e-05
+epoch=5 batch=44,000/66,649 loss=0.02029 lr=3.31e-05
+epoch=5 batch=44,500/66,649 loss=0.02028 lr=3.29e-05
+epoch=5 batch=45,000/66,649 loss=0.02028 lr=3.28e-05
+epoch=5 batch=45,500/66,649 loss=0.02028 lr=3.27e-05
+epoch=5 batch=46,000/66,649 loss=0.02024 lr=3.26e-05
+epoch=5 batch=46,500/66,649 loss=0.02024 lr=3.24e-05
+epoch=5 batch=47,000/66,649 loss=0.02025 lr=3.23e-05
+epoch=5 batch=47,500/66,649 loss=0.02027 lr=3.22e-05
+epoch=5 batch=48,000/66,649 loss=0.02024 lr=3.21e-05
+epoch=5 batch=48,500/66,649 loss=0.02027 lr=3.20e-05
+epoch=5 batch=49,000/66,649 loss=0.02026 lr=3.19e-05
+epoch=5 batch=49,500/66,649 loss=0.02025 lr=3.18e-05
+epoch=5 batch=50,000/66,649 loss=0.02026 lr=3.17e-05
+epoch=5 batch=50,500/66,649 loss=0.02024 lr=3.16e-05
+epoch=5 batch=51,000/66,649 loss=0.02022 lr=3.15e-05
+epoch=5 batch=51,500/66,649 loss=0.02022 lr=3.14e-05
+epoch=5 batch=52,000/66,649 loss=0.02019 lr=3.13e-05
+epoch=5 batch=52,500/66,649 loss=0.02018 lr=3.12e-05
+epoch=5 batch=53,000/66,649 loss=0.02018 lr=3.11e-05
+epoch=5 batch=53,500/66,649 loss=0.02019 lr=3.10e-05
+epoch=5 batch=54,000/66,649 loss=0.02016 lr=3.10e-05
+epoch=5 batch=54,500/66,649 loss=0.02015 lr=3.09e-05
+epoch=5 batch=55,000/66,649 loss=0.02015 lr=3.08e-05
+epoch=5 batch=55,500/66,649 loss=0.02015 lr=3.07e-05
+epoch=5 batch=56,000/66,649 loss=0.02013 lr=3.07e-05
+epoch=5 batch=56,500/66,649 loss=0.02012 lr=3.06e-05
+epoch=5 batch=57,000/66,649 loss=0.02012 lr=3.06e-05
+epoch=5 batch=57,500/66,649 loss=0.02010 lr=3.05e-05
+epoch=5 batch=58,000/66,649 loss=0.02009 lr=3.04e-05
+epoch=5 batch=58,500/66,649 loss=0.02009 lr=3.04e-05
+epoch=5 batch=59,000/66,649 loss=0.02009 lr=3.04e-05
+epoch=5 batch=59,500/66,649 loss=0.02010 lr=3.03e-05
+epoch=5 batch=60,000/66,649 loss=0.02010 lr=3.03e-05
+epoch=5 batch=60,500/66,649 loss=0.02010 lr=3.02e-05
+epoch=5 batch=61,000/66,649 loss=0.02008 lr=3.02e-05
+epoch=5 batch=61,500/66,649 loss=0.02007 lr=3.02e-05
+epoch=5 batch=62,000/66,649 loss=0.02007 lr=3.01e-05
+epoch=5 batch=62,500/66,649 loss=0.02007 lr=3.01e-05
+epoch=5 batch=63,000/66,649 loss=0.02008 lr=3.01e-05
+epoch=5 batch=63,500/66,649 loss=0.02008 lr=3.01e-05
+epoch=5 batch=64,000/66,649 loss=0.02008 lr=3.00e-05
+epoch=5 batch=64,500/66,649 loss=0.02007 lr=3.00e-05
+epoch=5 batch=65,000/66,649 loss=0.02006 lr=3.00e-05
+epoch=5 batch=65,500/66,649 loss=0.02007 lr=3.00e-05
+epoch=5 batch=66,000/66,649 loss=0.02008 lr=3.00e-05
+epoch=5 batch=66,500/66,649 loss=0.02010 lr=3.00e-05
+Epoch 5: train loss=0.02012; validation loss=0.02084; mean RefSeq AP=0.6842
+    donor    AP=0.9241 F1=0.8793 P=0.9008 R=0.8588 thr=0.5272 pos=39,588/17,166,339
+    acceptor AP=0.8952 F1=0.8538 P=0.8771 R=0.8318 thr=0.5350 pos=40,592/22,262,891
+    start    AP=0.4839 F1=0.5011 P=0.6192 R=0.4208 thr=0.1922 pos=7,512/5,597,802
+    stop     AP=0.4336 F1=0.5056 P=0.6660 R=0.4074 thr=0.2225 pos=6,870/16,453,028
+    Joint CDS AP=0.8902 F1=0.8896 P=0.9285 R=0.8537 thr=1.0000
+epoch=6 shared-backbone gradient norms (weighted): splice=0.0226837 start_stop=0.373586 phase=0 cds=0 joint_frame=0.0618595
+epoch=6 batch=500/66,649 loss=0.02419 lr=3.00e-05
+epoch=6 batch=1,000/66,649 loss=0.02148 lr=3.00e-05
+epoch=6 batch=1,500/66,649 loss=0.02004 lr=3.00e-05
+epoch=6 batch=2,000/66,649 loss=0.02003 lr=3.00e-05
+epoch=6 batch=2,500/66,649 loss=0.01993 lr=3.00e-05
+epoch=6 batch=3,000/66,649 loss=0.01992 lr=3.00e-05
+epoch=6 batch=3,500/66,649 loss=0.02000 lr=3.00e-05
+epoch=6 batch=4,000/66,649 loss=0.01959 lr=3.00e-05
+epoch=6 batch=4,500/66,649 loss=0.01938 lr=3.00e-05
+epoch=6 batch=5,000/66,649 loss=0.01944 lr=3.00e-05
+epoch=6 batch=5,500/66,649 loss=0.01957 lr=3.00e-05
+epoch=6 batch=6,000/66,649 loss=0.01972 lr=3.00e-05
+epoch=6 batch=6,500/66,649 loss=0.01982 lr=3.00e-05
+epoch=6 batch=7,000/66,649 loss=0.01979 lr=3.00e-05
+epoch=6 batch=7,500/66,649 loss=0.01981 lr=3.00e-05
+epoch=6 batch=8,000/66,649 loss=0.01983 lr=3.00e-05
+epoch=6 batch=8,500/66,649 loss=0.01999 lr=3.00e-05
+epoch=6 batch=9,000/66,649 loss=0.01989 lr=3.00e-05
+epoch=6 batch=9,500/66,649 loss=0.02010 lr=3.00e-05
+epoch=6 batch=10,000/66,649 loss=0.01994 lr=3.00e-05
+epoch=6 batch=10,500/66,649 loss=0.02007 lr=3.00e-05
+epoch=6 batch=11,000/66,649 loss=0.02012 lr=3.00e-05
+epoch=6 batch=11,500/66,649 loss=0.02012 lr=3.00e-05
+epoch=6 batch=12,000/66,649 loss=0.02003 lr=3.00e-05
+epoch=6 batch=12,500/66,649 loss=0.02002 lr=3.00e-05
+epoch=6 batch=13,000/66,649 loss=0.02012 lr=3.00e-05
+epoch=6 batch=13,500/66,649 loss=0.02019 lr=3.00e-05
+epoch=6 batch=14,000/66,649 loss=0.02023 lr=3.00e-05
+epoch=6 batch=14,500/66,649 loss=0.02019 lr=3.00e-05
+epoch=6 batch=15,000/66,649 loss=0.02015 lr=3.00e-05
+epoch=6 batch=15,500/66,649 loss=0.02004 lr=3.00e-05
+epoch=6 batch=16,000/66,649 loss=0.02004 lr=3.00e-05
+epoch=6 batch=16,500/66,649 loss=0.02005 lr=3.00e-05
+epoch=6 batch=17,000/66,649 loss=0.02001 lr=3.00e-05
+epoch=6 batch=17,500/66,649 loss=0.01992 lr=3.00e-05
+epoch=6 batch=18,000/66,649 loss=0.01985 lr=3.00e-05
+epoch=6 batch=18,500/66,649 loss=0.01982 lr=3.00e-05
+epoch=6 batch=19,000/66,649 loss=0.01973 lr=3.00e-05
+epoch=6 batch=19,500/66,649 loss=0.01975 lr=3.00e-05
+epoch=6 batch=20,000/66,649 loss=0.01979 lr=3.00e-05
+epoch=6 batch=20,500/66,649 loss=0.01976 lr=3.00e-05
+epoch=6 batch=21,000/66,649 loss=0.01977 lr=3.00e-05
+epoch=6 batch=21,500/66,649 loss=0.01978 lr=3.00e-05
+epoch=6 batch=22,000/66,649 loss=0.01974 lr=3.00e-05
+epoch=6 batch=22,500/66,649 loss=0.01972 lr=3.00e-05
+epoch=6 batch=23,000/66,649 loss=0.01967 lr=3.00e-05
+epoch=6 batch=23,500/66,649 loss=0.01970 lr=3.00e-05
+epoch=6 batch=24,000/66,649 loss=0.01967 lr=3.00e-05
+epoch=6 batch=24,500/66,649 loss=0.01968 lr=3.00e-05
+epoch=6 batch=25,000/66,649 loss=0.01969 lr=3.00e-05
+epoch=6 batch=25,500/66,649 loss=0.01973 lr=3.00e-05
+epoch=6 batch=26,000/66,649 loss=0.01980 lr=3.00e-05
+epoch=6 batch=26,500/66,649 loss=0.01976 lr=3.00e-05
+epoch=6 batch=27,000/66,649 loss=0.01970 lr=3.00e-05
+epoch=6 batch=27,500/66,649 loss=0.01970 lr=3.00e-05
+epoch=6 batch=28,000/66,649 loss=0.01970 lr=3.00e-05
+epoch=6 batch=28,500/66,649 loss=0.01972 lr=3.00e-05
+epoch=6 batch=29,000/66,649 loss=0.01970 lr=3.00e-05
+epoch=6 batch=29,500/66,649 loss=0.01968 lr=3.00e-05
+epoch=6 batch=30,000/66,649 loss=0.01964 lr=3.00e-05
+epoch=6 batch=30,500/66,649 loss=0.01962 lr=3.00e-05
+epoch=6 batch=31,000/66,649 loss=0.01965 lr=3.00e-05
+epoch=6 batch=31,500/66,649 loss=0.01963 lr=3.00e-05
+epoch=6 batch=32,000/66,649 loss=0.01964 lr=3.00e-05
+epoch=6 batch=32,500/66,649 loss=0.01964 lr=3.00e-05
+epoch=6 batch=33,000/66,649 loss=0.01961 lr=3.00e-05
+epoch=6 batch=33,500/66,649 loss=0.01963 lr=3.00e-05
+epoch=6 batch=34,000/66,649 loss=0.01958 lr=3.00e-05
+epoch=6 batch=34,500/66,649 loss=0.01959 lr=3.00e-05
+epoch=6 batch=35,000/66,649 loss=0.01955 lr=3.00e-05
+epoch=6 batch=35,500/66,649 loss=0.01953 lr=3.00e-05
+epoch=6 batch=36,000/66,649 loss=0.01954 lr=3.00e-05
+epoch=6 batch=36,500/66,649 loss=0.01953 lr=3.00e-05
+epoch=6 batch=37,000/66,649 loss=0.01950 lr=3.00e-05
+epoch=6 batch=37,500/66,649 loss=0.01951 lr=3.00e-05
+epoch=6 batch=38,000/66,649 loss=0.01950 lr=3.00e-05
+epoch=6 batch=38,500/66,649 loss=0.01950 lr=3.00e-05
+epoch=6 batch=39,000/66,649 loss=0.01951 lr=3.00e-05
+epoch=6 batch=39,500/66,649 loss=0.01953 lr=3.00e-05
+epoch=6 batch=40,000/66,649 loss=0.01956 lr=3.00e-05
+epoch=6 batch=40,500/66,649 loss=0.01952 lr=3.00e-05
+epoch=6 batch=41,000/66,649 loss=0.01952 lr=3.00e-05
+epoch=6 batch=41,500/66,649 loss=0.01949 lr=3.00e-05
+epoch=6 batch=42,000/66,649 loss=0.01950 lr=3.00e-05
+epoch=6 batch=42,500/66,649 loss=0.01953 lr=3.00e-05
+epoch=6 batch=43,000/66,649 loss=0.01955 lr=3.00e-05
+epoch=6 batch=43,500/66,649 loss=0.01954 lr=3.00e-05
+epoch=6 batch=44,000/66,649 loss=0.01954 lr=3.00e-05
+epoch=6 batch=44,500/66,649 loss=0.01953 lr=3.00e-05
+epoch=6 batch=45,000/66,649 loss=0.01950 lr=3.00e-05
+epoch=6 batch=45,500/66,649 loss=0.01950 lr=3.00e-05
+epoch=6 batch=46,000/66,649 loss=0.01950 lr=3.00e-05
+epoch=6 batch=46,500/66,649 loss=0.01951 lr=3.00e-05
+epoch=6 batch=47,000/66,649 loss=0.01952 lr=3.00e-05
+epoch=6 batch=47,500/66,649 loss=0.01956 lr=3.00e-05
+epoch=6 batch=48,000/66,649 loss=0.01954 lr=3.00e-05
+epoch=6 batch=48,500/66,649 loss=0.01952 lr=3.00e-05
+epoch=6 batch=49,000/66,649 loss=0.01951 lr=3.00e-05
+epoch=6 batch=49,500/66,649 loss=0.01949 lr=3.00e-05
+epoch=6 batch=50,000/66,649 loss=0.01949 lr=3.00e-05
+epoch=6 batch=50,500/66,649 loss=0.01949 lr=3.00e-05
+epoch=6 batch=51,000/66,649 loss=0.01949 lr=3.00e-05
+epoch=6 batch=51,500/66,649 loss=0.01949 lr=3.00e-05
+epoch=6 batch=52,000/66,649 loss=0.01950 lr=3.00e-05
+epoch=6 batch=52,500/66,649 loss=0.01950 lr=3.00e-05
+epoch=6 batch=53,000/66,649 loss=0.01952 lr=3.00e-05
+epoch=6 batch=53,500/66,649 loss=0.01950 lr=3.00e-05
+epoch=6 batch=54,000/66,649 loss=0.01952 lr=3.00e-05
+epoch=6 batch=54,500/66,649 loss=0.01954 lr=3.00e-05
+epoch=6 batch=55,000/66,649 loss=0.01958 lr=3.00e-05
+epoch=6 batch=55,500/66,649 loss=0.01958 lr=3.00e-05
+epoch=6 batch=56,000/66,649 loss=0.01959 lr=3.00e-05
+epoch=6 batch=56,500/66,649 loss=0.01959 lr=3.00e-05
+epoch=6 batch=57,000/66,649 loss=0.01959 lr=3.00e-05
+epoch=6 batch=57,500/66,649 loss=0.01959 lr=3.00e-05
+epoch=6 batch=58,000/66,649 loss=0.01957 lr=3.00e-05
+epoch=6 batch=58,500/66,649 loss=0.01956 lr=3.00e-05
+epoch=6 batch=59,000/66,649 loss=0.01957 lr=3.00e-05
+epoch=6 batch=59,500/66,649 loss=0.01958 lr=3.00e-05
+epoch=6 batch=60,000/66,649 loss=0.01960 lr=3.00e-05
+epoch=6 batch=60,500/66,649 loss=0.01958 lr=3.00e-05
+epoch=6 batch=61,000/66,649 loss=0.01959 lr=3.00e-05
+epoch=6 batch=61,500/66,649 loss=0.01961 lr=3.00e-05
+epoch=6 batch=62,000/66,649 loss=0.01959 lr=3.00e-05
+epoch=6 batch=62,500/66,649 loss=0.01958 lr=3.00e-05
+epoch=6 batch=63,000/66,649 loss=0.01957 lr=3.00e-05
+epoch=6 batch=63,500/66,649 loss=0.01956 lr=3.00e-05
+epoch=6 batch=64,000/66,649 loss=0.01955 lr=3.00e-05
+epoch=6 batch=64,500/66,649 loss=0.01957 lr=3.00e-05
+epoch=6 batch=65,000/66,649 loss=0.01957 lr=3.00e-05
+epoch=6 batch=65,500/66,649 loss=0.01958 lr=3.00e-05
+epoch=6 batch=66,000/66,649 loss=0.01958 lr=3.00e-05
+epoch=6 batch=66,500/66,649 loss=0.01957 lr=3.00e-05
+Epoch 6: train loss=0.01957; validation loss=0.02144; mean RefSeq AP=0.6829
+    donor    AP=0.9241 F1=0.8785 P=0.8981 R=0.8596 thr=0.5350 pos=39,588/17,166,339
+    acceptor AP=0.8948 F1=0.8568 P=0.8845 R=0.8308 thr=0.5507 pos=40,592/22,262,891
+    start    AP=0.4801 F1=0.5020 P=0.6236 R=0.4201 thr=0.2020 pos=7,512/5,597,802
+    stop     AP=0.4325 F1=0.5047 P=0.6689 R=0.4052 thr=0.1824 pos=6,870/16,453,028
+    Joint CDS AP=0.8864 F1=0.8873 P=0.9250 R=0.8526 thr=1.0000
+epoch=7 shared-backbone gradient norms (weighted): splice=0.0294862 start_stop=0.0764561 phase=0 cds=0 joint_frame=0.0614987
+epoch=7 batch=500/66,649 loss=0.01871 lr=3.00e-05
+epoch=7 batch=1,000/66,649 loss=0.01938 lr=3.00e-05
+epoch=7 batch=1,500/66,649 loss=0.01920 lr=3.00e-05
+epoch=7 batch=2,000/66,649 loss=0.02032 lr=3.00e-05
+epoch=7 batch=2,500/66,649 loss=0.02027 lr=3.00e-05
+epoch=7 batch=3,000/66,649 loss=0.02010 lr=3.00e-05
+epoch=7 batch=3,500/66,649 loss=0.02005 lr=3.00e-05
+epoch=7 batch=4,000/66,649 loss=0.02006 lr=3.00e-05
+epoch=7 batch=4,500/66,649 loss=0.02014 lr=3.00e-05
+epoch=7 batch=5,000/66,649 loss=0.01979 lr=3.00e-05
+epoch=7 batch=5,500/66,649 loss=0.01999 lr=3.00e-05
+epoch=7 batch=6,000/66,649 loss=0.01972 lr=3.00e-05
+epoch=7 batch=6,500/66,649 loss=0.01982 lr=3.00e-05
+epoch=7 batch=7,000/66,649 loss=0.01958 lr=3.00e-05
+epoch=7 batch=7,500/66,649 loss=0.01971 lr=3.00e-05
+epoch=7 batch=8,000/66,649 loss=0.01962 lr=3.00e-05
+epoch=7 batch=8,500/66,649 loss=0.01988 lr=3.00e-05
+epoch=7 batch=9,000/66,649 loss=0.01992 lr=3.00e-05
+epoch=7 batch=9,500/66,649 loss=0.01990 lr=3.00e-05
+epoch=7 batch=10,000/66,649 loss=0.01972 lr=3.00e-05
+epoch=7 batch=10,500/66,649 loss=0.01985 lr=3.00e-05
+epoch=7 batch=11,000/66,649 loss=0.01985 lr=3.00e-05
+epoch=7 batch=11,500/66,649 loss=0.01973 lr=3.00e-05
+epoch=7 batch=12,000/66,649 loss=0.01984 lr=3.00e-05
+epoch=7 batch=12,500/66,649 loss=0.01971 lr=3.00e-05
+epoch=7 batch=13,000/66,649 loss=0.01956 lr=3.00e-05
+epoch=7 batch=13,500/66,649 loss=0.01949 lr=3.00e-05
+epoch=7 batch=14,000/66,649 loss=0.01949 lr=3.00e-05
+epoch=7 batch=14,500/66,649 loss=0.01961 lr=3.00e-05
+epoch=7 batch=15,000/66,649 loss=0.01955 lr=3.00e-05
+epoch=7 batch=15,500/66,649 loss=0.01954 lr=3.00e-05
+epoch=7 batch=16,000/66,649 loss=0.01959 lr=3.00e-05
+epoch=7 batch=16,500/66,649 loss=0.01955 lr=3.00e-05
+epoch=7 batch=17,000/66,649 loss=0.01956 lr=3.00e-05
+epoch=7 batch=17,500/66,649 loss=0.01958 lr=3.00e-05
+epoch=7 batch=18,000/66,649 loss=0.01960 lr=3.00e-05
+epoch=7 batch=18,500/66,649 loss=0.01965 lr=3.00e-05
+epoch=7 batch=19,000/66,649 loss=0.01969 lr=3.00e-05
+epoch=7 batch=19,500/66,649 loss=0.01962 lr=3.00e-05
+epoch=7 batch=20,000/66,649 loss=0.01962 lr=3.00e-05
+epoch=7 batch=20,500/66,649 loss=0.01960 lr=3.00e-05
+epoch=7 batch=21,000/66,649 loss=0.01968 lr=3.00e-05
+epoch=7 batch=21,500/66,649 loss=0.01970 lr=3.00e-05
+epoch=7 batch=22,000/66,649 loss=0.01968 lr=3.00e-05
+epoch=7 batch=22,500/66,649 loss=0.01965 lr=3.00e-05
+epoch=7 batch=23,000/66,649 loss=0.01964 lr=3.00e-05
+epoch=7 batch=23,500/66,649 loss=0.01958 lr=3.00e-05
+epoch=7 batch=24,000/66,649 loss=0.01960 lr=3.00e-05
+epoch=7 batch=24,500/66,649 loss=0.01962 lr=3.00e-05
+epoch=7 batch=25,000/66,649 loss=0.01964 lr=3.00e-05
+epoch=7 batch=25,500/66,649 loss=0.01964 lr=3.00e-05
+epoch=7 batch=26,000/66,649 loss=0.01974 lr=3.00e-05
+epoch=7 batch=26,500/66,649 loss=0.01969 lr=3.00e-05
+epoch=7 batch=27,000/66,649 loss=0.01970 lr=3.00e-05
+epoch=7 batch=27,500/66,649 loss=0.01971 lr=3.00e-05
+epoch=7 batch=28,000/66,649 loss=0.01969 lr=3.00e-05
+epoch=7 batch=28,500/66,649 loss=0.01967 lr=3.00e-05
+epoch=7 batch=29,000/66,649 loss=0.01965 lr=3.00e-05
+epoch=7 batch=29,500/66,649 loss=0.01960 lr=3.00e-05
+epoch=7 batch=30,000/66,649 loss=0.01961 lr=3.00e-05
+epoch=7 batch=30,500/66,649 loss=0.01967 lr=3.00e-05
+epoch=7 batch=31,000/66,649 loss=0.01967 lr=3.00e-05
+epoch=7 batch=31,500/66,649 loss=0.01968 lr=3.00e-05
+epoch=7 batch=32,000/66,649 loss=0.01967 lr=3.00e-05
+epoch=7 batch=32,500/66,649 loss=0.01968 lr=3.00e-05
+epoch=7 batch=33,000/66,649 loss=0.01967 lr=3.00e-05
+epoch=7 batch=33,500/66,649 loss=0.01964 lr=3.00e-05
+epoch=7 batch=34,000/66,649 loss=0.01963 lr=3.00e-05
+epoch=7 batch=34,500/66,649 loss=0.01963 lr=3.00e-05
+epoch=7 batch=35,000/66,649 loss=0.01967 lr=3.00e-05
+epoch=7 batch=35,500/66,649 loss=0.01967 lr=3.00e-05
+epoch=7 batch=36,000/66,649 loss=0.01968 lr=3.00e-05
+epoch=7 batch=36,500/66,649 loss=0.01967 lr=3.00e-05
+epoch=7 batch=37,000/66,649 loss=0.01967 lr=3.00e-05
+epoch=7 batch=37,500/66,649 loss=0.01964 lr=3.00e-05
+epoch=7 batch=38,000/66,649 loss=0.01971 lr=3.00e-05
+epoch=7 batch=38,500/66,649 loss=0.01970 lr=3.00e-05
+epoch=7 batch=39,000/66,649 loss=0.01968 lr=3.00e-05
+epoch=7 batch=39,500/66,649 loss=0.01964 lr=3.00e-05
+epoch=7 batch=40,000/66,649 loss=0.01962 lr=3.00e-05
+epoch=7 batch=40,500/66,649 loss=0.01967 lr=3.00e-05
+epoch=7 batch=41,000/66,649 loss=0.01966 lr=3.00e-05
+epoch=7 batch=41,500/66,649 loss=0.01967 lr=3.00e-05
+epoch=7 batch=42,000/66,649 loss=0.01965 lr=3.00e-05
+epoch=7 batch=42,500/66,649 loss=0.01962 lr=3.00e-05
+epoch=7 batch=43,000/66,649 loss=0.01964 lr=3.00e-05
+epoch=7 batch=43,500/66,649 loss=0.01965 lr=3.00e-05
+epoch=7 batch=44,000/66,649 loss=0.01962 lr=3.00e-05
+epoch=7 batch=44,500/66,649 loss=0.01961 lr=3.00e-05
+epoch=7 batch=45,000/66,649 loss=0.01957 lr=3.00e-05
+epoch=7 batch=45,500/66,649 loss=0.01957 lr=3.00e-05
+epoch=7 batch=46,000/66,649 loss=0.01955 lr=3.00e-05
+epoch=7 batch=46,500/66,649 loss=0.01957 lr=3.00e-05
+epoch=7 batch=47,000/66,649 loss=0.01958 lr=3.00e-05
+epoch=7 batch=47,500/66,649 loss=0.01956 lr=3.00e-05
+epoch=7 batch=48,000/66,649 loss=0.01955 lr=3.00e-05
+epoch=7 batch=48,500/66,649 loss=0.01953 lr=3.00e-05
+epoch=7 batch=49,000/66,649 loss=0.01957 lr=3.00e-05
+epoch=7 batch=49,500/66,649 loss=0.01954 lr=3.00e-05
+epoch=7 batch=50,000/66,649 loss=0.01951 lr=3.00e-05
+epoch=7 batch=50,500/66,649 loss=0.01953 lr=3.00e-05
+epoch=7 batch=51,000/66,649 loss=0.01954 lr=3.00e-05
+epoch=7 batch=51,500/66,649 loss=0.01953 lr=3.00e-05
+epoch=7 batch=52,000/66,649 loss=0.01954 lr=3.00e-05
+epoch=7 batch=52,500/66,649 loss=0.01955 lr=3.00e-05
+epoch=7 batch=53,000/66,649 loss=0.01956 lr=3.00e-05
+epoch=7 batch=53,500/66,649 loss=0.01957 lr=3.00e-05
+epoch=7 batch=54,000/66,649 loss=0.01956 lr=3.00e-05
+epoch=7 batch=54,500/66,649 loss=0.01954 lr=3.00e-05
+epoch=7 batch=55,000/66,649 loss=0.01954 lr=3.00e-05
+epoch=7 batch=55,500/66,649 loss=0.01953 lr=3.00e-05
+epoch=7 batch=56,000/66,649 loss=0.01952 lr=3.00e-05
+epoch=7 batch=56,500/66,649 loss=0.01952 lr=3.00e-05
+epoch=7 batch=57,000/66,649 loss=0.01952 lr=3.00e-05
+epoch=7 batch=57,500/66,649 loss=0.01952 lr=3.00e-05
+epoch=7 batch=58,000/66,649 loss=0.01955 lr=3.00e-05
+epoch=7 batch=58,500/66,649 loss=0.01957 lr=3.00e-05
+epoch=7 batch=59,000/66,649 loss=0.01957 lr=3.00e-05
+epoch=7 batch=59,500/66,649 loss=0.01959 lr=3.00e-05
+epoch=7 batch=60,000/66,649 loss=0.01959 lr=3.00e-05
+epoch=7 batch=60,500/66,649 loss=0.01958 lr=3.00e-05
+epoch=7 batch=61,000/66,649 loss=0.01961 lr=3.00e-05
+epoch=7 batch=61,500/66,649 loss=0.01961 lr=3.00e-05
+epoch=7 batch=62,000/66,649 loss=0.01959 lr=3.00e-05
+epoch=7 batch=62,500/66,649 loss=0.01961 lr=3.00e-05
+epoch=7 batch=63,000/66,649 loss=0.01962 lr=3.00e-05
+epoch=7 batch=63,500/66,649 loss=0.01961 lr=3.00e-05
+epoch=7 batch=64,000/66,649 loss=0.01961 lr=3.00e-05
+epoch=7 batch=64,500/66,649 loss=0.01960 lr=3.00e-05
+epoch=7 batch=65,000/66,649 loss=0.01961 lr=3.00e-05
+epoch=7 batch=65,500/66,649 loss=0.01961 lr=3.00e-05
+epoch=7 batch=66,000/66,649 loss=0.01960 lr=3.00e-05
+epoch=7 batch=66,500/66,649 loss=0.01961 lr=3.00e-05
+Epoch 7: train loss=0.01961; validation loss=0.02295; mean RefSeq AP=0.6634
+    donor    AP=0.9177 F1=0.8698 P=0.8915 R=0.8491 thr=0.6327 pos=39,588/17,166,339
+    acceptor AP=0.8829 F1=0.8438 P=0.8617 R=0.8266 thr=0.5702 pos=40,592/22,262,891
+    start    AP=0.4447 F1=0.4809 P=0.5740 R=0.4137 thr=0.2225 pos=7,512/5,597,802
+    stop     AP=0.4082 F1=0.4808 P=0.7046 R=0.3649 thr=0.3768 pos=6,870/16,453,028
+    Joint CDS AP=0.8428 F1=0.8788 P=0.8783 R=0.8792 thr=1.0000
+epoch=8 shared-backbone gradient norms (weighted): splice=0.0117501 start_stop=0.439928 phase=0 cds=0 joint_frame=0.0448239
+epoch=8 batch=500/66,649 loss=0.01819 lr=3.00e-05
+epoch=8 batch=1,000/66,649 loss=0.01879 lr=3.00e-05
+epoch=8 batch=1,500/66,649 loss=0.01911 lr=3.00e-05
+epoch=8 batch=2,000/66,649 loss=0.01837 lr=3.00e-05
+epoch=8 batch=2,500/66,649 loss=0.01873 lr=3.00e-05
+epoch=8 batch=3,000/66,649 loss=0.01897 lr=3.00e-05
+epoch=8 batch=3,500/66,649 loss=0.01905 lr=3.00e-05
+epoch=8 batch=4,000/66,649 loss=0.01908 lr=3.00e-05
+epoch=8 batch=4,500/66,649 loss=0.01900 lr=3.00e-05
+epoch=8 batch=5,000/66,649 loss=0.01915 lr=3.00e-05
+epoch=8 batch=5,500/66,649 loss=0.01906 lr=3.00e-05
+epoch=8 batch=6,000/66,649 loss=0.01924 lr=3.00e-05
+epoch=8 batch=6,500/66,649 loss=0.01911 lr=3.00e-05
+epoch=8 batch=7,000/66,649 loss=0.01950 lr=3.00e-05
+epoch=8 batch=7,500/66,649 loss=0.01956 lr=3.00e-05
+epoch=8 batch=8,000/66,649 loss=0.01946 lr=3.00e-05
+epoch=8 batch=8,500/66,649 loss=0.01941 lr=3.00e-05
+epoch=8 batch=9,000/66,649 loss=0.01945 lr=3.00e-05
+epoch=8 batch=9,500/66,649 loss=0.01948 lr=3.00e-05
+epoch=8 batch=10,000/66,649 loss=0.01945 lr=3.00e-05
+epoch=8 batch=10,500/66,649 loss=0.01944 lr=3.00e-05
+epoch=8 batch=11,000/66,649 loss=0.01937 lr=3.00e-05
+epoch=8 batch=11,500/66,649 loss=0.01919 lr=3.00e-05
+epoch=8 batch=12,000/66,649 loss=0.01909 lr=3.00e-05
+epoch=8 batch=12,500/66,649 loss=0.01902 lr=3.00e-05
+epoch=8 batch=13,000/66,649 loss=0.01906 lr=3.00e-05
+epoch=8 batch=13,500/66,649 loss=0.01911 lr=3.00e-05
+epoch=8 batch=14,000/66,649 loss=0.01918 lr=3.00e-05
+epoch=8 batch=14,500/66,649 loss=0.01920 lr=3.00e-05
+epoch=8 batch=15,000/66,649 loss=0.01915 lr=3.00e-05
+epoch=8 batch=15,500/66,649 loss=0.01914 lr=3.00e-05
+epoch=8 batch=16,000/66,649 loss=0.01917 lr=3.00e-05
+epoch=8 batch=16,500/66,649 loss=0.01921 lr=3.00e-05
+epoch=8 batch=17,000/66,649 loss=0.01919 lr=3.00e-05
+epoch=8 batch=17,500/66,649 loss=0.01924 lr=3.00e-05
+epoch=8 batch=18,000/66,649 loss=0.01926 lr=3.00e-05
+epoch=8 batch=18,500/66,649 loss=0.01925 lr=3.00e-05
+epoch=8 batch=19,000/66,649 loss=0.01933 lr=3.00e-05
+epoch=8 batch=19,500/66,649 loss=0.01929 lr=3.00e-05
+epoch=8 batch=20,000/66,649 loss=0.01928 lr=3.00e-05
+epoch=8 batch=20,500/66,649 loss=0.01934 lr=3.00e-05
+epoch=8 batch=21,000/66,649 loss=0.01943 lr=3.00e-05
+epoch=8 batch=21,500/66,649 loss=0.01945 lr=3.00e-05
+epoch=8 batch=22,000/66,649 loss=0.01943 lr=3.00e-05
+epoch=8 batch=22,500/66,649 loss=0.01939 lr=3.00e-05
+epoch=8 batch=23,000/66,649 loss=0.01935 lr=3.00e-05
+epoch=8 batch=23,500/66,649 loss=0.01935 lr=3.00e-05
+epoch=8 batch=24,000/66,649 loss=0.01935 lr=3.00e-05
+epoch=8 batch=24,500/66,649 loss=0.01932 lr=3.00e-05
+epoch=8 batch=25,000/66,649 loss=0.01930 lr=3.00e-05
+epoch=8 batch=25,500/66,649 loss=0.01931 lr=3.00e-05
+epoch=8 batch=26,000/66,649 loss=0.01932 lr=3.00e-05
+epoch=8 batch=26,500/66,649 loss=0.01932 lr=3.00e-05
+epoch=8 batch=27,000/66,649 loss=0.01930 lr=3.00e-05
+epoch=8 batch=27,500/66,649 loss=0.01928 lr=3.00e-05
+epoch=8 batch=28,000/66,649 loss=0.01929 lr=3.00e-05
+epoch=8 batch=28,500/66,649 loss=0.01926 lr=3.00e-05
+epoch=8 batch=29,000/66,649 loss=0.01927 lr=3.00e-05
+epoch=8 batch=29,500/66,649 loss=0.01924 lr=3.00e-05
+epoch=8 batch=30,000/66,649 loss=0.01925 lr=3.00e-05
+epoch=8 batch=30,500/66,649 loss=0.01928 lr=3.00e-05
+epoch=8 batch=31,000/66,649 loss=0.01929 lr=3.00e-05
+epoch=8 batch=31,500/66,649 loss=0.01930 lr=3.00e-05
+epoch=8 batch=32,000/66,649 loss=0.01925 lr=3.00e-05
+epoch=8 batch=32,500/66,649 loss=0.01924 lr=3.00e-05
+epoch=8 batch=33,000/66,649 loss=0.01919 lr=3.00e-05
+epoch=8 batch=33,500/66,649 loss=0.01924 lr=3.00e-05
+epoch=8 batch=34,000/66,649 loss=0.01926 lr=3.00e-05
+epoch=8 batch=34,500/66,649 loss=0.01930 lr=3.00e-05
+epoch=8 batch=35,000/66,649 loss=0.01933 lr=3.00e-05
+epoch=8 batch=35,500/66,649 loss=0.01931 lr=3.00e-05
+epoch=8 batch=36,000/66,649 loss=0.01932 lr=3.00e-05
+epoch=8 batch=36,500/66,649 loss=0.01932 lr=3.00e-05
+epoch=8 batch=37,000/66,649 loss=0.01932 lr=3.00e-05
+epoch=8 batch=37,500/66,649 loss=0.01936 lr=3.00e-05
+epoch=8 batch=38,000/66,649 loss=0.01937 lr=3.00e-05
+epoch=8 batch=38,500/66,649 loss=0.01942 lr=3.00e-05
+epoch=8 batch=39,000/66,649 loss=0.01940 lr=3.00e-05
+epoch=8 batch=39,500/66,649 loss=0.01939 lr=3.00e-05
+epoch=8 batch=40,000/66,649 loss=0.01941 lr=3.00e-05
+epoch=8 batch=40,500/66,649 loss=0.01943 lr=3.00e-05
+epoch=8 batch=41,000/66,649 loss=0.01943 lr=3.00e-05
+epoch=8 batch=41,500/66,649 loss=0.01942 lr=3.00e-05
+epoch=8 batch=42,000/66,649 loss=0.01942 lr=3.00e-05
+epoch=8 batch=42,500/66,649 loss=0.01942 lr=3.00e-05
+epoch=8 batch=43,000/66,649 loss=0.01946 lr=3.00e-05
+epoch=8 batch=43,500/66,649 loss=0.01945 lr=3.00e-05
+epoch=8 batch=44,000/66,649 loss=0.01947 lr=3.00e-05
+epoch=8 batch=44,500/66,649 loss=0.01946 lr=3.00e-05
+epoch=8 batch=45,000/66,649 loss=0.01945 lr=3.00e-05
+epoch=8 batch=45,500/66,649 loss=0.01945 lr=3.00e-05
+epoch=8 batch=46,000/66,649 loss=0.01944 lr=3.00e-05
+epoch=8 batch=46,500/66,649 loss=0.01945 lr=3.00e-05
+epoch=8 batch=47,000/66,649 loss=0.01947 lr=3.00e-05
+epoch=8 batch=47,500/66,649 loss=0.01946 lr=3.00e-05
+epoch=8 batch=48,000/66,649 loss=0.01946 lr=3.00e-05
+epoch=8 batch=48,500/66,649 loss=0.01945 lr=3.00e-05
+epoch=8 batch=49,000/66,649 loss=0.01943 lr=3.00e-05
+epoch=8 batch=49,500/66,649 loss=0.01943 lr=3.00e-05
+epoch=8 batch=50,000/66,649 loss=0.01944 lr=3.00e-05
+epoch=8 batch=50,500/66,649 loss=0.01944 lr=3.00e-05
+epoch=8 batch=51,000/66,649 loss=0.01946 lr=3.00e-05
+epoch=8 batch=51,500/66,649 loss=0.01945 lr=3.00e-05
+epoch=8 batch=52,000/66,649 loss=0.01947 lr=3.00e-05
+epoch=8 batch=52,500/66,649 loss=0.01946 lr=3.00e-05
+epoch=8 batch=53,000/66,649 loss=0.01948 lr=3.00e-05
+epoch=8 batch=53,500/66,649 loss=0.01954 lr=3.00e-05
+epoch=8 batch=54,000/66,649 loss=0.01954 lr=3.00e-05
+epoch=8 batch=54,500/66,649 loss=0.01951 lr=3.00e-05
+epoch=8 batch=55,000/66,649 loss=0.01949 lr=3.00e-05
+epoch=8 batch=55,500/66,649 loss=0.01949 lr=3.00e-05
+epoch=8 batch=56,000/66,649 loss=0.01949 lr=3.00e-05
+epoch=8 batch=56,500/66,649 loss=0.01948 lr=3.00e-05
+epoch=8 batch=57,000/66,649 loss=0.01951 lr=3.00e-05
+epoch=8 batch=57,500/66,649 loss=0.01949 lr=3.00e-05
+epoch=8 batch=58,000/66,649 loss=0.01948 lr=3.00e-05
+epoch=8 batch=58,500/66,649 loss=0.01950 lr=3.00e-05
+epoch=8 batch=59,000/66,649 loss=0.01951 lr=3.00e-05
+epoch=8 batch=59,500/66,649 loss=0.01951 lr=3.00e-05
+epoch=8 batch=60,000/66,649 loss=0.01952 lr=3.00e-05
+epoch=8 batch=60,500/66,649 loss=0.01955 lr=3.00e-05
+epoch=8 batch=61,000/66,649 loss=0.01954 lr=3.00e-05
+epoch=8 batch=61,500/66,649 loss=0.01954 lr=3.00e-05
+epoch=8 batch=62,000/66,649 loss=0.01955 lr=3.00e-05
+epoch=8 batch=62,500/66,649 loss=0.01955 lr=3.00e-05
+epoch=8 batch=63,000/66,649 loss=0.01955 lr=3.00e-05
+epoch=8 batch=63,500/66,649 loss=0.01955 lr=3.00e-05
+epoch=8 batch=64,000/66,649 loss=0.01955 lr=3.00e-05
+epoch=8 batch=64,500/66,649 loss=0.01956 lr=3.00e-05
+epoch=8 batch=65,000/66,649 loss=0.01954 lr=3.00e-05
+epoch=8 batch=65,500/66,649 loss=0.01955 lr=3.00e-05
+epoch=8 batch=66,000/66,649 loss=0.01954 lr=3.00e-05
+epoch=8 batch=66,500/66,649 loss=0.01954 lr=3.00e-05
+Epoch 8: train loss=0.01954; validation loss=0.02211; mean RefSeq AP=0.6726
+    donor    AP=0.9221 F1=0.8767 P=0.9064 R=0.8489 thr=0.5937 pos=39,588/17,166,339
+    acceptor AP=0.8895 F1=0.8523 P=0.8759 R=0.8299 thr=0.5077 pos=40,592/22,262,891
+    start    AP=0.4533 F1=0.4986 P=0.6014 R=0.4259 thr=0.1824 pos=7,512/5,597,802
+    stop     AP=0.4257 F1=0.5032 P=0.6703 R=0.4028 thr=0.1824 pos=6,870/16,453,028
+    Joint CDS AP=0.8678 F1=0.8922 P=0.9015 R=0.8831 thr=1.0000
+Early stopping at epoch 8: no validation mean-AP improvement > 0.0001 for 3 consecutive epochs; best=0.684193
+finished in 47.56 h
++ /home/bchen103/miniforge3/envs/cnn_mamba_k7/bin/python -m cnn_mamba.score_chromosome --checkpoint /home/bchen103/cnn-mamba/runs/human/human_rodentia_joint_frame_beta010_es5_bf16_perisoform_all_v1/chr1train/best_model.pt --fasta /home/bchen103/cnn-mamba/data/raw/human_grch38.fa --chrom NC_000001.11 --display-chrom chr1 --output-dir /home/bchen103/cnn-mamba/artifacts/scores/human/human_rodentia_joint_frame_beta010_es5_bf16_perisoform_all_v1/chr1train/chr1_plus --batch-size 8
+processed=504/49,792
+processed=1,000/49,792
+processed=1,504/49,792
+processed=2,000/49,792
+processed=2,504/49,792
+processed=3,000/49,792
+processed=3,504/49,792
+processed=4,000/49,792
+processed=4,504/49,792
+processed=5,000/49,792
+processed=5,504/49,792
+processed=6,000/49,792
+processed=6,504/49,792
+processed=7,000/49,792
+processed=7,504/49,792
+processed=8,000/49,792
+processed=8,504/49,792
+processed=9,000/49,792
+processed=9,504/49,792
+processed=10,000/49,792
+processed=10,504/49,792
+processed=11,000/49,792
+processed=11,504/49,792
+processed=12,000/49,792
+processed=12,504/49,792
+processed=13,000/49,792
+processed=13,504/49,792
+processed=14,000/49,792
+processed=14,504/49,792
+processed=15,000/49,792
+processed=15,504/49,792
+processed=16,000/49,792
+processed=16,504/49,792
+processed=17,000/49,792
+processed=17,504/49,792
+processed=18,000/49,792
+processed=18,504/49,792
+processed=19,000/49,792
+processed=19,504/49,792
+processed=20,000/49,792
+processed=20,504/49,792
+processed=21,000/49,792
+processed=21,504/49,792
+processed=22,000/49,792
+processed=22,504/49,792
+processed=23,000/49,792
+processed=23,504/49,792
+processed=24,000/49,792
+processed=24,504/49,792
+processed=25,000/49,792
+processed=25,504/49,792
+processed=26,000/49,792
+processed=26,504/49,792
+processed=27,000/49,792
+processed=27,504/49,792
+processed=28,000/49,792
+processed=28,504/49,792
+processed=29,000/49,792
+processed=29,504/49,792
+processed=30,000/49,792
+processed=30,504/49,792
+processed=31,000/49,792
+processed=31,504/49,792
+processed=32,000/49,792
+processed=32,504/49,792
+processed=33,000/49,792
+processed=33,504/49,792
+processed=34,000/49,792
+processed=34,504/49,792
+processed=35,000/49,792
+processed=35,504/49,792
+processed=36,000/49,792
+processed=36,504/49,792
+processed=37,000/49,792
+processed=37,504/49,792
+processed=38,000/49,792
+processed=38,504/49,792
+processed=39,000/49,792
+processed=39,504/49,792
+processed=40,000/49,792
+processed=40,504/49,792
+processed=41,000/49,792
+processed=41,504/49,792
+processed=42,000/49,792
+processed=42,504/49,792
+processed=43,000/49,792
+processed=43,504/49,792
+processed=44,000/49,792
+processed=44,504/49,792
+processed=45,000/49,792
+processed=45,504/49,792
+processed=46,000/49,792
+processed=46,504/49,792
+processed=47,000/49,792
+processed=47,504/49,792
+processed=48,000/49,792
+processed=48,504/49,792
+processed=49,000/49,792
+processed=49,504/49,792
+processed=49,792/49,792
+complete: /home/bchen103/cnn-mamba/artifacts/scores/human/human_rodentia_joint_frame_beta010_es5_bf16_perisoform_all_v1/chr1train/chr1_plus
++ /home/bchen103/miniforge3/envs/cnn_mamba_k7/bin/python -m cnn_mamba.evaluate_candidates --species human --score-dir /home/bchen103/cnn-mamba/artifacts/scores/human/human_rodentia_joint_frame_beta010_es5_bf16_perisoform_all_v1/chr1train/chr1_plus --reference-gtf /home/bchen103/cnn-mamba/data/raw/human_refseq_grch38_p14.gff.gz --fasta /home/bchen103/cnn-mamba/data/raw/human_grch38.fa --chrom NC_000001.11 --reference-chrom chr1 --output /home/bchen103/cnn-mamba/artifacts/scores/human/human_rodentia_joint_frame_beta010_es5_bf16_perisoform_all_v1/chr1train/chr1_plus/candidate_auprc.tsv
+donor: AUPRC=0.857225 positives=9,687/11,629,291
+acceptor: AUPRC=0.821755 positives=9,948/16,448,644
+start: AUPRC=0.355476 positives=1,950/4,110,209
+stop: AUPRC=0.364917 positives=1,817/12,025,506
+mean AUPRC=0.599843: /zfs/bchen103/cnn-mamba/artifacts/scores/human/human_rodentia_joint_frame_beta010_es5_bf16_perisoform_all_v1/chr1train/chr1_plus/candidate_auprc.tsv
+[2026-11-26T04:07:04-05:00] Human Rodentia-EviAnn per-isoform chr1-included experiment complete

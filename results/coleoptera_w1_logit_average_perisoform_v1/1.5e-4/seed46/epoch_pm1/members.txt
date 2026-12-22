@@ -1,0 +1,3 @@
+coleoptera_w1_gap_selection_perisoform_lr1p5e4_v1/seed46/epoch005
+coleoptera_w1_gap_selection_perisoform_lr1p5e4_v1/seed46/epoch006
+coleoptera_w1_gap_selection_perisoform_lr1p5e4_v1/seed46/epoch007

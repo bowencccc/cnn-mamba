@@ -1,0 +1,87 @@
+human: 24 chromosomes; train=['chr3', 'chr4', 'chr6', 'chr7', 'chr8', 'chr11', 'chr12', 'chr13', 'chr14', 'chr15', 'chr16', 'chr17', 'chr18', 'chr19', 'chr20', 'chr21', 'chrX', 'chrY'] val=['chr2', 'chr5', 'chr9', 'chr10', 'chr22']
+Parsing RefSeq annotation...
+Extracting canonical CDS sites...
+[train] human chrX: 11,541 windows
+[train] human chr4: 15,401 windows
+[train] human chr7: 16,494 windows
+[train] human chr6: 16,017 windows
+[val] human chr5: 15,467 windows
+[train] human chr3: 20,426 windows
+[test] human chr1: 25,925 windows
+[train] human chr8: 12,939 windows
+[val] human chr2: 23,056 windows
+[train] human chr13: 7,269 windows
+[val] human chr9: 11,747 windows
+[train] human chr14: 9,050 windows
+[train] human chr12: 14,454 windows
+[train] human chr11: 14,746 windows
+[train] human chrY: 798 windows
+[val] human chr10: 14,188 windows
+[train] human chr15: 9,466 windows
+[train] human chr16: 9,236 windows
+[train] human chr21: 2,887 windows
+[train] human chr20: 6,484 windows
+[train] human chr18: 6,359 windows
+[val] human chr22: 4,711 windows
+[train] human chr17: 10,801 windows
+[train] human chr19: 8,413 windows
+{
+  "train": {
+    "windows": 192781,
+    "reference_positive_positions": {
+      "donor": 251033,
+      "acceptor": 257552,
+      "start": 50614,
+      "stop": 46823
+    },
+    "by_chrom": {
+      "chr3": 20426,
+      "chr4": 15401,
+      "chr6": 16017,
+      "chr7": 16494,
+      "chrX": 11541,
+      "chr8": 12939,
+      "chr11": 14746,
+      "chr12": 14454,
+      "chr13": 7269,
+      "chr14": 9050,
+      "chr15": 9466,
+      "chr16": 9236,
+      "chr17": 10801,
+      "chr18": 6359,
+      "chr20": 6484,
+      "chr19": 8413,
+      "chrY": 798,
+      "chr21": 2887
+    }
+  },
+  "val": {
+    "windows": 69169,
+    "reference_positive_positions": {
+      "donor": 84072,
+      "acceptor": 86221,
+      "start": 16383,
+      "stop": 14999
+    },
+    "by_chrom": {
+      "chr2": 23056,
+      "chr5": 15467,
+      "chr9": 11747,
+      "chr10": 14188,
+      "chr22": 4711
+    }
+  },
+  "test": {
+    "windows": 25925,
+    "reference_positive_positions": {
+      "donor": 38473,
+      "acceptor": 39446,
+      "start": 7574,
+      "stop": 6905
+    },
+    "by_chrom": {
+      "chr1": 25925
+    }
+  }
+}
+Finished in 9.0 min: /zfs/bchen103/processed/human_refseq_w10_split42

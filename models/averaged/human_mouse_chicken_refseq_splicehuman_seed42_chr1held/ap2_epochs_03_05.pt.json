@@ -1,0 +1,20 @@
+{
+  "method": "arithmetic_mean_model_state_dict",
+  "n_checkpoints": 2,
+  "source_epochs": [
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "path": "/home/bchen103/cnn-mamba/models/full/human_mouse_chicken_refseq_splicehuman_seed42_chr1held/epoch_003.pt",
+      "sha256": "5547509ae7587557cc217361852ea7c840ae74b7c3bff2811cc96f7465e21e7d"
+    },
+    {
+      "path": "/home/bchen103/cnn-mamba/models/full/human_mouse_chicken_refseq_splicehuman_seed42_chr1held/epoch_005.pt",
+      "sha256": "611126ddcde2e300d1363ee988e520bbc5c89d133a577c32738d167faef90639"
+    }
+  ],
+  "resumable_training_checkpoint": false,
+  "output_sha256": "2434195af8fbfa025be5fff194bff206a0435b78f1897a819794f620ee9416d3"
+}
