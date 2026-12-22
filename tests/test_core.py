@@ -1,6 +1,8 @@
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 import numpy as np
 import torch
@@ -23,7 +25,8 @@ from cnn_mamba.prepare_droso import (
 )
 from cnn_mamba.score_chromosome import SiteScoreWriter, encode, keep_bounds, masks
 from cnn_mamba.train import (
-    ap_or_loss_stop_decision, restore_lr_scheduler, PUDataset, accumulation_groups, boundary_weighted_cds_loss,
+    ap_or_loss_stop_decision, restore_lr_scheduler, PUDataset, training_batches,
+    accumulation_groups, boundary_weighted_cds_loss, CountedWindows, loss_counts,
     candidate_count, candidate_loss,
     cosine_learning_rate, masked_phase_loss, group_balanced_joint_frame_loss,
     shared_backbone_gradient_norm,
@@ -359,6 +362,52 @@ class CoreTests(unittest.TestCase):
                     )
                 for _, scales in accumulation_groups(batches, 1, counts):
                     self.assertEqual(scales["x"], 1.0)
+
+    def test_training_batches_skip_counts_without_accumulation(self):
+        unit = {"splice": 1.0, "start_stop": 1.0, "coding": 1.0, "noncoding": 1.0}
+        with patch("cnn_mamba.train.loss_counts", side_effect=AssertionError):
+            self.assertEqual(list(training_batches([1, 3], 1)), [(1, unit), (3, unit)])
+
+    def test_window_counts_follow_shuffled_indices_across_workers(self):
+        rng = torch.Generator().manual_seed(42)
+        def sample(n):
+            return torch.randint(n, (7, 101), generator=rng)
+
+        data = torch.utils.data.TensorDataset(
+            sample(4), sample(3), sample(3), *[sample(2) for _ in range(11)],
+            torch.rand(7, 101, generator=rng), sample(2), sample(2),
+        )
+        for joint, workers in [(0.0, 0), (0.1, 2)]:
+            args = SimpleNamespace(
+                mode="ignore", splice_unsupervised_prefixes=[], workers=workers,
+                candidate_propensity_root="weights", candidate_negative_weight=0.3,
+                candidate_propensity_negative_weight=0.15, use_start_stop_weights=True,
+                joint_frame_aux_weight=joint,
+            )
+            cached = CountedWindows(data, args)
+            self.assertEqual(cached.counts.dtype, torch.float32)
+            self.assertEqual(cached.counts.shape, (7, 4 if joint else 2))
+            loader = torch.utils.data.DataLoader(
+                cached, batch_size=3, num_workers=workers, timeout=30 if workers else 0,
+            )
+            list(loader)
+            self.assertTrue(torch.isfinite(cached.counts).all())
+            # A resumed run creates a fresh dataset, independent of the old cache.
+            restarted = CountedWindows(data, args)
+            self.assertTrue(torch.isnan(restarted.counts).all())
+            torch.testing.assert_close(restarted[3][1], cached.counts[3])
+            order = [5, 1, 0, 3, 6, 2, 4]
+            batches = torch.utils.data.DataLoader(data, batch_size=3, sampler=order)
+            expected = list(accumulation_groups(batches, 2, lambda b: loss_counts(b, args)))
+            shuffled = torch.utils.data.DataLoader(cached, batch_size=3, sampler=order)
+            with patch("cnn_mamba.train.loss_counts", side_effect=AssertionError):
+                actual = list(training_batches(shuffled, 2))
+            self.assertEqual(len(actual), 3)
+            for (batch, scales), (reference, target) in zip(actual, expected):
+                torch.testing.assert_close(batch, reference)
+                self.assertEqual(scales.keys(), target.keys())
+                for key in target:
+                    self.assertAlmostEqual(scales[key], target[key], places=6)
 
     def test_model_shapes_without_mamba_layers(self):
         model = SpliceMamba(d_model=16, d_state=8, n_layers=0, dropout=0.0,

@@ -516,6 +516,87 @@ def accumulation_groups(loader, grad_accum, count_fn):
             }
 
 
+def loss_counts(batch, args):
+    use_ignore = args.mode == "ignore"
+    use_propensity = args.candidate_propensity_root is not None
+    # Same splice-ignore condition as the splice candidate_loss call below:
+    # --splice-unsupervised-prefixes windows are fully splice-ignored.
+    splice_ignored = use_ignore or bool(args.splice_unsupervised_prefixes)
+    counts = {
+        "splice": candidate_count(
+            batch[1], batch[0], "splice",
+            batch[3] if splice_ignored else None,
+            args.candidate_negative_weight,
+            batch[-2] if use_propensity else None,
+            args.candidate_propensity_negative_weight,
+        ),
+        "start_stop": candidate_count(
+            batch[2], batch[0], "start_stop",
+            batch[4] if use_ignore else None,
+            args.candidate_negative_weight,
+            batch[-1] if use_propensity else None,
+            args.candidate_propensity_negative_weight,
+            batch[-3 if use_propensity else -1]
+            if args.use_start_stop_weights else None,
+        ),
+    }
+    if args.joint_frame_aux_weight > 0:
+        cds, valid = batch[11].bool(), batch[13].bool()
+        counts["coding"] = (cds & batch[8].bool() & valid).sum().item()
+        counts["noncoding"] = (~cds & valid).sum().item()
+    return counts
+
+
+COUNT_NAMES = ("splice", "start_stop", "coding", "noncoding")
+
+
+class CountedWindows(Dataset):
+    """Cache loss denominators on first access, keyed by stable dataset index.
+
+    Each run (including resume) starts empty. The cache assumes deterministic
+    labels, masks and weights for the lifetime of the training dataset.
+    """
+
+    def __init__(self, dataset, args):
+        self.dataset = dataset
+        self.args = args
+        width = 4 if args.joint_frame_aux_weight > 0 else 2
+        self.counts = torch.empty((len(dataset), width), dtype=torch.float32)
+        if args.workers:
+            self.counts.share_memory_()
+        self.counts.fill_(float("nan"))
+
+    def __len__(self):
+        return len(self.dataset)
+
+    def __getitem__(self, index):
+        sample = self.dataset[index]
+        row = self.counts[index]
+        # Training samplers visit each index at most once per epoch. Workers
+        # can change between epochs, so they share the same CPU storage.
+        if math.isnan(row[0].item()):
+            counts = loss_counts(sample, self.args)
+            values = [counts[key] for key in COUNT_NAMES[:len(row)]]
+            row.copy_(torch.tensor(values, dtype=row.dtype))
+        return sample, row
+
+
+def batch_totals(item):
+    _, rows = item
+    return dict(zip(COUNT_NAMES, rows.sum(dim=0, dtype=torch.float64).tolist()))
+
+
+def training_batches(loader, grad_accum):
+    if grad_accum == 1:
+        # A single batch already has the group mean loss, even with masked labels.
+        for batch in loader:
+            yield batch, dict.fromkeys(COUNT_NAMES, 1.0)
+        return
+
+    for (batch, _), scales in accumulation_groups(loader, grad_accum, batch_totals):
+        yield batch, scales
+
+
 def masked_phase_loss(logits, labels, mask):
     mask = mask.bool()
     if not mask.any():
@@ -1228,22 +1309,16 @@ def main():
             f"quality order {args.quality_order}: "
             f"hq={window_quality.count('hq'):,} lq={window_quality.count('lq'):,} windows per epoch"
         )
-        train_loader = DataLoader(
-            train_data, batch_size=args.batch_size, sampler=train_sampler,
-            drop_last=True, **loader_kwargs
-        )
     elif args.isoform_sampling:
         train_sampler = IsoformGroupSampler(train_data.files, generator)
-        train_loader = DataLoader(
-            train_data, batch_size=args.batch_size, sampler=train_sampler,
-            drop_last=True, **loader_kwargs
-        )
     else:
         train_sampler = None
-        train_loader = DataLoader(
-            train_data, batch_size=args.batch_size, shuffle=True, generator=generator,
-            drop_last=True, **loader_kwargs
-        )
+    train_loader = DataLoader(
+        CountedWindows(train_data, args) if args.grad_accum > 1 else train_data,
+        batch_size=args.batch_size, sampler=train_sampler, shuffle=train_sampler is None,
+        generator=generator if train_sampler is None else None,
+        drop_last=True, **loader_kwargs,
+    )
     val_loader = None if val_data is None else DataLoader(
         val_data, batch_size=args.batch_size * 2, shuffle=False, **loader_kwargs
     )
@@ -1649,36 +1724,6 @@ def main():
                 }
         return norms
 
-    def batch_counts(batch):
-        use_ignore = args.mode == "ignore"
-        use_propensity = args.candidate_propensity_root is not None
-        # Same splice-ignore condition as the splice candidate_loss call below:
-        # --splice-unsupervised-prefixes windows are fully splice-ignored.
-        splice_ignored = use_ignore or bool(args.splice_unsupervised_prefixes)
-        counts = {
-            "splice": candidate_count(
-                batch[1], batch[0], "splice",
-                batch[3] if splice_ignored else None,
-                args.candidate_negative_weight,
-                batch[-2] if use_propensity else None,
-                args.candidate_propensity_negative_weight,
-            ),
-            "start_stop": candidate_count(
-                batch[2], batch[0], "start_stop",
-                batch[4] if use_ignore else None,
-                args.candidate_negative_weight,
-                batch[-1] if use_propensity else None,
-                args.candidate_propensity_negative_weight,
-                batch[-3 if use_propensity else -1]
-                if args.use_start_stop_weights else None,
-            ),
-        }
-        if args.joint_frame_aux_weight > 0:
-            cds, valid = batch[11].bool(), batch[13].bool()
-            counts["coding"] = (cds & batch[8].bool() & valid).sum().item()
-            counts["noncoding"] = (~cds & valid).sum().item()
-        return counts
-
     run_start = time.time()
     early_stopped = (
         args.early_stopping_patience > 0
@@ -1714,8 +1759,8 @@ def main():
         accumulated = 0
         epoch_gradient_norms = None
         epoch_start = time.time()
-        for batch_index, (batch, scales) in enumerate(accumulation_groups(
-            train_loader, args.grad_accum, batch_counts
+        for batch_index, (batch, scales) in enumerate(training_batches(
+            train_loader, args.grad_accum
         ), 1):
             sequence, splice_labels, ss_labels, splice_ignore, ss_ignore = (
                 tensor.to(device, non_blocking=True) for tensor in batch[:5]
