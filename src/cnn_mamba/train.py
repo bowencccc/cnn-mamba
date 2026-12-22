@@ -516,6 +516,16 @@ def accumulation_groups(loader, grad_accum, count_fn):
             }
 
 
+def training_batches(loader, grad_accum, count_fn):
+    if grad_accum != 1:
+        yield from accumulation_groups(loader, grad_accum, count_fn)
+        return
+
+    # A single batch already has the group mean loss, even with masked labels.
+    for batch in loader:
+        yield batch, {"splice": 1.0, "start_stop": 1.0, "coding": 1.0, "noncoding": 1.0}
+
+
 def masked_phase_loss(logits, labels, mask):
     mask = mask.bool()
     if not mask.any():
@@ -1714,7 +1724,7 @@ def main():
         accumulated = 0
         epoch_gradient_norms = None
         epoch_start = time.time()
-        for batch_index, (batch, scales) in enumerate(accumulation_groups(
+        for batch_index, (batch, scales) in enumerate(training_batches(
             train_loader, args.grad_accum, batch_counts
         ), 1):
             sequence, splice_labels, ss_labels, splice_ignore, ss_ignore = (

@@ -23,7 +23,8 @@ from cnn_mamba.prepare_droso import (
 )
 from cnn_mamba.score_chromosome import SiteScoreWriter, encode, keep_bounds, masks
 from cnn_mamba.train import (
-    ap_or_loss_stop_decision, restore_lr_scheduler, PUDataset, accumulation_groups, boundary_weighted_cds_loss,
+    ap_or_loss_stop_decision, restore_lr_scheduler, PUDataset, training_batches,
+    accumulation_groups, boundary_weighted_cds_loss,
     candidate_count, candidate_loss,
     cosine_learning_rate, masked_phase_loss, group_balanced_joint_frame_loss,
     shared_backbone_gradient_norm,
@@ -359,6 +360,21 @@ class CoreTests(unittest.TestCase):
                     )
                 for _, scales in accumulation_groups(batches, 1, counts):
                     self.assertEqual(scales["x"], 1.0)
+
+    def test_training_batches_skip_counts_only_without_accumulation(self):
+        def unexpected_count(batch):
+            self.fail("single batches need no normalization counts")
+
+        batches = [1, 3, 2]
+        unit = {"splice": 1.0, "start_stop": 1.0, "coding": 1.0, "noncoding": 1.0}
+        self.assertEqual(
+            list(training_batches(iter(batches), 1, unexpected_count)),
+            [(batch, unit) for batch in batches],
+        )
+        self.assertEqual(
+            list(training_batches(iter(batches), 2, lambda n: {"splice": n})),
+            [(1, {"splice": 0.5}), (3, {"splice": 1.5}), (2, {"splice": 1.0})],
+        )
 
     def test_model_shapes_without_mamba_layers(self):
         model = SpliceMamba(d_model=16, d_state=8, n_layers=0, dropout=0.0,
