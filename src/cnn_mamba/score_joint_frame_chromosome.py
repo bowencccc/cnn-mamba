@@ -13,7 +13,8 @@ import pysam
 import torch
 
 from .model import model_from_checkpoint
-from .score_chromosome import SiteScoreWriter, encode, keep_bounds, site_metadata
+from .score_chromosome import SiteScoreWriter, encode, keep_bounds, site_metadata, site_probabilities
+from .scoring_precision import add_precision_argument, check_complete_precision, forward_precision
 
 
 def main():
@@ -42,6 +43,7 @@ def main():
         "--vector-calibration-json", type=Path, default=None,
         help="JSON containing classwise vector_scale and vector_bias",
     )
+    add_precision_argument(parser)
     args = parser.parse_args()
 
     class_order = ["non_CDS", "frame_0", "frame_1", "frame_2"]
@@ -76,11 +78,12 @@ def main():
     ):
         parser.error("--sites-output-dir must differ from --output-dir")
     sentinel = args.output_dir / ".complete.json"
+    joint_done = check_complete_precision(args.output_dir, args.precision)
     sites_done = (
         args.sites_output_dir is None
-        or (args.sites_output_dir / ".complete.json").is_file()
+        or check_complete_precision(args.sites_output_dir, args.precision)
     )
-    if sentinel.is_file() and sites_done:
+    if joint_done and sites_done:
         print(f"already complete: {args.output_dir}", flush=True)
         return
     if not torch.cuda.is_available():
@@ -145,7 +148,8 @@ def main():
                 ).upper()
                 encoded.append(encode(text + "N" * (window - len(text))))
             sequence = torch.from_numpy(np.stack(encoded)).long().to(device)
-            outputs = model(sequence, return_joint_frame=True)
+            with forward_precision(args.precision):
+                outputs = model(sequence, return_joint_frame=True)
             raw_logits = outputs[2].float()
             if vector_scale_tensor is not None:
                 calibrated_logits = (
@@ -156,8 +160,8 @@ def main():
             values = calibrated_logits.softmax(-1).cpu().numpy()
             raw_values = raw_logits.cpu().numpy() if saved_logits is not None else None
             if sites is not None:
-                splice = outputs[0].softmax(-1).float().cpu().numpy()
-                start_stop = outputs[1].softmax(-1).float().cpu().numpy()
+                splice = site_probabilities(outputs[0])
+                start_stop = site_probabilities(outputs[1])
 
             for local_index, start in enumerate(batch_starts):
                 window_index = batch_start + local_index
@@ -195,7 +199,7 @@ def main():
     if sites is not None:
         sites.finish(site_metadata(
             checkpoint, args.checkpoint, args.fasta, args.display_chrom,
-            args.chrom, chrom_len, window, stride, started,
+            args.chrom, chrom_len, window, stride, started, precision=args.precision,
         ))
         print(f"complete: {args.sites_output_dir}", flush=True)
     if expected_position != chrom_len:
@@ -205,6 +209,7 @@ def main():
     if saved_logits is not None:
         saved_logits.flush()
     metadata = {
+        "precision": args.precision,
         "schema": "joint_frame_probabilities_v1",
         "checkpoint": str(args.checkpoint.resolve()),
         "checkpoint_epoch": int(checkpoint["epoch"]),

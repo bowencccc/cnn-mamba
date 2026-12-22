@@ -16,6 +16,12 @@ import pysam
 import torch
 
 from .model import model_from_checkpoint
+from .scoring_precision import add_precision_argument, check_complete_precision, forward_precision
+
+
+def site_probabilities(logits: torch.Tensor) -> np.ndarray:
+    return logits.float().softmax(-1).cpu().numpy()
+
 
 ENCODE = np.full(256, 4, dtype=np.uint8)
 for _base, _value in (("A", 0), ("C", 1), ("G", 2), ("T", 3)):
@@ -135,8 +141,10 @@ class SiteScoreWriter:
 
 
 def site_metadata(checkpoint, checkpoint_path: Path, fasta_path: Path, display_chrom: str,
-                  chrom: str, chrom_len: int, window: int, stride: int, started: float, save_log_probs=False) -> dict:
+                  chrom: str, chrom_len: int, window: int, stride: int, started: float,
+                  *, precision: str, save_log_probs=False) -> dict:
     return {
+        "precision": precision,
         "schema": "droso_chrx_all_candidate_scores_v1", "checkpoint": str(checkpoint_path.resolve()),
         "checkpoint_step": checkpoint["optimizer_step"],
         "checkpoint_epoch": (
@@ -166,8 +174,9 @@ def main() -> None:
         help="Also write <task>_log_probs.npy: float32 [candidates, 3] log-softmax of the "
              "task head (logits up to a per-position constant), for logit averaging",
     )
+    add_precision_argument(parser)
     args = parser.parse_args()
-    if (args.output_dir / ".complete.json").is_file():
+    if check_complete_precision(args.output_dir, args.precision):
         print(f"already complete: {args.output_dir}", flush=True)
         return
     if not torch.cuda.is_available():
@@ -192,8 +201,10 @@ def main() -> None:
         encoded = np.stack(encoded)
         tensor = torch.from_numpy(encoded).long().to(device)
         with torch.inference_mode():
-            splice_logits, start_stop_logits = model(tensor)
-            splice, start_stop = splice_logits.softmax(-1).float().cpu().numpy(), start_stop_logits.softmax(-1).float().cpu().numpy()
+            with forward_precision(args.precision):
+                splice_logits, start_stop_logits = model(tensor)
+            splice = site_probabilities(splice_logits)
+            start_stop = site_probabilities(start_stop_logits)
             if args.save_log_probs:
                 splice_log = splice_logits.float().log_softmax(-1).cpu().numpy()
                 start_stop_log = start_stop_logits.float().log_softmax(-1).cpu().numpy()
@@ -208,7 +219,7 @@ def main() -> None:
     fasta.close()
     writer.finish(site_metadata(
         checkpoint, args.checkpoint, args.fasta, args.display_chrom, args.chrom,
-        chrom_len, window, stride, started, args.save_log_probs,
+        chrom_len, window, stride, started, precision=args.precision, save_log_probs=args.save_log_probs,
     ))
     print(f"complete: {args.output_dir}", flush=True)
 
