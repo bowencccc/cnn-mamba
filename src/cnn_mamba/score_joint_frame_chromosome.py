@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import argparse
 import json
 from pathlib import Path
 import time
@@ -12,19 +11,14 @@ import numpy as np
 import pysam
 import torch
 
-from .model import model_from_checkpoint
-from .score_chromosome import SiteScoreWriter, encode, keep_bounds, site_metadata, site_probabilities
-from .scoring_precision import add_precision_argument, check_complete_precision, forward_precision
+from .score_chromosome import (
+    SiteScoreWriter, check_complete_precision, load_scorer,
+    score_windows, scoring_parser, site_metadata,
+)
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--checkpoint", type=Path, required=True)
-    parser.add_argument("--fasta", type=Path, required=True)
-    parser.add_argument("--chrom", required=True)
-    parser.add_argument("--display-chrom", default="chrX")
-    parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--batch-size", type=int, default=8)
+    parser = scoring_parser(batch_size=8)
     parser.add_argument(
         "--save-logits", action="store_true",
         help="Save owned, uncalibrated four-state logits for future calibration",
@@ -43,7 +37,6 @@ def main():
         "--vector-calibration-json", type=Path, default=None,
         help="JSON containing classwise vector_scale and vector_bias",
     )
-    add_precision_argument(parser)
     args = parser.parse_args()
 
     class_order = ["non_CDS", "frame_0", "frame_1", "frame_2"]
@@ -86,26 +79,10 @@ def main():
     if joint_done and sites_done:
         print(f"already complete: {args.output_dir}", flush=True)
         return
-    if not torch.cuda.is_available():
-        raise RuntimeError("CUDA GPU is required")
-
-    checkpoint = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
-    config = checkpoint["config"]
-    has_joint_head = (
-        float(config.get("joint_frame_aux_weight", 0.0)) > 0
-        or any(
-            name.startswith("joint_frame_head.")
-            for name in checkpoint["model_state_dict"]
-        )
-    )
-    if not has_joint_head:
-        raise RuntimeError("checkpoint does not contain a four-state joint-frame head")
-
-    window, stride = int(config["window_size"]), int(config["stride"])
+    checkpoint, model, device, window, stride = load_scorer(args.checkpoint, require_joint=True)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     fasta = pysam.FastaFile(str(args.fasta))
     chrom_len = fasta.get_reference_length(args.chrom)
-    starts = list(range(0, chrom_len, stride))
     probabilities = np.lib.format.open_memmap(
         args.output_dir / "joint_frame_probabilities.npy", mode="w+",
         dtype=np.float32, shape=(chrom_len, 4),
@@ -126,8 +103,6 @@ def main():
         else SiteScoreWriter(args.sites_output_dir, fasta, args.chrom, chrom_len)
     )
 
-    device = torch.device("cuda")
-    model = model_from_checkpoint(checkpoint, device).eval()
     vector_scale_tensor = (
         None if vector_scale is None
         else torch.tensor(vector_scale, dtype=torch.float32, device=device)
@@ -136,65 +111,26 @@ def main():
         None if vector_bias is None
         else torch.tensor(vector_bias, dtype=torch.float32, device=device)
     )
-    expected_position = 0
+
+    def write_joint(logits, owned):
+        raw = logits.float()
+        if vector_scale_tensor is not None:
+            calibrated = raw * vector_scale_tensor + vector_bias_tensor
+        else:
+            calibrated = raw / temperature
+        values = calibrated.softmax(-1).cpu().numpy()
+        raw_values = raw.cpu().numpy() if saved_logits is not None else None
+        for i, start, left, right in owned:
+            destination = slice(start + left, start + right)
+            local = values[i, left:right]
+            probabilities[destination] = local
+            argmax[destination] = local.argmax(1)
+            if saved_logits is not None:
+                saved_logits[destination] = raw_values[i, left:right]
+
     started = time.time()
-    with torch.inference_mode():
-        for batch_start in range(0, len(starts), args.batch_size):
-            batch_starts = starts[batch_start:batch_start + args.batch_size]
-            encoded = []
-            for start in batch_starts:
-                text = fasta.fetch(
-                    args.chrom, start, min(chrom_len, start + window)
-                ).upper()
-                encoded.append(encode(text + "N" * (window - len(text))))
-            sequence = torch.from_numpy(np.stack(encoded)).long().to(device)
-            with forward_precision(args.precision):
-                outputs = model(sequence, return_joint_frame=True)
-            raw_logits = outputs[2].float()
-            if vector_scale_tensor is not None:
-                calibrated_logits = (
-                    raw_logits * vector_scale_tensor + vector_bias_tensor
-                )
-            else:
-                calibrated_logits = raw_logits / temperature
-            values = calibrated_logits.softmax(-1).cpu().numpy()
-            raw_values = raw_logits.cpu().numpy() if saved_logits is not None else None
-            if sites is not None:
-                splice = site_probabilities(outputs[0])
-                start_stop = site_probabilities(outputs[1])
-
-            for local_index, start in enumerate(batch_starts):
-                window_index = batch_start + local_index
-                left, right = keep_bounds(
-                    window_index, len(starts), window, stride
-                )
-                valid_right = min(right, chrom_len - start)
-                if valid_right <= left:
-                    continue
-                destination_start = start + left
-                destination_end = start + valid_right
-                if destination_start != expected_position:
-                    raise RuntimeError(
-                        f"non-contiguous ownership: expected {expected_position}, "
-                        f"got {destination_start}"
-                    )
-                if sites is not None:
-                    sites.add(
-                        start, encoded[local_index], splice[local_index],
-                        start_stop[local_index], left, right,
-                    )
-                local = values[local_index, left:valid_right]
-                probabilities[destination_start:destination_end] = local
-                argmax[destination_start:destination_end] = local.argmax(1)
-                if saved_logits is not None:
-                    saved_logits[destination_start:destination_end] = raw_values[
-                        local_index, left:valid_right
-                    ]
-                expected_position = destination_end
-            done = min(batch_start + args.batch_size, len(starts))
-            if done % 500 < args.batch_size or done == len(starts):
-                print(f"processed={done:,}/{len(starts):,}", flush=True)
-
+    score_windows(model, fasta, args.chrom, chrom_len, window, stride, args.batch_size,
+                  device, args.precision, sites=sites, write_joint=write_joint)
     fasta.close()
     if sites is not None:
         sites.finish(site_metadata(
@@ -202,8 +138,6 @@ def main():
             args.chrom, chrom_len, window, stride, started, precision=args.precision,
         ))
         print(f"complete: {args.sites_output_dir}", flush=True)
-    if expected_position != chrom_len:
-        raise RuntimeError(f"incomplete coverage: {expected_position}/{chrom_len}")
     probabilities.flush()
     argmax.flush()
     if saved_logits is not None:
