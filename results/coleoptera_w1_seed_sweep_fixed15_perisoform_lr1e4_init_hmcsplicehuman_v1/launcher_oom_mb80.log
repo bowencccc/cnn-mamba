@@ -1,0 +1,97 @@
++ set -euo pipefail
++++ dirname scripts/run_coleoptera_w1_seed_sweep.sh
+++ cd scripts/..
+++ pwd
++ repo_dir=/home/bchen103/cnn-mamba
++ python_bin=/home/bchen103/miniforge3/envs/cnn_mamba_k7/bin/python
++ uniann_root=/home/bchen103/UniAnn-latest
++ uniann_branch=08eaf1595faf469069b9fd28a42973b84ce1e27e
++ seeds='42 43 44 45 46'
++ config=/home/bchen103/cnn-mamba/configs/droso_coleoptera_w1_seeds_fixed15_perisoform_lr1e4.json
++ source_gff=/home/bchen103/cnn-mamba/data/raw/GCF_000001215.4_Release_6_plus_ISO1_MT_genomic.fna.pseudo_label.coleoptera.gff.gz
++ processed_root=/home/bchen103/cnn-mamba/data/processed/coleoptera_eviann_w1_perisoform_v1
++ data_root=/home/bchen103/cnn-mamba/data/processed/coleoptera_eviann_w1_perisoform_v1/w1
++ chrx_eviann=/home/bchen103/cnn-mamba/data/processed/coleoptera_eviann_v1/chrX_plus_EviAnn_CDS.gff
++ fasta=/home/bchen103/cnn-mamba/data/raw/dmel_genome.fa
++ chrx_fasta=/home/bchen103/cnn-mamba/data/raw/dmel_chrX.fa
++ reference=/home/bchen103/cnn-mamba/data/raw/dmel_chrX_plus_CDS_reference.gtf
++ sweep=coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1
++ eval_checkpoints='last best'
++ cell=w1
++ batch_size=64
++ export PYTHONPATH=/home/bchen103/cnn-mamba/src
++ PYTHONPATH=/home/bchen103/cnn-mamba/src
++ cd /home/bchen103/cnn-mamba
++ mkdir -p results/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1
++ pgrep -f 'run_cell.py.*--experiment-tag coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/'
+++ awk '$1 == "NC_004354.4" {print $2}' /home/bchen103/cnn-mamba/data/raw/dmel_genome.fa.fai
++ chrom_len=23542271
++ [[ -n 23542271 ]]
++ [[ ! -f /home/bchen103/cnn-mamba/data/processed/coleoptera_eviann_w1_perisoform_v1/.complete.json ]]
++ [[ ! -s /home/bchen103/cnn-mamba/data/processed/coleoptera_eviann_v1/chrX_plus_EviAnn_CDS.gff ]]
++ for seed in $seeds
++ tag=coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed42
++ run_dir=runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed42/chrxtrain/w1
++ [[ ! -s runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed42/chrxtrain/w1/results.json ]]
++ log 'seed 42: training'
+++ date -Is
++ echo '[2026-12-11T10:19:16-05:00] seed 42: training'
+[2026-12-11T10:19:16-05:00] seed 42: training
++ /home/bchen103/miniforge3/envs/cnn_mamba_k7/bin/python scripts/run_cell.py --config /home/bchen103/cnn-mamba/configs/droso_coleoptera_w1_seeds_fixed15_perisoform_lr1e4.json --experiment-tag coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed42 --cell w1 --regime chrxtrain --seed 42 --stages train --workers 4 --data-root /home/bchen103/cnn-mamba/data/processed/coleoptera_eviann_w1_perisoform_v1/w1 --frame-dilation 3 --joint-frame-aux-weight 0.1 --joint-noncoding-weight 0.1 --candidate-negative-weight 1.0 --init-checkpoint /home/bchen103/cnn-mamba/runs/human/human_mouse_chicken_refseq_perisoform_splicehuman_screen_v1/seed42/chr1held/best_model.pt
++ /home/bchen103/miniforge3/envs/cnn_mamba_k7/bin/python -m cnn_mamba.train --data-root /home/bchen103/cnn-mamba/data/processed/coleoptera_eviann_w1_perisoform_v1/w1 --mode baseline --architecture cnn_mamba --cnn-kernel-size 7 --epochs 15 --batch-size 80 --grad-accum 1 --window-size 1000 --stride 500 --workers 4 --seed 42 --output-dir /home/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed42/chrxtrain/w1 --reference-name FlyBase --test-name chrX --frame-dilation 3 --phase-aux-weight 0.0 --cds-aux-weight 0.0 --cds-boundary-radius 0 --cds-far-loss-weight 0.1 --joint-frame-aux-weight 0.1 --joint-noncoding-weight 0.1 --candidate-negative-weight 1.0 --backbone-lr-multiplier 1.0 --freeze-pretrained-layers 0 --freeze-pretrained-epochs 0 --lr 0.0001 --scheduler-epochs 15 --include-test-in-train --amp --amp-dtype bf16 --dropout 0.0 --init-checkpoint /home/bchen103/cnn-mamba/runs/human/human_mouse_chicken_refseq_perisoform_splicehuman_screen_v1/seed42/chr1held/best_model.pt
+mode=baseline device=NVIDIA RTX A4500 train=139,195 isoform_sampling=False training_labels=eviann train_per_epoch=139,195 val=33,287 test=0 epochs=15 scheduler_epochs=15 scheduler_steps=26085 lr=0.0001 warmup_steps=200 start_epoch=1 early_stopping_patience=0 early_stopping_min_delta=0 candidate_negative_weight=1 candidate_propensity_root=None candidate_propensity_negative_weight=1 use_start_stop_weights=False frame_dilation=3 phase_aux_weight=0 cds_aux_weight=0 cds_boundary_radius=0 cds_far_loss_weight=0.1 joint_frame_aux_weight=0.1 joint_noncoding_weight=0.1 backbone_lr_multiplier=1 freeze_pretrained_layers=0 freeze_pretrained_epochs=0 frozen_parameter_count=0 record_gradient_norms=False shared_backbone_parameters=4,404,416 gradient_probe=None
+initialized model_state_dict_only from /zfs/bchen103/cnn-mamba/runs/human/human_mouse_chicken_refseq_perisoform_splicehuman_screen_v1/seed42/chr1held/best_model.pt epoch=3; optimizer/scheduler/history start fresh
+Traceback (most recent call last):
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/bchen103/cnn-mamba/src/cnn_mamba/train.py", line 1767, in <module>
+    main()
+  File "/home/bchen103/cnn-mamba/src/cnn_mamba/train.py", line 1464, in main
+    outputs = model(
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/bchen103/cnn-mamba/src/cnn_mamba/model.py", line 152, in forward
+    x = self.encode(sequence)
+  File "/home/bchen103/cnn-mamba/src/cnn_mamba/model.py", line 145, in encode
+    x = layer(x)
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/bchen103/cnn-mamba/src/cnn_mamba/model.py", line 48, in forward
+    return x + self.mamba_drop(self.mamba(self.mamba_norm(x)))
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/bchen103/cnn-mamba/src/cnn_mamba/model.py", line 17, in forward
+    return self.fw(x) + self.bw(x.flip(1)).flip(1)
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/site-packages/mamba_ssm/modules/mamba3.py", line 221, in forward
+    y = mamba3_siso_combined(
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/site-packages/mamba_ssm/ops/triton/mamba3/mamba3_siso_combined.py", line 401, in mamba3_siso_combined
+    return _Mamba3Function.apply(
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/site-packages/torch/autograd/function.py", line 575, in apply
+    return super().apply(*args, **kwargs)  # type: ignore[misc]
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/site-packages/mamba_ssm/ops/triton/mamba3/mamba3_siso_combined.py", line 104, in forward
+    Out, Out_v, SSM_States, DA_CS, DA_CS_SUM, Q_rot, K_scaled, QK_dot, Scale, Gamma, Final_States = mamba3_siso_fwd(
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/site-packages/mamba_ssm/ops/triton/mamba3/mamba3_siso_fwd.py", line 588, in mamba3_siso_fwd
+    Out_v = torch.empty((batch, seqlen, nheads, headdim_v), device=device, dtype=V.dtype)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 60.00 MiB. GPU 0 has a total capacity of 19.57 GiB of which 33.81 MiB is free. Process 2668906 has 5.54 MiB memory in use. Process 2976536 has 11.83 GiB memory in use. Including non-PyTorch memory, this process has 7.65 GiB memory in use. Of the allocated memory 7.16 GiB is allocated by PyTorch, and 134.52 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Traceback (most recent call last):
+  File "/home/bchen103/cnn-mamba/scripts/run_cell.py", line 218, in <module>
+    main()
+  File "/home/bchen103/cnn-mamba/scripts/run_cell.py", line 185, in main
+    call(command)
+  File "/home/bchen103/cnn-mamba/scripts/run_cell.py", line 14, in call
+    subprocess.run([str(x) for x in command], check=True)
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/bchen103/miniforge3/envs/cnn_mamba_k7/bin/python', '-m', 'cnn_mamba.train', '--data-root', '/home/bchen103/cnn-mamba/data/processed/coleoptera_eviann_w1_perisoform_v1/w1', '--mode', 'baseline', '--architecture', 'cnn_mamba', '--cnn-kernel-size', '7', '--epochs', '15', '--batch-size', '80', '--grad-accum', '1', '--window-size', '1000', '--stride', '500', '--workers', '4', '--seed', '42', '--output-dir', '/home/bchen103/cnn-mamba/runs/coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed42/chrxtrain/w1', '--reference-name', 'FlyBase', '--test-name', 'chrX', '--frame-dilation', '3', '--phase-aux-weight', '0.0', '--cds-aux-weight', '0.0', '--cds-boundary-radius', '0', '--cds-far-loss-weight', '0.1', '--joint-frame-aux-weight', '0.1', '--joint-noncoding-weight', '0.1', '--candidate-negative-weight', '1.0', '--backbone-lr-multiplier', '1.0', '--freeze-pretrained-layers', '0', '--freeze-pretrained-epochs', '0', '--lr', '0.0001', '--scheduler-epochs', '15', '--include-test-in-train', '--amp', '--amp-dtype', 'bf16', '--dropout', '0.0', '--init-checkpoint', '/home/bchen103/cnn-mamba/runs/human/human_mouse_chicken_refseq_perisoform_splicehuman_screen_v1/seed42/chr1held/best_model.pt']' returned non-zero exit status 1.

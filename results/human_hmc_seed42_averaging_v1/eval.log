@@ -1,0 +1,17 @@
+[2026-12-12T23:55:34-05:00] UniAnn: /home/bchen103/UniAnn-latest @ 08eaf15 (fixed usage)
+[2026-12-12T23:55:34-05:00] ap2_epochs_03_05: vector scaling (val split of human_refseq_w10_split42)
+[2026-12-13T00:43:52-05:00] ap2_epochs_03_05: chr1 site scores
+[2026-12-13T01:27:53-05:00] ap2_epochs_03_05: chr1 joint-frame scores
+[2026-12-13T02:51:12-05:00] ap2_epochs_03_05: UniAnn (background)
+[2026-12-13T02:51:12-05:00] ap3_epochs_02_03_05: vector scaling (val split of human_refseq_w10_split42)
+[2026-12-13T03:34:15-05:00] ap3_epochs_02_03_05: chr1 site scores
+[2026-12-13T04:10:46-05:00] ap3_epochs_02_03_05: chr1 joint-frame scores
+[2026-12-13T04:12:58-05:00] ap2_epochs_03_05: UniAnn done
+[2026-12-13T05:29:10-05:00] ap3_epochs_02_03_05: UniAnn (background)
+[2026-12-13T05:29:10-05:00] ap4_epochs_02_03_05_06: vector scaling (val split of human_refseq_w10_split42)
+[2026-12-13T06:19:30-05:00] ap4_epochs_02_03_05_06: chr1 site scores
+[2026-12-13T06:49:45-05:00] ap3_epochs_02_03_05: UniAnn done
+[2026-12-13T07:01:56-05:00] ap4_epochs_02_03_05_06: chr1 joint-frame scores
+[2026-12-13T08:24:18-05:00] ap4_epochs_02_03_05_06: UniAnn (background)
+[2026-12-13T09:43:54-05:00] ap4_epochs_02_03_05_06: UniAnn done
+[2026-12-13T09:43:54-05:00] human Rodentia UniAnn evaluation complete (status=0)

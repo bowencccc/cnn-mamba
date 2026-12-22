@@ -1,0 +1,76 @@
+[2026-12-14T12:11:36-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed42/ap2: vector scaling (3L validation windows)
+[2026-12-14T12:15:44-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed42/ap2 chrX: site scores
+[2026-12-14T12:22:06-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed42/ap2 chrX: joint-frame scores
+[2026-12-14T12:31:49-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed42/ap2 chrX: UniAnn (background)
+[2026-12-14T12:31:49-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed42/ap3: vector scaling (3L validation windows)
+[2026-12-14T12:36:41-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed42/ap3 chrX: site scores
+[2026-12-14T12:39:37-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed42/ap2 chrX: UniAnn done
+[2026-12-14T12:42:45-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed42/ap3 chrX: joint-frame scores
+[2026-12-14T12:51:41-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed42/ap3 chrX: UniAnn (background)
+[2026-12-14T12:51:41-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed42/ap4: vector scaling (3L validation windows)
+[2026-12-14T12:56:44-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed42/ap4 chrX: site scores
+[2026-12-14T12:59:22-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed42/ap3 chrX: UniAnn done
+[2026-12-14T13:03:19-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed42/ap4 chrX: joint-frame scores
+[2026-12-14T13:13:09-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed42/ap4 chrX: UniAnn (background)
+[2026-12-14T13:13:09-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed43/ap2: vector scaling (3L validation windows)
+[2026-12-14T13:17:49-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed43/ap2 chrX: site scores
+[2026-12-14T13:20:54-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed42/ap4 chrX: UniAnn done
+[2026-12-14T13:24:44-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed43/ap2 chrX: joint-frame scores
+[2026-12-14T13:34:30-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed43/ap2 chrX: UniAnn (background)
+[2026-12-14T13:34:30-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed43/ap3: vector scaling (3L validation windows)
+[2026-12-14T13:39:21-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed43/ap3 chrX: site scores
+[2026-12-14T13:42:05-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed43/ap2 chrX: UniAnn done
+[2026-12-14T13:45:08-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed43/ap3 chrX: joint-frame scores
+[2026-12-14T13:53:14-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed43/ap3 chrX: UniAnn (background)
+[2026-12-14T13:53:14-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed43/ap4: vector scaling (3L validation windows)
+[2026-12-14T13:56:53-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed43/ap4 chrX: site scores
+[2026-12-14T14:00:10-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed43/ap3 chrX: UniAnn done
+[2026-12-14T14:02:09-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed43/ap4 chrX: joint-frame scores
+[2026-12-14T14:10:08-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed43/ap4 chrX: UniAnn (background)
+[2026-12-14T14:10:08-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed44/ap2: vector scaling (3L validation windows)
+[2026-12-14T14:13:39-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed44/ap2 chrX: site scores
+[2026-12-14T14:17:47-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed43/ap4 chrX: UniAnn done
+[2026-12-14T14:18:49-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed44/ap2 chrX: joint-frame scores
+[2026-12-14T14:28:48-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed44/ap2 chrX: UniAnn (background)
+[2026-12-14T14:28:48-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed44/ap3: vector scaling (3L validation windows)
+[2026-12-14T14:33:23-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed44/ap3 chrX: site scores
+[2026-12-14T14:36:29-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed44/ap2 chrX: UniAnn done
+[2026-12-14T14:40:01-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed44/ap3 chrX: joint-frame scores
+[2026-12-14T14:50:01-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed44/ap3 chrX: UniAnn (background)
+[2026-12-14T14:50:01-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed44/ap4: vector scaling (3L validation windows)
+[2026-12-14T14:54:52-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed44/ap4 chrX: site scores
+[2026-12-14T14:57:03-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed44/ap3 chrX: UniAnn done
+[2026-12-14T15:01:48-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed44/ap4 chrX: joint-frame scores
+[2026-12-14T15:12:02-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed44/ap4 chrX: UniAnn (background)
+[2026-12-14T15:12:02-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed45/ap2: vector scaling (3L validation windows)
+[2026-12-14T15:19:00-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed45/ap2 chrX: site scores
+[2026-12-14T15:22:21-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed44/ap4 chrX: UniAnn done
+[2026-12-14T15:26:45-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed45/ap2 chrX: joint-frame scores
+[2026-12-14T15:39:45-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed45/ap2 chrX: UniAnn (background)
+[2026-12-14T15:39:45-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed45/ap3: vector scaling (3L validation windows)
+[2026-12-14T15:45:03-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed45/ap3 chrX: site scores
+[2026-12-14T15:49:58-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed45/ap2 chrX: UniAnn done
+[2026-12-14T15:52:42-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed45/ap3 chrX: joint-frame scores
+[2026-12-14T16:05:50-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed45/ap3 chrX: UniAnn (background)
+[2026-12-14T16:05:50-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed45/ap4: vector scaling (3L validation windows)
+[2026-12-14T16:11:07-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed45/ap4 chrX: site scores
+[2026-12-14T16:16:13-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed45/ap3 chrX: UniAnn done
+[2026-12-14T16:18:49-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed45/ap4 chrX: joint-frame scores
+[2026-12-14T16:30:56-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed45/ap4 chrX: UniAnn (background)
+[2026-12-14T16:30:56-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed46/ap2: vector scaling (3L validation windows)
+[2026-12-14T16:36:10-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed46/ap2 chrX: site scores
+[2026-12-14T16:40:58-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed45/ap4 chrX: UniAnn done
+[2026-12-14T16:43:25-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed46/ap2 chrX: joint-frame scores
+[2026-12-14T16:54:01-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed46/ap2 chrX: UniAnn (background)
+[2026-12-14T16:54:01-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed46/ap3: vector scaling (3L validation windows)
+[2026-12-14T16:59:57-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed46/ap3 chrX: site scores
+[2026-12-14T17:04:31-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed46/ap2 chrX: UniAnn done
+[2026-12-14T17:06:42-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed46/ap3 chrX: joint-frame scores
+[2026-12-14T17:18:41-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed46/ap3 chrX: UniAnn (background)
+[2026-12-14T17:18:41-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed46/ap4: vector scaling (3L validation windows)
+[2026-12-14T17:23:52-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed46/ap4 chrX: site scores
+[2026-12-14T17:28:43-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed46/ap3 chrX: UniAnn done
+[2026-12-14T17:30:50-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed46/ap4 chrX: joint-frame scores
+[2026-12-14T17:42:35-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed46/ap4 chrX: UniAnn (background)
+[2026-12-14T17:52:14-05:00] coleoptera_w1_seed_sweep_fixed15_perisoform_lr1e4_init_hmcsplicehuman_v1/seed46/ap4 chrX: UniAnn done
+[2026-12-14T17:52:14-05:00] gap selection evaluation complete

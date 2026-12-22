@@ -1,0 +1,36 @@
+batches=500/7,908 sampled=127,967
+batches=1,000/7,908 sampled=255,923
+batches=1,500/7,908 sampled=383,880
+batches=2,000/7,908 sampled=511,819
+batches=2,500/7,908 sampled=639,747
+batches=3,000/7,908 sampled=767,719
+batches=3,500/7,908 sampled=895,674
+batches=4,000/7,908 sampled=1,023,649
+batches=4,500/7,908 sampled=1,151,606
+batches=5,000/7,908 sampled=1,279,580
+batches=5,500/7,908 sampled=1,407,539
+batches=6,000/7,908 sampled=1,535,501
+batches=6,500/7,908 sampled=1,663,466
+batches=7,000/7,908 sampled=1,791,394
+batches=7,500/7,908 sampled=1,919,353
+batches=7,908/7,908 sampled=2,023,708
+{
+  "temperature": 1.1317180564673763,
+  "diagnostic_group_balanced_temperature": 1.2813821671027128,
+  "before": {
+    "nll": 0.19318659603595734,
+    "brier": 0.09542176127433777,
+    "ece": 0.01113908737897873,
+    "mean_max_probability": 0.9488399028778076,
+    "fraction_max_ge_0.99": 0.6011257767677307
+  },
+  "after": {
+    "nll": 0.1906100958585739,
+    "brier": 0.09512407332658768,
+    "ece": 0.0020599979907274246,
+    "mean_max_probability": 0.9381514191627502,
+    "fraction_max_ge_0.99": 0.4792608320713043
+  },
+  "argmax_changes": 0,
+  "output": "artifacts/joint_frame_predictions/human_eviann_averaging_v1/perisoform_all_ap4_epochs_04_05_06_08/calibration/temperature.json"
+}

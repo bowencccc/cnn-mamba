@@ -1,0 +1,23 @@
+{
+  "schema": "cnn_mamba_k7_droso_old_eviann_w10_perisoform_fixed15_lr3e4_nowarmup_v1",
+  "seed": 42,
+  "epochs": 15,
+  "scheduler_epochs": 15,
+  "lr": 0.0003,
+  "warmup_epoch_fraction": 0.0,
+  "notes": "Label-only isolation. Cybertron's recipe (lr 3e-4, cosine over 15, no warmup, dropout 0, bf16, effective batch 8, gradient checkpointing, 15 epochs, seed 42, chrxtrain) on the current per-isoform window policy and the current validation windows (copied from coleoptera_eviann_v1/w10/val), but with the OLD EviAnn label file (dmel_eviann_pseudo_label.gff, sha256 cde1eabe...). Compare with the same recipe on Coleoptera labels (cybertron: best epoch 6, val AP 0.8945, UniAnn 70.15) and on old union windows (best epoch 10, val AP 0.9152, UniAnn 77.9).",
+  "cells": [
+    {
+      "id": "w10",
+      "window_bp": 10000,
+      "stride_bp": 5000,
+      "micro_batch": 4,
+      "grad_accum": 2,
+      "score_batch": 8,
+      "amp": true,
+      "amp_dtype": "bf16",
+      "dropout": 0.0,
+      "gradient_checkpointing": true
+    }
+  ]
+}

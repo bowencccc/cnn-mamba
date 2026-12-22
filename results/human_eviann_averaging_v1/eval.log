@@ -1,0 +1,36 @@
+[2026-12-14T11:00:24-05:00] UniAnn: /home/bchen103/UniAnn-latest @ 08eaf15 (fixed usage)
+[2026-12-14T11:00:24-05:00] union_rodentia_ap2_epochs_07_08: vector scaling (val split of human_rodentia_refseq_union_w10_chr1held)
+[2026-12-14T11:54:21-05:00] union_rodentia_ap2_epochs_07_08: chr1 site scores
+[2026-12-14T12:44:51-05:00] union_rodentia_ap2_epochs_07_08: chr1 joint-frame scores
+[2026-12-14T14:19:10-05:00] union_rodentia_ap2_epochs_07_08: UniAnn (background)
+[2026-12-14T14:19:10-05:00] union_rodentia_ap3_epochs_06_07_08: vector scaling (val split of human_rodentia_refseq_union_w10_chr1held)
+[2026-12-14T15:41:32-05:00] union_rodentia_ap3_epochs_06_07_08: chr1 site scores
+[2026-12-14T15:50:59-05:00] union_rodentia_ap2_epochs_07_08: UniAnn done
+[2026-12-14T16:50:33-05:00] union_rodentia_ap3_epochs_06_07_08: chr1 joint-frame scores
+[2026-12-14T18:45:16-05:00] union_rodentia_ap3_epochs_06_07_08: UniAnn (background)
+[2026-12-14T18:45:16-05:00] union_rodentia_ap4_epochs_06_07_08_11: vector scaling (val split of human_rodentia_refseq_union_w10_chr1held)
+[2026-12-14T20:18:10-05:00] union_rodentia_ap4_epochs_06_07_08_11: chr1 site scores
+[2026-12-14T20:38:17-05:00] union_rodentia_ap3_epochs_06_07_08: UniAnn done
+[2026-12-14T21:30:48-05:00] union_rodentia_ap4_epochs_06_07_08_11: chr1 joint-frame scores
+[2026-12-15T14:35:09-05:00] UniAnn: /home/bchen103/UniAnn-latest @ 08eaf15 (fixed usage)
+[2026-12-15T14:35:09-05:00] union_rodentia_ap2_epochs_07_08: already evaluated
+[2026-12-15T14:35:09-05:00] union_rodentia_ap3_epochs_06_07_08: already evaluated
+[2026-12-15T15:05:11-05:00] union_rodentia_ap4_epochs_06_07_08_11: UniAnn (background)
+[2026-12-15T15:05:11-05:00] perisoform_all_ap2_epochs_05_06: vector scaling (val split of human_rodentia_joint_frame_w10_perisoform_chr1held)
+[2026-12-15T16:10:06-05:00] perisoform_all_ap2_epochs_05_06: chr1 site scores
+[2026-12-15T16:22:18-05:00] union_rodentia_ap4_epochs_06_07_08_11: UniAnn done
+[2026-12-15T17:16:30-05:00] perisoform_all_ap2_epochs_05_06: chr1 joint-frame scores
+[2026-12-15T19:03:04-05:00] perisoform_all_ap2_epochs_05_06: UniAnn (background)
+[2026-12-15T19:03:04-05:00] perisoform_all_ap3_epochs_04_05_06: vector scaling (val split of human_rodentia_joint_frame_w10_perisoform_chr1held)
+[2026-12-15T20:21:05-05:00] perisoform_all_ap3_epochs_04_05_06: chr1 site scores
+[2026-12-15T20:27:55-05:00] perisoform_all_ap2_epochs_05_06: UniAnn done
+[2026-12-15T21:26:56-05:00] perisoform_all_ap3_epochs_04_05_06: chr1 joint-frame scores
+[2026-12-15T23:01:57-05:00] perisoform_all_ap3_epochs_04_05_06: UniAnn (background)
+[2026-12-15T23:01:57-05:00] perisoform_all_ap4_epochs_04_05_06_08: vector scaling (val split of human_rodentia_joint_frame_w10_perisoform_chr1held)
+[2026-12-16T00:03:36-05:00] perisoform_all_ap4_epochs_04_05_06_08: chr1 site scores
+[2026-12-16T00:15:43-05:00] perisoform_all_ap3_epochs_04_05_06: UniAnn done
+[2026-12-16T00:53:40-05:00] perisoform_all_ap4_epochs_04_05_06_08: chr1 joint-frame scores
+[2026-12-16T02:17:44-05:00] perisoform_all_ap4_epochs_04_05_06_08: UniAnn (background)
+[2026-12-16T03:37:03-05:00] perisoform_all_ap4_epochs_04_05_06_08: UniAnn done
+[2026-12-16T03:37:03-05:00] human Rodentia UniAnn evaluation complete (status=0)
+EVIANN_AVG_EXIT 0

@@ -1,0 +1,63 @@
+{
+  "checkpoint": "/home/bchen103/hmc_old_recipe_dmel_v1/models/human_mouse_chicken_refseq_splicehuman_seed45_chr1held_epoch004_inference.pt",
+  "checkpoint_epoch": 4,
+  "data_root": "/home/bchen103/cnn-mamba/data/processed/coleoptera_eviann_w10_perisoform_v1/w10",
+  "split": "val",
+  "windows": 5056,
+  "mean_AP": 0.6435684203302332,
+  "metrics": {
+    "donor": {
+      "AP": 0.7851187198474563,
+      "F1": 0.7411256678621093,
+      "P": 0.7943206777533731,
+      "R": 0.694608313897654,
+      "threshold": 0.43736263736263736,
+      "positives": 7289,
+      "candidates": 1315839
+    },
+    "acceptor": {
+      "AP": 0.7640952685237419,
+      "F1": 0.7374012721045643,
+      "P": 0.7636074116965836,
+      "R": 0.7129341802946344,
+      "threshold": 0.43736263736263736,
+      "positives": 7399,
+      "candidates": 1402090
+    },
+    "start": {
+      "AP": 0.41698447543475003,
+      "F1": 0.4719687092568449,
+      "P": 0.4795609386828161,
+      "R": 0.46461312797946464,
+      "threshold": 0.26935286935286934,
+      "positives": 2727,
+      "candidates": 427636
+    },
+    "stop": {
+      "AP": 0.6080752175149844,
+      "F1": 0.6464391066160977,
+      "P": 0.7538083538083538,
+      "R": 0.5658428624123939,
+      "threshold": 0.4998778998778999,
+      "positives": 2711,
+      "candidates": 1187305
+    },
+    "joint_cds": {
+      "AP": 0.8602481136186302,
+      "F1": 0.8706662316462656,
+      "P": 0.8854078262831636,
+      "R": 0.8564074782074798,
+      "threshold": 1.0,
+      "positives": 3876330,
+      "candidates": 25280000
+    }
+  },
+  "losses": {
+    "loss": 0.030156856841154257,
+    "splice_loss": 0.011171342748662315,
+    "start_stop_loss": 0.010515942858385446,
+    "phase_loss": 0.0,
+    "cds_loss": 0.0,
+    "joint_frame_loss": 0.1684807807242474
+  }
+}

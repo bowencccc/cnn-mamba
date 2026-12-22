@@ -4,3 +4,17 @@
 [2026-12-14T18:48:48-05:00] seed43_final: chr1 held-out evaluation
 [2026-12-14T18:48:48-05:00] seed45: continuing training (resume, at most 30 epochs)
 [2026-12-15T00:51:14-05:00] seed43_final: evaluation done
+[2026-12-17T19:28:14-05:00] seed45: continued training done
+[2026-12-17T19:28:14-05:00] seed45_final: chr1 held-out evaluation
+[2026-12-17T19:28:14-05:00] seed46: continuing training (resume, at most 30 epochs)
+[2026-12-18T02:11:50-05:00] seed45_final: evaluation done
+[2026-12-19T18:18:59-05:00] seed46: continued training done
+[2026-12-19T18:18:59-05:00] seed46_final: chr1 held-out evaluation
+[2026-12-19T22:08:16-05:00] seed46_final: evaluation done
+seed	best_epoch	best_val_mean_AP	uniann_f1_chr1	eviann_uniann_f1_chr1
+42	3	0.7135	40.7985312	80.4400494
+43	7	0.6645	40.8977995	80.9974233
+45	4	0.6558	34.8954155	78.9152542
+46	3	0.7283	47.6457503	80.2107673
+[2026-12-19T22:08:17-05:00] all seeds complete
+[2026-12-19T22:08:17-05:00] queue exit 0

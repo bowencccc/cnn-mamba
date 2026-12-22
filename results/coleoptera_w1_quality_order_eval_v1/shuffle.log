@@ -1,0 +1,750 @@
+[2026-12-18T13:12:17-05:00] seed 42 (best): score, AUPRC, site export
++ /home/bchen103/miniforge3/envs/cnn_mamba_k7/bin/python -m cnn_mamba.score_chromosome --checkpoint /home/bchen103/cnn-mamba/runs/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1/best_model.pt --output-dir /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1 --fasta /home/bchen103/cnn-mamba/data/raw/dmel_genome.fa --chrom NC_004354.4 --display-chrom chrX --batch-size 64
+processed=512/47,085
+processed=1,024/47,085
+processed=1,536/47,085
+processed=2,048/47,085
+processed=2,560/47,085
+processed=3,008/47,085
+processed=3,520/47,085
+processed=4,032/47,085
+processed=4,544/47,085
+processed=5,056/47,085
+processed=5,504/47,085
+processed=6,016/47,085
+processed=6,528/47,085
+processed=7,040/47,085
+processed=7,552/47,085
+processed=8,000/47,085
+processed=8,512/47,085
+processed=9,024/47,085
+processed=9,536/47,085
+processed=10,048/47,085
+processed=10,560/47,085
+processed=11,008/47,085
+processed=11,520/47,085
+processed=12,032/47,085
+processed=12,544/47,085
+processed=13,056/47,085
+processed=13,504/47,085
+processed=14,016/47,085
+processed=14,528/47,085
+processed=15,040/47,085
+processed=15,552/47,085
+processed=16,000/47,085
+processed=16,512/47,085
+processed=17,024/47,085
+processed=17,536/47,085
+processed=18,048/47,085
+processed=18,560/47,085
+processed=19,008/47,085
+processed=19,520/47,085
+processed=20,032/47,085
+processed=20,544/47,085
+processed=21,056/47,085
+processed=21,504/47,085
+processed=22,016/47,085
+processed=22,528/47,085
+processed=23,040/47,085
+processed=23,552/47,085
+processed=24,000/47,085
+processed=24,512/47,085
+processed=25,024/47,085
+processed=25,536/47,085
+processed=26,048/47,085
+processed=26,560/47,085
+processed=27,008/47,085
+processed=27,520/47,085
+processed=28,032/47,085
+processed=28,544/47,085
+processed=29,056/47,085
+processed=29,504/47,085
+processed=30,016/47,085
+processed=30,528/47,085
+processed=31,040/47,085
+processed=31,552/47,085
+processed=32,000/47,085
+processed=32,512/47,085
+processed=33,024/47,085
+processed=33,536/47,085
+processed=34,048/47,085
+processed=34,560/47,085
+processed=35,008/47,085
+processed=35,520/47,085
+processed=36,032/47,085
+processed=36,544/47,085
+processed=37,056/47,085
+processed=37,504/47,085
+processed=38,016/47,085
+processed=38,528/47,085
+processed=39,040/47,085
+processed=39,552/47,085
+processed=40,000/47,085
+processed=40,512/47,085
+processed=41,024/47,085
+processed=41,536/47,085
+processed=42,048/47,085
+processed=42,560/47,085
+processed=43,008/47,085
+processed=43,520/47,085
+processed=44,032/47,085
+processed=44,544/47,085
+processed=45,056/47,085
+processed=45,504/47,085
+processed=46,016/47,085
+processed=46,528/47,085
+processed=47,040/47,085
+processed=47,085/47,085
+complete: /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1
++ /home/bchen103/miniforge3/envs/cnn_mamba_k7/bin/python -m cnn_mamba.evaluate_candidates --score-dir /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1 --reference-gtf /home/bchen103/cnn-mamba/data/raw/dmel_reference.gtf --fasta /home/bchen103/cnn-mamba/data/raw/dmel_genome.fa --chrom NC_004354.4 --output /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1/candidate_auprc.tsv
+donor: AUPRC=0.943669 positives=3,403/1,236,362
+acceptor: AUPRC=0.940524 positives=3,438/1,245,749
+start: AUPRC=0.812401 positives=1,281/411,520
+stop: AUPRC=0.872872 positives=1,265/1,060,569
+mean AUPRC=0.892366: /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1/candidate_auprc.tsv
++ /home/bchen103/miniforge3/envs/cnn_mamba_k7/bin/python -m cnn_mamba.export_uniann_scores --score-dir /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1 --output /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1/chrX_plus_scores.tsv --chrom X --fasta /home/bchen103/cnn-mamba/data/raw/dmel_genome.fa --accession NC_004354.4
+motif audit passed: {'donor': {'matches': 1236362, 'total': 1236362, 'fraction': 1.0}, 'acceptor': {'matches': 1245749, 'total': 1245749, 'fraction': 1.0}, 'start': {'matches': 411520, 'total': 411520, 'fraction': 1.0}, 'stop': {'matches': 1060569, 'total': 1060569, 'fraction': 1.0}}
+chrX_plus_scores.tsv: 3,954,200/3,954,200 rows, 111,184 rows/s
+finished in 0.6 min: /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1/chrX_plus_scores.tsv
+[2026-12-18T13:17:19-05:00] seed 42 (best): vector scaling (fit on validation split)
+batches=500/521 sampled=1,023,745
+batches=521/521 sampled=1,064,899
+{
+  "temperature": 0.9354971766841534,
+  "diagnostic_group_balanced_temperature": 1.0040517146011347,
+  "before": {
+    "nll": 0.09530320763587952,
+    "brier": 0.04714423045516014,
+    "ece": 0.003603775519877672,
+    "mean_max_probability": 0.9674786925315857,
+    "fraction_max_ge_0.99": 0.6865758895874023
+  },
+  "after": {
+    "nll": 0.09478864073753357,
+    "brier": 0.04703354462981224,
+    "ece": 0.004568364005535841,
+    "mean_max_probability": 0.9714177846908569,
+    "fraction_max_ge_0.99": 0.7434442043304443
+  },
+  "argmax_changes": 0,
+  "output": "results/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1/calibration/temperature.json"
+}
+results/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1/vector_scaling/vector_scaling.json
+processed=512/47,085
+processed=1,024/47,085
+processed=1,536/47,085
+processed=2,048/47,085
+processed=2,560/47,085
+processed=3,008/47,085
+processed=3,520/47,085
+processed=4,032/47,085
+processed=4,544/47,085
+processed=5,056/47,085
+processed=5,504/47,085
+processed=6,016/47,085
+processed=6,528/47,085
+processed=7,040/47,085
+processed=7,552/47,085
+processed=8,000/47,085
+processed=8,512/47,085
+processed=9,024/47,085
+processed=9,536/47,085
+processed=10,048/47,085
+processed=10,560/47,085
+processed=11,008/47,085
+processed=11,520/47,085
+processed=12,032/47,085
+processed=12,544/47,085
+processed=13,056/47,085
+processed=13,504/47,085
+processed=14,016/47,085
+processed=14,528/47,085
+processed=15,040/47,085
+processed=15,552/47,085
+processed=16,000/47,085
+processed=16,512/47,085
+processed=17,024/47,085
+processed=17,536/47,085
+processed=18,048/47,085
+processed=18,560/47,085
+processed=19,008/47,085
+processed=19,520/47,085
+processed=20,032/47,085
+processed=20,544/47,085
+processed=21,056/47,085
+processed=21,504/47,085
+processed=22,016/47,085
+processed=22,528/47,085
+processed=23,040/47,085
+processed=23,552/47,085
+processed=24,000/47,085
+processed=24,512/47,085
+processed=25,024/47,085
+processed=25,536/47,085
+processed=26,048/47,085
+processed=26,560/47,085
+processed=27,008/47,085
+processed=27,520/47,085
+processed=28,032/47,085
+processed=28,544/47,085
+processed=29,056/47,085
+processed=29,504/47,085
+processed=30,016/47,085
+processed=30,528/47,085
+processed=31,040/47,085
+processed=31,552/47,085
+processed=32,000/47,085
+processed=32,512/47,085
+processed=33,024/47,085
+processed=33,536/47,085
+processed=34,048/47,085
+processed=34,560/47,085
+processed=35,008/47,085
+processed=35,520/47,085
+processed=36,032/47,085
+processed=36,544/47,085
+processed=37,056/47,085
+processed=37,504/47,085
+processed=38,016/47,085
+processed=38,528/47,085
+processed=39,040/47,085
+processed=39,552/47,085
+processed=40,000/47,085
+processed=40,512/47,085
+processed=41,024/47,085
+processed=41,536/47,085
+processed=42,048/47,085
+processed=42,560/47,085
+processed=43,008/47,085
+processed=43,520/47,085
+processed=44,032/47,085
+processed=44,544/47,085
+processed=45,056/47,085
+processed=45,504/47,085
+processed=46,016/47,085
+processed=46,528/47,085
+processed=47,040/47,085
+processed=47,085/47,085
+complete: artifacts/joint_frame_predictions/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1/chrX_plus_vector_scaled
+written=2,500,000/23,542,271
+written=5,000,000/23,542,271
+written=7,500,000/23,542,271
+written=10,000,000/23,542,271
+written=12,500,000/23,542,271
+written=15,000,000/23,542,271
+written=17,500,000/23,542,271
+written=20,000,000/23,542,271
+written=22,500,000/23,542,271
+written=23,542,271/23,542,271
+complete: artifacts/joint_frame_predictions/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1/chrX_plus_vector_scaled/chrX_plus_joint_frame_probabilities_vector.tsv
+[2026-12-18T13:31:23-05:00] UniAnn: /home/bchen103/UniAnn-latest @ 08eaf15 (fixed usage)
+[2026-12-18T13:31:23-05:00] seed 42 (best): UniAnn (built-in coding-frame scaling) + strict gffcompare
++ /home/bchen103/UniAnn-latest/bin/uniann.sh -f genome.fa -c coding.txt -s scores.txt -n
++ /home/bchen103/UniAnn-latest/bin/gffread -M /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1/vector_uniann_builtin_header/genome.fa.uniann.gff -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1/vector_uniann_builtin_header/uniann.merged.gff
++ /home/bchen103/UniAnn-latest/bin/gffcompare --strict-match -e 0 -r /zfs/bchen103/raw/uniann_ref/NC_004354.4.p.CDS.uniq.gtf /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1/vector_uniann_builtin_header/uniann.merged.gff -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1/vector_uniann_builtin_header/uniann
++ /home/bchen103/UniAnn-latest/bin/gffread -T /zfs/bchen103/cnn-mamba/data/processed/coleoptera_eviann_v1/chrX_plus_EviAnn_CDS.gff -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1/vector_uniann_builtin_header/eviann.normalized.gtf
++ /home/bchen103/UniAnn-latest/bin/gffread -T /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1/vector_uniann_builtin_header/genome.fa.uniann.gff -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1/vector_uniann_builtin_header/uniann.normalized.gtf
++ /home/bchen103/UniAnn-latest/bin/gffread -M /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1/vector_uniann_builtin_header/eviann.normalized.gtf -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1/vector_uniann_builtin_header/eviann.merged.gff
++ /home/bchen103/UniAnn-latest/bin/gffcompare --strict-match -e 0 -r /zfs/bchen103/raw/uniann_ref/NC_004354.4.p.CDS.uniq.gtf /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1/vector_uniann_builtin_header/eviann.merged.gff -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1/vector_uniann_builtin_header/eviann
++ /home/bchen103/UniAnn-latest/bin/gffread -M /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1/vector_uniann_builtin_header/eviann_uniann.concat.gtf -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1/vector_uniann_builtin_header/eviann_uniann.merged.gff
++ /home/bchen103/UniAnn-latest/bin/gffcompare --strict-match -e 0 -r /zfs/bchen103/raw/uniann_ref/NC_004354.4.p.CDS.uniq.gtf /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1/vector_uniann_builtin_header/eviann_uniann.merged.gff -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed42/chrxtrain/w1/vector_uniann_builtin_header/eviann_uniann
+       method   sn   pr        f1  reference_loci  predicted_loci  matched_loci  missed_loci  novel_loci
+       UniAnn 73.9 77.9 75.847299            1070            1016           791           76          15
+EviAnn+UniAnn 83.6 87.3 85.409947            1070            1016           894           61          19
+[2026-12-18T13:42:36-05:00] seed 42 (best) complete (UniAnn 08eaf15)
+[2026-12-18T13:42:36-05:00] seed 43 (best): score, AUPRC, site export
++ /home/bchen103/miniforge3/envs/cnn_mamba_k7/bin/python -m cnn_mamba.score_chromosome --checkpoint /home/bchen103/cnn-mamba/runs/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1/best_model.pt --output-dir /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1 --fasta /home/bchen103/cnn-mamba/data/raw/dmel_genome.fa --chrom NC_004354.4 --display-chrom chrX --batch-size 64
+processed=512/47,085
+processed=1,024/47,085
+processed=1,536/47,085
+processed=2,048/47,085
+processed=2,560/47,085
+processed=3,008/47,085
+processed=3,520/47,085
+processed=4,032/47,085
+processed=4,544/47,085
+processed=5,056/47,085
+processed=5,504/47,085
+processed=6,016/47,085
+processed=6,528/47,085
+processed=7,040/47,085
+processed=7,552/47,085
+processed=8,000/47,085
+processed=8,512/47,085
+processed=9,024/47,085
+processed=9,536/47,085
+processed=10,048/47,085
+processed=10,560/47,085
+processed=11,008/47,085
+processed=11,520/47,085
+processed=12,032/47,085
+processed=12,544/47,085
+processed=13,056/47,085
+processed=13,504/47,085
+processed=14,016/47,085
+processed=14,528/47,085
+processed=15,040/47,085
+processed=15,552/47,085
+processed=16,000/47,085
+processed=16,512/47,085
+processed=17,024/47,085
+processed=17,536/47,085
+processed=18,048/47,085
+processed=18,560/47,085
+processed=19,008/47,085
+processed=19,520/47,085
+processed=20,032/47,085
+processed=20,544/47,085
+processed=21,056/47,085
+processed=21,504/47,085
+processed=22,016/47,085
+processed=22,528/47,085
+processed=23,040/47,085
+processed=23,552/47,085
+processed=24,000/47,085
+processed=24,512/47,085
+processed=25,024/47,085
+processed=25,536/47,085
+processed=26,048/47,085
+processed=26,560/47,085
+processed=27,008/47,085
+processed=27,520/47,085
+processed=28,032/47,085
+processed=28,544/47,085
+processed=29,056/47,085
+processed=29,504/47,085
+processed=30,016/47,085
+processed=30,528/47,085
+processed=31,040/47,085
+processed=31,552/47,085
+processed=32,000/47,085
+processed=32,512/47,085
+processed=33,024/47,085
+processed=33,536/47,085
+processed=34,048/47,085
+processed=34,560/47,085
+processed=35,008/47,085
+processed=35,520/47,085
+processed=36,032/47,085
+processed=36,544/47,085
+processed=37,056/47,085
+processed=37,504/47,085
+processed=38,016/47,085
+processed=38,528/47,085
+processed=39,040/47,085
+processed=39,552/47,085
+processed=40,000/47,085
+processed=40,512/47,085
+processed=41,024/47,085
+processed=41,536/47,085
+processed=42,048/47,085
+processed=42,560/47,085
+processed=43,008/47,085
+processed=43,520/47,085
+processed=44,032/47,085
+processed=44,544/47,085
+processed=45,056/47,085
+processed=45,504/47,085
+processed=46,016/47,085
+processed=46,528/47,085
+processed=47,040/47,085
+processed=47,085/47,085
+complete: /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1
++ /home/bchen103/miniforge3/envs/cnn_mamba_k7/bin/python -m cnn_mamba.evaluate_candidates --score-dir /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1 --reference-gtf /home/bchen103/cnn-mamba/data/raw/dmel_reference.gtf --fasta /home/bchen103/cnn-mamba/data/raw/dmel_genome.fa --chrom NC_004354.4 --output /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1/candidate_auprc.tsv
+donor: AUPRC=0.950552 positives=3,403/1,236,362
+acceptor: AUPRC=0.946653 positives=3,438/1,245,749
+start: AUPRC=0.833986 positives=1,281/411,520
+stop: AUPRC=0.868840 positives=1,265/1,060,569
+mean AUPRC=0.900008: /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1/candidate_auprc.tsv
++ /home/bchen103/miniforge3/envs/cnn_mamba_k7/bin/python -m cnn_mamba.export_uniann_scores --score-dir /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1 --output /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1/chrX_plus_scores.tsv --chrom X --fasta /home/bchen103/cnn-mamba/data/raw/dmel_genome.fa --accession NC_004354.4
+motif audit passed: {'donor': {'matches': 1236362, 'total': 1236362, 'fraction': 1.0}, 'acceptor': {'matches': 1245749, 'total': 1245749, 'fraction': 1.0}, 'start': {'matches': 411520, 'total': 411520, 'fraction': 1.0}, 'stop': {'matches': 1060569, 'total': 1060569, 'fraction': 1.0}}
+chrX_plus_scores.tsv: 3,954,200/3,954,200 rows, 112,604 rows/s
+finished in 0.6 min: /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1/chrX_plus_scores.tsv
+[2026-12-18T13:47:38-05:00] seed 43 (best): vector scaling (fit on validation split)
+batches=500/521 sampled=1,023,745
+batches=521/521 sampled=1,064,899
+{
+  "temperature": 1.102210919158951,
+  "diagnostic_group_balanced_temperature": 1.098228013405492,
+  "before": {
+    "nll": 0.08254366368055344,
+    "brier": 0.0407082699239254,
+    "ece": 0.005870797671377659,
+    "mean_max_probability": 0.9803247451782227,
+    "fraction_max_ge_0.99": 0.8316713571548462
+  },
+  "after": {
+    "nll": 0.08160938322544098,
+    "brier": 0.04055659845471382,
+    "ece": 0.0024374243803322315,
+    "mean_max_probability": 0.9762263298034668,
+    "fraction_max_ge_0.99": 0.7748819589614868
+  },
+  "argmax_changes": 0,
+  "output": "results/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1/calibration/temperature.json"
+}
+results/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1/vector_scaling/vector_scaling.json
+processed=512/47,085
+processed=1,024/47,085
+processed=1,536/47,085
+processed=2,048/47,085
+processed=2,560/47,085
+processed=3,008/47,085
+processed=3,520/47,085
+processed=4,032/47,085
+processed=4,544/47,085
+processed=5,056/47,085
+processed=5,504/47,085
+processed=6,016/47,085
+processed=6,528/47,085
+processed=7,040/47,085
+processed=7,552/47,085
+processed=8,000/47,085
+processed=8,512/47,085
+processed=9,024/47,085
+processed=9,536/47,085
+processed=10,048/47,085
+processed=10,560/47,085
+processed=11,008/47,085
+processed=11,520/47,085
+processed=12,032/47,085
+processed=12,544/47,085
+processed=13,056/47,085
+processed=13,504/47,085
+processed=14,016/47,085
+processed=14,528/47,085
+processed=15,040/47,085
+processed=15,552/47,085
+processed=16,000/47,085
+processed=16,512/47,085
+processed=17,024/47,085
+processed=17,536/47,085
+processed=18,048/47,085
+processed=18,560/47,085
+processed=19,008/47,085
+processed=19,520/47,085
+processed=20,032/47,085
+processed=20,544/47,085
+processed=21,056/47,085
+processed=21,504/47,085
+processed=22,016/47,085
+processed=22,528/47,085
+processed=23,040/47,085
+processed=23,552/47,085
+processed=24,000/47,085
+processed=24,512/47,085
+processed=25,024/47,085
+processed=25,536/47,085
+processed=26,048/47,085
+processed=26,560/47,085
+processed=27,008/47,085
+processed=27,520/47,085
+processed=28,032/47,085
+processed=28,544/47,085
+processed=29,056/47,085
+processed=29,504/47,085
+processed=30,016/47,085
+processed=30,528/47,085
+processed=31,040/47,085
+processed=31,552/47,085
+processed=32,000/47,085
+processed=32,512/47,085
+processed=33,024/47,085
+processed=33,536/47,085
+processed=34,048/47,085
+processed=34,560/47,085
+processed=35,008/47,085
+processed=35,520/47,085
+processed=36,032/47,085
+processed=36,544/47,085
+processed=37,056/47,085
+processed=37,504/47,085
+processed=38,016/47,085
+processed=38,528/47,085
+processed=39,040/47,085
+processed=39,552/47,085
+processed=40,000/47,085
+processed=40,512/47,085
+processed=41,024/47,085
+processed=41,536/47,085
+processed=42,048/47,085
+processed=42,560/47,085
+processed=43,008/47,085
+processed=43,520/47,085
+processed=44,032/47,085
+processed=44,544/47,085
+processed=45,056/47,085
+processed=45,504/47,085
+processed=46,016/47,085
+processed=46,528/47,085
+processed=47,040/47,085
+processed=47,085/47,085
+complete: artifacts/joint_frame_predictions/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1/chrX_plus_vector_scaled
+written=2,500,000/23,542,271
+written=5,000,000/23,542,271
+written=7,500,000/23,542,271
+written=10,000,000/23,542,271
+written=12,500,000/23,542,271
+written=15,000,000/23,542,271
+written=17,500,000/23,542,271
+written=20,000,000/23,542,271
+written=22,500,000/23,542,271
+written=23,542,271/23,542,271
+complete: artifacts/joint_frame_predictions/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1/chrX_plus_vector_scaled/chrX_plus_joint_frame_probabilities_vector.tsv
+[2026-12-18T14:02:24-05:00] UniAnn: /home/bchen103/UniAnn-latest @ 08eaf15 (fixed usage)
+[2026-12-18T14:02:24-05:00] seed 43 (best): UniAnn (built-in coding-frame scaling) + strict gffcompare
++ /home/bchen103/UniAnn-latest/bin/uniann.sh -f genome.fa -c coding.txt -s scores.txt -n
++ /home/bchen103/UniAnn-latest/bin/gffread -M /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1/vector_uniann_builtin_header/genome.fa.uniann.gff -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1/vector_uniann_builtin_header/uniann.merged.gff
++ /home/bchen103/UniAnn-latest/bin/gffcompare --strict-match -e 0 -r /zfs/bchen103/raw/uniann_ref/NC_004354.4.p.CDS.uniq.gtf /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1/vector_uniann_builtin_header/uniann.merged.gff -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1/vector_uniann_builtin_header/uniann
++ /home/bchen103/UniAnn-latest/bin/gffread -T /zfs/bchen103/cnn-mamba/data/processed/coleoptera_eviann_v1/chrX_plus_EviAnn_CDS.gff -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1/vector_uniann_builtin_header/eviann.normalized.gtf
++ /home/bchen103/UniAnn-latest/bin/gffread -T /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1/vector_uniann_builtin_header/genome.fa.uniann.gff -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1/vector_uniann_builtin_header/uniann.normalized.gtf
++ /home/bchen103/UniAnn-latest/bin/gffread -M /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1/vector_uniann_builtin_header/eviann.normalized.gtf -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1/vector_uniann_builtin_header/eviann.merged.gff
++ /home/bchen103/UniAnn-latest/bin/gffcompare --strict-match -e 0 -r /zfs/bchen103/raw/uniann_ref/NC_004354.4.p.CDS.uniq.gtf /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1/vector_uniann_builtin_header/eviann.merged.gff -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1/vector_uniann_builtin_header/eviann
++ /home/bchen103/UniAnn-latest/bin/gffread -M /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1/vector_uniann_builtin_header/eviann_uniann.concat.gtf -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1/vector_uniann_builtin_header/eviann_uniann.merged.gff
++ /home/bchen103/UniAnn-latest/bin/gffcompare --strict-match -e 0 -r /zfs/bchen103/raw/uniann_ref/NC_004354.4.p.CDS.uniq.gtf /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1/vector_uniann_builtin_header/eviann_uniann.merged.gff -o /zfs/bchen103/cnn-mamba/work/uniann/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed43/chrxtrain/w1/vector_uniann_builtin_header/eviann_uniann
+       method   sn   pr        f1  reference_loci  predicted_loci  matched_loci  missed_loci  novel_loci
+       UniAnn 74.0 75.3 74.644340            1070            1052           792           65          29
+EviAnn+UniAnn 83.5 84.8 84.144979            1070            1048           893           54          30
+[2026-12-18T14:13:38-05:00] seed 43 (best) complete (UniAnn 08eaf15)
+[2026-12-18T14:13:38-05:00] seed 44 (best): score, AUPRC, site export
++ /home/bchen103/miniforge3/envs/cnn_mamba_k7/bin/python -m cnn_mamba.score_chromosome --checkpoint /home/bchen103/cnn-mamba/runs/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed44/chrxtrain/w1/best_model.pt --output-dir /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed44/chrxtrain/w1 --fasta /home/bchen103/cnn-mamba/data/raw/dmel_genome.fa --chrom NC_004354.4 --display-chrom chrX --batch-size 64
+processed=512/47,085
+processed=1,024/47,085
+processed=1,536/47,085
+processed=2,048/47,085
+processed=2,560/47,085
+processed=3,008/47,085
+processed=3,520/47,085
+processed=4,032/47,085
+processed=4,544/47,085
+processed=5,056/47,085
+processed=5,504/47,085
+processed=6,016/47,085
+processed=6,528/47,085
+processed=7,040/47,085
+processed=7,552/47,085
+processed=8,000/47,085
+processed=8,512/47,085
+processed=9,024/47,085
+processed=9,536/47,085
+processed=10,048/47,085
+processed=10,560/47,085
+processed=11,008/47,085
+processed=11,520/47,085
+processed=12,032/47,085
+processed=12,544/47,085
+processed=13,056/47,085
+processed=13,504/47,085
+processed=14,016/47,085
+processed=14,528/47,085
+processed=15,040/47,085
+processed=15,552/47,085
+processed=16,000/47,085
+processed=16,512/47,085
+processed=17,024/47,085
+processed=17,536/47,085
+processed=18,048/47,085
+processed=18,560/47,085
+processed=19,008/47,085
+processed=19,520/47,085
+processed=20,032/47,085
+processed=20,544/47,085
+processed=21,056/47,085
+processed=21,504/47,085
+processed=22,016/47,085
+processed=22,528/47,085
+processed=23,040/47,085
+processed=23,552/47,085
+processed=24,000/47,085
+processed=24,512/47,085
+processed=25,024/47,085
+processed=25,536/47,085
+processed=26,048/47,085
+processed=26,560/47,085
+processed=27,008/47,085
+processed=27,520/47,085
+processed=28,032/47,085
+processed=28,544/47,085
+processed=29,056/47,085
+processed=29,504/47,085
+processed=30,016/47,085
+processed=30,528/47,085
+processed=31,040/47,085
+processed=31,552/47,085
+processed=32,000/47,085
+processed=32,512/47,085
+processed=33,024/47,085
+processed=33,536/47,085
+processed=34,048/47,085
+processed=34,560/47,085
+processed=35,008/47,085
+processed=35,520/47,085
+processed=36,032/47,085
+processed=36,544/47,085
+processed=37,056/47,085
+processed=37,504/47,085
+processed=38,016/47,085
+processed=38,528/47,085
+processed=39,040/47,085
+processed=39,552/47,085
+processed=40,000/47,085
+processed=40,512/47,085
+processed=41,024/47,085
+processed=41,536/47,085
+processed=42,048/47,085
+processed=42,560/47,085
+processed=43,008/47,085
+processed=43,520/47,085
+processed=44,032/47,085
+processed=44,544/47,085
+processed=45,056/47,085
+processed=45,504/47,085
+processed=46,016/47,085
+processed=46,528/47,085
+processed=47,040/47,085
+processed=47,085/47,085
+complete: /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed44/chrxtrain/w1
++ /home/bchen103/miniforge3/envs/cnn_mamba_k7/bin/python -m cnn_mamba.evaluate_candidates --score-dir /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed44/chrxtrain/w1 --reference-gtf /home/bchen103/cnn-mamba/data/raw/dmel_reference.gtf --fasta /home/bchen103/cnn-mamba/data/raw/dmel_genome.fa --chrom NC_004354.4 --output /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed44/chrxtrain/w1/candidate_auprc.tsv
+donor: AUPRC=0.931183 positives=3,403/1,236,362
+acceptor: AUPRC=0.934589 positives=3,438/1,245,749
+start: AUPRC=0.808764 positives=1,281/411,520
+stop: AUPRC=0.852303 positives=1,265/1,060,569
+mean AUPRC=0.881710: /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed44/chrxtrain/w1/candidate_auprc.tsv
++ /home/bchen103/miniforge3/envs/cnn_mamba_k7/bin/python -m cnn_mamba.export_uniann_scores --score-dir /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed44/chrxtrain/w1 --output /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed44/chrxtrain/w1/chrX_plus_scores.tsv --chrom X --fasta /home/bchen103/cnn-mamba/data/raw/dmel_genome.fa --accession NC_004354.4
+motif audit passed: {'donor': {'matches': 1236362, 'total': 1236362, 'fraction': 1.0}, 'acceptor': {'matches': 1245749, 'total': 1245749, 'fraction': 1.0}, 'start': {'matches': 411520, 'total': 411520, 'fraction': 1.0}, 'stop': {'matches': 1060569, 'total': 1060569, 'fraction': 1.0}}
+chrX_plus_scores.tsv: 3,954,200/3,954,200 rows, 215,201 rows/s
+finished in 0.3 min: /home/bchen103/cnn-mamba/artifacts/scores/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed44/chrxtrain/w1/chrX_plus_scores.tsv
+[2026-12-18T14:18:08-05:00] seed 44 (best): vector scaling (fit on validation split)
+batches=500/521 sampled=1,023,745
+batches=521/521 sampled=1,064,899
+{
+  "temperature": 1.0200885062183882,
+  "diagnostic_group_balanced_temperature": 0.9500987889001185,
+  "before": {
+    "nll": 0.12529698014259338,
+    "brier": 0.06481070071458817,
+    "ece": 0.005463268607854843,
+    "mean_max_probability": 0.9636663794517517,
+    "fraction_max_ge_0.99": 0.6640610694885254
+  },
+  "after": {
+    "nll": 0.1252385526895523,
+    "brier": 0.06476236134767532,
+    "ece": 0.004295848309993744,
+    "mean_max_probability": 0.9622812867164612,
+    "fraction_max_ge_0.99": 0.6426947712898254
+  },
+  "argmax_changes": 0,
+  "output": "results/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed44/chrxtrain/w1/calibration/temperature.json"
+}
+results/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed44/chrxtrain/w1/vector_scaling/vector_scaling.json
+processed=512/47,085
+processed=1,024/47,085
+processed=1,536/47,085
+processed=2,048/47,085
+processed=2,560/47,085
+processed=3,008/47,085
+processed=3,520/47,085
+processed=4,032/47,085
+processed=4,544/47,085
+processed=5,056/47,085
+processed=5,504/47,085
+processed=6,016/47,085
+processed=6,528/47,085
+processed=7,040/47,085
+processed=7,552/47,085
+processed=8,000/47,085
+processed=8,512/47,085
+processed=9,024/47,085
+processed=9,536/47,085
+processed=10,048/47,085
+processed=10,560/47,085
+processed=11,008/47,085
+processed=11,520/47,085
+processed=12,032/47,085
+processed=12,544/47,085
+processed=13,056/47,085
+processed=13,504/47,085
+processed=14,016/47,085
+processed=14,528/47,085
+processed=15,040/47,085
+processed=15,552/47,085
+processed=16,000/47,085
+processed=16,512/47,085
+processed=17,024/47,085
+processed=17,536/47,085
+processed=18,048/47,085
+processed=18,560/47,085
+processed=19,008/47,085
+processed=19,520/47,085
+processed=20,032/47,085
+processed=20,544/47,085
+processed=21,056/47,085
+processed=21,504/47,085
+processed=22,016/47,085
+processed=22,528/47,085
+processed=23,040/47,085
+processed=23,552/47,085
+processed=24,000/47,085
+processed=24,512/47,085
+processed=25,024/47,085
+processed=25,536/47,085
+processed=26,048/47,085
+processed=26,560/47,085
+processed=27,008/47,085
+processed=27,520/47,085
+processed=28,032/47,085
+processed=28,544/47,085
+processed=29,056/47,085
+processed=29,504/47,085
+processed=30,016/47,085
+processed=30,528/47,085
+processed=31,040/47,085
+processed=31,552/47,085
+processed=32,000/47,085
+processed=32,512/47,085
+processed=33,024/47,085
+processed=33,536/47,085
+processed=34,048/47,085
+processed=34,560/47,085
+processed=35,008/47,085
+processed=35,520/47,085
+processed=36,032/47,085
+processed=36,544/47,085
+processed=37,056/47,085
+processed=37,504/47,085
+processed=38,016/47,085
+processed=38,528/47,085
+processed=39,040/47,085
+processed=39,552/47,085
+processed=40,000/47,085
+processed=40,512/47,085
+processed=41,024/47,085
+processed=41,536/47,085
+processed=42,048/47,085
+processed=42,560/47,085
+processed=43,008/47,085
+processed=43,520/47,085
+processed=44,032/47,085
+processed=44,544/47,085
+processed=45,056/47,085
+processed=45,504/47,085
+processed=46,016/47,085
+processed=46,528/47,085
+processed=47,040/47,085
+processed=47,085/47,085
+complete: artifacts/joint_frame_predictions/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed44/chrxtrain/w1/chrX_plus_vector_scaled
+written=2,500,000/23,542,271
+written=5,000,000/23,542,271
+written=7,500,000/23,542,271
+written=10,000,000/23,542,271
+written=12,500,000/23,542,271
+written=15,000,000/23,542,271
+written=17,500,000/23,542,271
+written=20,000,000/23,542,271
+written=22,500,000/23,542,271
+written=23,542,271/23,542,271
+complete: artifacts/joint_frame_predictions/coleoptera_w1_quality_order_lr1e4_shuffle_v1/seed44/chrxtrain/w1/chrX_plus_vector_scaled/chrX_plus_joint_frame_probabilities_vector.tsv
+[2026-12-18T14:32:23-05:00] UniAnn: /home/bchen103/UniAnn-latest @ 08eaf15 (fixed usage)
+[2026-12-18T14:32:23-05:00] seed 44 (best): UniAnn (built-in coding-frame scaling) + strict gffcompare
++ /home/bchen103/UniAnn-latest/bin/uniann.sh -f genome.fa -c coding.txt -s scores.txt -n

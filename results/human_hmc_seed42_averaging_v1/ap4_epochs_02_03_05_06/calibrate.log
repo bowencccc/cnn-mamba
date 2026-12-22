@@ -1,0 +1,38 @@
+batches=500/8,647 sampled=127,954
+batches=1,000/8,647 sampled=255,927
+batches=1,500/8,647 sampled=383,880
+batches=2,000/8,647 sampled=511,815
+batches=2,500/8,647 sampled=639,714
+batches=3,000/8,647 sampled=767,697
+batches=3,500/8,647 sampled=895,652
+batches=4,000/8,647 sampled=1,023,604
+batches=4,500/8,647 sampled=1,151,570
+batches=5,000/8,647 sampled=1,279,520
+batches=5,500/8,647 sampled=1,407,484
+batches=6,000/8,647 sampled=1,535,449
+batches=6,500/8,647 sampled=1,663,409
+batches=7,000/8,647 sampled=1,791,372
+batches=7,500/8,647 sampled=1,919,299
+batches=8,000/8,647 sampled=2,047,267
+batches=8,500/8,647 sampled=2,175,181
+batches=8,647/8,647 sampled=2,212,576
+{
+  "temperature": 0.8702508600309204,
+  "diagnostic_group_balanced_temperature": 1.3215170571412833,
+  "before": {
+    "nll": 0.3827762007713318,
+    "brier": 0.1819457709789276,
+    "ece": 0.07614179700613022,
+    "mean_max_probability": 0.8460367321968079,
+    "fraction_max_ge_0.99": 0.02818976528942585
+  },
+  "after": {
+    "nll": 0.37683409452438354,
+    "brier": 0.17747211456298828,
+    "ece": 0.03568267077207565,
+    "mean_max_probability": 0.8761656284332275,
+    "fraction_max_ge_0.99": 0.031511686742305756
+  },
+  "argmax_changes": 0,
+  "output": "artifacts/joint_frame_predictions/human_hmc_seed42_averaging_v1/ap4_epochs_02_03_05_06/calibration/temperature.json"
+}

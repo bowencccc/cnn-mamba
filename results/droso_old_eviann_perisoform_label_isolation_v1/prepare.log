@@ -1,0 +1,17 @@
+parsing annotations
+[w10:train] 2L: 8,217
+[w10:train] 2R: 9,926
+[w10:train] 3R: 11,542
+[w10:train] 4: 726
+[w10:train] Y: 110
+[w10:test] X: 7,977
+[
+  {
+    "cell": "w10",
+    "windows": {
+      "train": 30521,
+      "test": 7977,
+      "val": 5056
+    }
+  }
+]
