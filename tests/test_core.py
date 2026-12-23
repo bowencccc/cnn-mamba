@@ -542,6 +542,42 @@ class CoreTests(unittest.TestCase):
             self.assertTrue(torch.equal(generator.get_state(), shuffle_state))
             self.assertTrue(torch.equal(worker_generator.get_state(), expected_worker))
 
+    def test_restore_puts_back_the_cpu_rng_stream(self):
+        """The CPU RNG state is restored, so dropout and init draws continue."""
+        generator = torch.Generator().manual_seed(1)
+        torch.manual_seed(99)
+        saved_cpu = torch.get_rng_state()
+        expected = torch.rand(4)
+        torch.manual_seed(1234)  # a resumed process starts somewhere else entirely
+        restore_rng_state({"cpu_rng_state": saved_cpu}, generator, generator, 42)
+        torch.testing.assert_close(torch.rand(4), expected)
+
+    @unittest.skipUnless(torch.cuda.is_available(), "needs CUDA")
+    def test_restore_puts_back_the_cuda_rng_stream(self):
+        """The CUDA RNG state is restored, which is what repeats dropout masks on resume."""
+        generator = torch.Generator().manual_seed(1)
+        torch.cuda.manual_seed_all(99)
+        saved = torch.cuda.get_rng_state_all()
+        dropout = torch.nn.Dropout(0.5)
+        reference = dropout(torch.ones(256, device="cuda"))
+        torch.cuda.manual_seed_all(1234)
+        restore_rng_state({"cuda_rng_state": saved}, generator, generator, 42)
+        torch.testing.assert_close(dropout(torch.ones(256, device="cuda")), reference)
+
+    def test_restore_skips_a_cuda_state_from_another_host(self):
+        """A state list that does not match the device count is reported, not restored."""
+        generator = torch.Generator().manual_seed(1)
+        logger = SimpleNamespace(messages=[])
+        logger.warning = logger.messages.append
+        states = [torch.zeros(16, dtype=torch.uint8) for _ in range(4)]
+        with patch("torch.cuda.is_available", return_value=True), \
+                patch("torch.cuda.device_count", return_value=1), \
+                patch("torch.cuda.set_rng_state_all", side_effect=AssertionError) as restore:
+            restore_rng_state({"cuda_rng_state": states}, generator, generator, 42, logger)
+        restore.assert_not_called()
+        self.assertEqual(len(logger.messages), 1)
+        self.assertIn("4 CUDA RNG states", logger.messages[0])
+
     def test_averaging_drops_every_resumable_state(self):
         """An averaged checkpoint stays an inference artifact: no optimizer or RNG state."""
         resumable = {
