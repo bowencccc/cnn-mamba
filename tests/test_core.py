@@ -564,19 +564,36 @@ class CoreTests(unittest.TestCase):
         restore_rng_state({"cuda_rng_state": saved}, generator, generator, 42)
         torch.testing.assert_close(dropout(torch.ones(256, device="cuda")), reference)
 
-    def test_restore_skips_a_cuda_state_from_another_host(self):
-        """A state list that does not match the device count is reported, not restored."""
+    def test_restore_takes_the_training_device_from_another_host(self):
+        """A state list from a host with another GPU count still restores the training device."""
         generator = torch.Generator().manual_seed(1)
         logger = SimpleNamespace(messages=[])
-        logger.warning = logger.messages.append
-        states = [torch.zeros(16, dtype=torch.uint8) for _ in range(4)]
+        logger.info = logger.messages.append
+        states = [torch.full((16,), index, dtype=torch.uint8) for index in range(4)]
         with patch("torch.cuda.is_available", return_value=True), \
                 patch("torch.cuda.device_count", return_value=1), \
-                patch("torch.cuda.set_rng_state_all", side_effect=AssertionError) as restore:
+                patch("torch.cuda.set_rng_state_all", side_effect=AssertionError) as restore_all, \
+                patch("torch.cuda.set_rng_state") as restore_one:
             restore_rng_state({"cuda_rng_state": states}, generator, generator, 42, logger)
-        restore.assert_not_called()
+        restore_all.assert_not_called()
+        restore_one.assert_called_once()
+        self.assertTrue(torch.equal(restore_one.call_args.args[0], states[0]))
         self.assertEqual(len(logger.messages), 1)
         self.assertIn("4 CUDA RNG states", logger.messages[0])
+
+    @unittest.skipUnless(torch.cuda.is_available(), "needs CUDA")
+    def test_restore_from_another_host_repeats_the_dropout_mask(self):
+        """The salvaged state is the one the training device needs."""
+        generator = torch.Generator().manual_seed(1)
+        torch.cuda.manual_seed_all(99)
+        saved = torch.cuda.get_rng_state_all()
+        dropout = torch.nn.Dropout(0.5)
+        reference = dropout(torch.ones(256, device="cuda"))
+        torch.cuda.manual_seed_all(1234)
+        # A checkpoint written where more devices were visible than there are here.
+        padded = saved + [torch.zeros_like(saved[0]) for _ in range(torch.cuda.device_count() + 1)]
+        restore_rng_state({"cuda_rng_state": padded}, generator, generator, 42)
+        torch.testing.assert_close(dropout(torch.ones(256, device="cuda")), reference)
 
     def test_averaging_drops_every_resumable_state(self):
         """An averaged checkpoint stays an inference artifact: no optimizer or RNG state."""

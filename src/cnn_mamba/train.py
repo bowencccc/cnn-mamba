@@ -98,11 +98,18 @@ def restore_rng_state(saved, generator, worker_generator, seed, logger=None):
         states = saved["cuda_rng_state"]
         if len(states) == torch.cuda.device_count():
             torch.cuda.set_rng_state_all(states)
-        elif logger is not None:
-            logger.warning(
-                f"checkpoint holds {len(states)} CUDA RNG states but this host has "
-                f"{torch.cuda.device_count()} devices; not restoring them"
-            )
+        elif states:
+            # Resumed on a host with a different GPU count. Training runs on one device, the
+            # current one, and the saving process wrote its own current device first, so putting
+            # that state back is what reproduces the dropout stream; the rest belonged to devices
+            # this run does not touch.
+            torch.cuda.set_rng_state(states[0])
+            if logger is not None:
+                logger.info(
+                    f"checkpoint holds {len(states)} CUDA RNG states but this host has "
+                    f"{torch.cuda.device_count()} devices; restored the first onto the "
+                    "training device"
+                )
 
 
 def ap_or_loss_stop_decision(
