@@ -19,7 +19,10 @@
 #      UNIANN_JOBS (max concurrent UniAnn runs, default 6),
 #      JOBS_TSV (optional: "subtag<TAB>checkpoint" lines evaluated instead of
 #      SEEDS x EPOCHS; outputs under OUTPUT_TAG/subtag),
-#      EVAL_CHROMS (default "chrX chr3L")
+#      EVAL_CHROMS (default "chrX chr3L"),
+#      CELL (default w1; w10 for 10 kb windows), EVAL_BATCH (default 64; use 8 for w10),
+#      PRECISION (default fp32 = the pre-PR #6 scoring; bf16 is the scoring default of
+#      score_chromosome / score_joint_frame_chromosome on main)
 
 set -euo pipefail
 
@@ -32,10 +35,11 @@ seeds="${SEEDS:-42 43 44 45 46}"
 epochs="${EPOCHS:-3 4 5 6 7 8 9 10}"
 uniann_jobs="${UNIANN_JOBS:-6}"
 eval_chroms="${EVAL_CHROMS:-chrX chr3L}"
-data_root="$repo_dir/${PROCESSED_ROOT:-data/processed/coleoptera_eviann_w1_perisoform_v1}/w1"
+data_root="$repo_dir/${PROCESSED_ROOT:-data/processed/coleoptera_eviann_w1_perisoform_v1}/${CELL:-w1}"
 fasta="$repo_dir/data/raw/dmel_genome.fa"
 eval3l="$repo_dir/data/processed/dmel_3l_plus_eval_v1"
-batch_size=64
+batch_size="${EVAL_BATCH:-64}"
+precision="${PRECISION:-fp32}"
 
 export PYTHONPATH="$repo_dir/src${PYTHONPATH:+:$PYTHONPATH}"
 cd "$repo_dir"
@@ -95,7 +99,7 @@ while IFS=$'\t' read -r -u 3 subtag checkpoint; do
                 log "$subtag $name: site scores"
                 "$python_bin" -m cnn_mamba.score_chromosome --checkpoint "$checkpoint" \
                     --output-dir "$score_dir" --fasta "$fasta" --chrom "$acc" \
-                    --display-chrom "$display" --batch-size "$batch_size" > "$result_dir/score_$name.log" 2>&1
+                    --display-chrom "$display" --batch-size "$batch_size" --precision "$precision" > "$result_dir/score_$name.log" 2>&1
                 "$python_bin" -m cnn_mamba.evaluate_candidates --score-dir "$score_dir" \
                     --reference-gtf data/raw/dmel_reference.gtf --fasta "$fasta" --chrom "$acc" \
                     --output "$score_dir/candidate_auprc.tsv" >> "$result_dir/score_$name.log" 2>&1
@@ -107,7 +111,7 @@ while IFS=$'\t' read -r -u 3 subtag checkpoint; do
                 log "$subtag $name: joint-frame scores"
                 "$python_bin" -m cnn_mamba.score_joint_frame_chromosome --checkpoint "$checkpoint" \
                     --fasta "$fasta" --chrom "$acc" --display-chrom "$display" \
-                    --output-dir "$prediction_dir" --batch-size "$batch_size" \
+                    --output-dir "$prediction_dir" --batch-size "$batch_size" --precision "$precision" \
                     --vector-calibration-json "$vector_dir/vector_scaling.json" > "$result_dir/frame_$name.log" 2>&1
             fi
             # Keep the TSV header: UniAnn counts rows, and the header row supplies the

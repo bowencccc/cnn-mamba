@@ -1,0 +1,19 @@
+processed=504/4,709
+processed=1,000/4,709
+processed=1,504/4,709
+processed=2,000/4,709
+processed=2,504/4,709
+processed=3,000/4,709
+processed=3,504/4,709
+processed=4,000/4,709
+processed=4,504/4,709
+processed=4,709/4,709
+complete: artifacts/scores/hmc_old_recipe_dmel_seed45_avg_v1/ap2/chrX
+donor: AUPRC=0.951010 positives=3,403/1,236,362
+acceptor: AUPRC=0.948555 positives=3,438/1,245,749
+start: AUPRC=0.825685 positives=1,281/411,520
+stop: AUPRC=0.874734 positives=1,265/1,060,569
+mean AUPRC=0.899996: /home/bchen103/cnn-mamba/artifacts/scores/hmc_old_recipe_dmel_seed45_avg_v1/ap2/chrX/candidate_auprc.tsv
+motif audit passed: {'donor': {'matches': 1236362, 'total': 1236362, 'fraction': 1.0}, 'acceptor': {'matches': 1245749, 'total': 1245749, 'fraction': 1.0}, 'start': {'matches': 411520, 'total': 411520, 'fraction': 1.0}, 'stop': {'matches': 1060569, 'total': 1060569, 'fraction': 1.0}}
+chrX_plus_scores.tsv: 3,954,200/3,954,200 rows, 99,925 rows/s
+finished in 0.7 min: /home/bchen103/cnn-mamba/artifacts/scores/hmc_old_recipe_dmel_seed45_avg_v1/ap2/chrX/chrX_plus_scores.tsv

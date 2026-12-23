@@ -1,0 +1,10 @@
+run	checkpoint	chrX_mean_AUPRC	UniAnn_sn	UniAnn_pr	UniAnn_f1	EviAnn+UniAnn_sn	EviAnn+UniAnn_pr	EviAnn+UniAnn_f1
+H+M+C seed 45 (11 ep)	best_ep08	0.8948	64.90	74.50	69.37	78.30	86.70	82.29
+H+M+C seed 45 (11 ep)	ap2	0.9000	68.50	76.10	72.10	79.90	86.40	83.02
+H+M+C seed 45 (11 ep)	ap3	0.9004	68.30	76.10	71.99	80.10	86.80	83.32
+H+M+C seed 46 (15 ep)	best_ep01	0.9082	73.80	76.80	75.27	83.20	86.20	84.67
+H+M+C seed 46 (15 ep)	ap2	0.9141	76.40	77.60	77.00	84.50	86.00	85.24
+H+M+C seed 46 (15 ep)	ap3	0.9191	75.80	76.50	76.15	84.70	85.80	85.25
+Human annotation (old)	best_ep06	0.9020	66.60	74.10	70.15	81.20	87.10	84.05
+Human annotation (old)	ap2	0.9112	72.30	77.90	75.00	82.60	87.20	84.84
+Human annotation (old)	ap3	0.9127	72.80	78.50	75.54	82.30	87.10	84.63

@@ -1,0 +1,22 @@
+batches=500/632 sampled=127,977
+batches=632/632 sampled=161,759
+{
+  "temperature": 1.0080201364376071,
+  "diagnostic_group_balanced_temperature": 0.9573320634756041,
+  "before": {
+    "nll": 0.07958420366048813,
+    "brier": 0.04279279336333275,
+    "ece": 0.0032361112534999847,
+    "mean_max_probability": 0.9749852418899536,
+    "fraction_max_ge_0.99": 0.775610625743866
+  },
+  "after": {
+    "nll": 0.07957815378904343,
+    "brier": 0.04277779534459114,
+    "ece": 0.002938908524811268,
+    "mean_max_probability": 0.974635660648346,
+    "fraction_max_ge_0.99": 0.771073043346405
+  },
+  "argmax_changes": 0,
+  "output": "artifacts/joint_frame_predictions/humanonly_epoch10_dmel_w10_avg_v1/ap3/calibration/temperature.json"
+}

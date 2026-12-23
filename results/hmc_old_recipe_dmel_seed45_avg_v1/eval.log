@@ -1,0 +1,16 @@
+[2026-12-22T17:27:02-05:00] best_ep08: vector scaling (3L validation windows)
+[2026-12-22T17:32:22-05:00] best_ep08 chrX: site scores
+[2026-12-22T17:35:52-05:00] best_ep08 chrX: joint-frame scores
+[2026-12-22T17:51:02-05:00] best_ep08 chrX: UniAnn (background)
+[2026-12-22T17:51:02-05:00] ap2: vector scaling (3L validation windows)
+[2026-12-22T17:56:52-05:00] ap2 chrX: site scores
+[2026-12-22T18:00:29-05:00] ap2 chrX: joint-frame scores
+[2026-12-22T18:06:00-05:00] best_ep08 chrX: UniAnn done
+[2026-12-22T18:14:30-05:00] ap2 chrX: UniAnn (background)
+[2026-12-22T18:14:30-05:00] ap3: vector scaling (3L validation windows)
+[2026-12-22T18:21:07-05:00] ap3 chrX: site scores
+[2026-12-22T18:24:40-05:00] ap3 chrX: joint-frame scores
+[2026-12-22T18:27:01-05:00] ap2 chrX: UniAnn done
+[2026-12-22T18:32:37-05:00] ap3 chrX: UniAnn (background)
+[2026-12-22T18:40:00-05:00] ap3 chrX: UniAnn done
+[2026-12-22T18:40:00-05:00] gap selection evaluation complete
