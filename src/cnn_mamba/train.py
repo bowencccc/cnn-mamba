@@ -80,6 +80,10 @@ def restore_rng_state(saved, generator, worker_generator, seed, logger=None):
     restored here, which is the state a resumed run has to continue; the identity check also
     covers resuming a checkpoint written at another worker count, whose saved worker state is not
     this run's shuffling state.
+
+    Only the training device's CUDA state is carried: this trainer runs on one device, and data
+    parallelism would give each process one of its own, so a per-device list would buy nothing
+    and would have to guess what to do when the host's GPU count changed.
     """
     if "data_generator_state" in saved:
         generator.set_state(saved["data_generator_state"])
@@ -95,21 +99,7 @@ def restore_rng_state(saved, generator, worker_generator, seed, logger=None):
     if "cpu_rng_state" in saved:
         torch.set_rng_state(saved["cpu_rng_state"])
     if saved.get("cuda_rng_state") is not None and torch.cuda.is_available():
-        states = saved["cuda_rng_state"]
-        if len(states) == torch.cuda.device_count():
-            torch.cuda.set_rng_state_all(states)
-        elif states:
-            # Resumed on a host with a different GPU count. Training runs on one device, the
-            # current one, and the saving process wrote its own current device first, so putting
-            # that state back is what reproduces the dropout stream; the rest belonged to devices
-            # this run does not touch.
-            torch.cuda.set_rng_state(states[0])
-            if logger is not None:
-                logger.info(
-                    f"checkpoint holds {len(states)} CUDA RNG states but this host has "
-                    f"{torch.cuda.device_count()} devices; restored the first onto the "
-                    "training device"
-                )
+        torch.cuda.set_rng_state(saved["cuda_rng_state"])
 
 
 def ap_or_loss_stop_decision(
@@ -2117,7 +2107,7 @@ def main():
             "worker_generator_state": worker_generator.get_state(),
             "cpu_rng_state": torch.get_rng_state(),
             "cuda_rng_state": (
-                torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None
+                torch.cuda.get_rng_state() if torch.cuda.is_available() else None
             ),
             "optimizer_step": optimizer_step,
             "history": history,
