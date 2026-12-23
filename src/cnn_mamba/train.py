@@ -17,7 +17,7 @@ import torch.nn.functional as F
 from torch.amp import GradScaler, autocast
 
 AMP_DTYPE = torch.bfloat16  # set from --amp-dtype in main()
-from torch.utils.data import DataLoader, Dataset, Sampler
+from torch.utils.data import DataLoader, Dataset, RandomSampler, Sampler
 
 from .model import SpliceMamba
 from .common import (
@@ -38,6 +38,38 @@ def load_weights_checkpoint(path):
     """Safely load project checkpoints whose metadata may contain PosixPath."""
     with torch.serialization.safe_globals([PosixPath]):
         return torch.load(path, map_location="cpu", weights_only=True)
+
+
+def training_sampler_and_generator(dataset, custom_sampler, generator, seed, workers):
+    """Split the shuffling stream from the DataLoader's worker base seed.
+
+    Every DataLoader iterator draws one int64 worker base seed from the generator it is handed.
+    With ``--workers > 0`` the workers are persistent, so that happens once per process: sharing
+    one generator between the draw and the shuffling sampler made a resumed process spend a draw
+    that an uninterrupted process had already spent, and every later permutation diverged. The
+    loader therefore gets a generator of its own here, seeded by a draw taken in the same
+    position the loader used to take it, so that a fresh run reproduces the batch order of the
+    previous code; on resume the caller restores both generator states and draws nothing, which
+    is what puts a resumed run on the batch order of an uninterrupted one.
+
+    ``--workers 0`` builds a fresh iterator, and so draws a base seed, every epoch. That pattern
+    is the same in an uninterrupted and in a resumed process, so there is nothing to separate and
+    the loader keeps ``generator`` itself, exactly as before. (It does mean one seed shuffles
+    differently at different worker counts, which this function does not change.)
+    """
+    worker_generator = torch.Generator()
+    worker_generator.manual_seed(seed)
+    if custom_sampler is not None:
+        # A custom sampler already consumes `generator`, and the old code left the loader's own
+        # generator unset in that case, so no draw belongs here.
+        return custom_sampler, worker_generator
+    sampler = RandomSampler(dataset, generator=generator)
+    if workers == 0:
+        return sampler, generator
+    worker_generator.manual_seed(
+        int(torch.empty((), dtype=torch.int64).random_(generator=generator).item())
+    )
+    return sampler, worker_generator
 
 
 def ap_or_loss_stop_decision(
@@ -1313,10 +1345,14 @@ def main():
         train_sampler = IsoformGroupSampler(train_data.files, generator)
     else:
         train_sampler = None
+    train_dataset = CountedWindows(train_data, args) if args.grad_accum > 1 else train_data
+    train_sampler, worker_generator = training_sampler_and_generator(
+        train_dataset, train_sampler, generator, args.seed, args.workers
+    )
     train_loader = DataLoader(
-        CountedWindows(train_data, args) if args.grad_accum > 1 else train_data,
-        batch_size=args.batch_size, sampler=train_sampler, shuffle=train_sampler is None,
-        generator=generator if train_sampler is None else None,
+        train_dataset,
+        batch_size=args.batch_size, sampler=train_sampler, shuffle=False,
+        generator=worker_generator,
         drop_last=True, **loader_kwargs,
     )
     val_loader = None if val_data is None else DataLoader(
@@ -1575,6 +1611,25 @@ def main():
             scaler.load_state_dict(saved["scaler_state_dict"])
         if "data_generator_state" in saved:
             generator.set_state(saved["data_generator_state"])
+        if "worker_generator_state" in saved:
+            worker_generator.set_state(saved["worker_generator_state"])
+        else:
+            # Checkpoint from before the generators were split: its worker base seed cannot be
+            # recovered, but not drawing one here is what keeps the shuffling stream aligned with
+            # an uninterrupted run. Worker seeds differ from the original process, which no
+            # dataset here depends on.
+            worker_generator.manual_seed(args.seed)
+        if "cpu_rng_state" in saved:
+            torch.set_rng_state(saved["cpu_rng_state"])
+        if saved.get("cuda_rng_state") is not None and torch.cuda.is_available():
+            states = saved["cuda_rng_state"]
+            if len(states) == torch.cuda.device_count():
+                torch.cuda.set_rng_state_all(states)
+            else:
+                logger.warning(
+                    f"checkpoint holds {len(states)} CUDA RNG states but this host has "
+                    f"{torch.cuda.device_count()} devices; not restoring them"
+                )
         history = saved.get("history", [])
         saved_best = saved.get("best_validation_mean_AP")
         best_score = float(
@@ -2039,6 +2094,11 @@ def main():
             "plateau_base_lr": plateau_base_lr,
             "scaler_state_dict": scaler.state_dict(),
             "data_generator_state": generator.get_state(),
+            "worker_generator_state": worker_generator.get_state(),
+            "cpu_rng_state": torch.get_rng_state(),
+            "cuda_rng_state": (
+                torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None
+            ),
             "optimizer_step": optimizer_step,
             "history": history,
             "mean_AP": mean_ap,

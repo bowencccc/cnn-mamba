@@ -18,6 +18,7 @@ from cnn_mamba.human_site_quality import (
     CodingSpanIndex, average_precision, cross_fitted_threshold_metrics,
     threshold_for_precision,
 )
+from cnn_mamba.average_checkpoints import main as average_checkpoints_main
 from cnn_mamba.model import SpliceMamba
 from cnn_mamba.mlm_pretrain import CNNMambaMLM, corrupt_for_mlm
 from cnn_mamba.prepare_droso import (
@@ -27,7 +28,7 @@ from cnn_mamba.score_chromosome import SiteScoreWriter, encode, keep_bounds, mas
 from cnn_mamba.train import (
     ap_or_loss_stop_decision, restore_lr_scheduler, PUDataset, training_batches,
     accumulation_groups, boundary_weighted_cds_loss, CountedWindows, loss_counts,
-    candidate_count, candidate_loss,
+    candidate_count, candidate_loss, training_sampler_and_generator,
     cosine_learning_rate, masked_phase_loss, group_balanced_joint_frame_loss,
     shared_backbone_gradient_norm,
 )
@@ -408,6 +409,126 @@ class CoreTests(unittest.TestCase):
                 self.assertEqual(scales.keys(), target.keys())
                 for key in target:
                     self.assertAlmostEqual(scales[key], target[key], places=6)
+
+    def test_fresh_shuffle_order_matches_the_shared_generator(self):
+        """A fresh run keeps the batch order the shared-generator code produced."""
+        data = torch.utils.data.TensorDataset(torch.arange(16))
+        for workers in (0, 2):
+            legacy_generator = torch.Generator().manual_seed(42)
+            legacy = torch.utils.data.DataLoader(
+                data, batch_size=4, shuffle=True, generator=legacy_generator,
+                num_workers=workers, persistent_workers=workers > 0,
+                timeout=30 if workers else 0, drop_last=True,
+            )
+            generator = torch.Generator().manual_seed(42)
+            sampler, worker_generator = training_sampler_and_generator(
+                data, None, generator, 42, workers
+            )
+            current = torch.utils.data.DataLoader(
+                data, batch_size=4, sampler=sampler, shuffle=False,
+                generator=worker_generator, num_workers=workers,
+                persistent_workers=workers > 0, timeout=30 if workers else 0,
+                drop_last=True,
+            )
+            for _ in range(3):
+                self.assertEqual(
+                    [batch[0].tolist() for batch in current],
+                    [batch[0].tolist() for batch in legacy],
+                )
+
+    def test_resumed_shuffle_order_matches_uninterrupted(self):
+        """Restoring both generator states puts a resumed run on the same batch order."""
+        data = torch.utils.data.TensorDataset(torch.arange(16))
+
+        def loader(sampler, worker_generator, workers):
+            return torch.utils.data.DataLoader(
+                data, batch_size=4, sampler=sampler, shuffle=False,
+                generator=worker_generator, num_workers=workers,
+                persistent_workers=workers > 0, timeout=30 if workers else 0,
+                drop_last=True,
+            )
+
+        for workers in (0, 2):
+            generator = torch.Generator().manual_seed(42)
+            sampler, worker_generator = training_sampler_and_generator(
+                data, None, generator, 42, workers
+            )
+            uninterrupted = loader(sampler, worker_generator, workers)
+            orders, checkpoint = [], None
+            for epoch in range(6):
+                orders.append([batch[0].tolist() for batch in uninterrupted])
+                if epoch == 2:  # what the trainer writes at the end of the epoch
+                    checkpoint = {
+                        "data_generator_state": generator.get_state(),
+                        "worker_generator_state": worker_generator.get_state(),
+                    }
+
+            # A resumed process: fresh objects, states restored, no fresh draw.
+            generator = torch.Generator().manual_seed(42)
+            sampler, worker_generator = training_sampler_and_generator(
+                data, None, generator, 42, workers
+            )
+            generator.set_state(checkpoint["data_generator_state"])
+            worker_generator.set_state(checkpoint["worker_generator_state"])
+            resumed = loader(sampler, worker_generator, workers)
+            self.assertEqual(
+                [[batch[0].tolist() for batch in resumed] for _ in range(3)],
+                orders[3:],
+            )
+
+    def test_single_process_loader_keeps_the_shared_generator(self):
+        """With --workers 0 nothing is split: the loader keeps the shuffling generator."""
+        data = torch.utils.data.TensorDataset(torch.arange(16))
+        generator = torch.Generator().manual_seed(42)
+        _, worker_generator = training_sampler_and_generator(data, None, generator, 42, 0)
+        self.assertIs(worker_generator, generator)
+
+    def test_custom_sampler_keeps_its_own_draws(self):
+        """With a custom sampler the shuffling stream is untouched, as before."""
+        data = torch.utils.data.TensorDataset(torch.arange(16))
+        generator = torch.Generator().manual_seed(42)
+        reference = torch.Generator().manual_seed(42)
+        sampler = torch.utils.data.SequentialSampler(data)
+        returned, worker_generator = training_sampler_and_generator(
+            data, sampler, generator, 42, 2
+        )
+        self.assertIs(returned, sampler)
+        self.assertTrue(torch.equal(generator.get_state(), reference.get_state()))
+        self.assertTrue(torch.equal(
+            worker_generator.get_state(), torch.Generator().manual_seed(42).get_state()
+        ))
+
+    def test_averaging_drops_every_resumable_state(self):
+        """An averaged checkpoint stays an inference artifact: no optimizer or RNG state."""
+        resumable = {
+            "optimizer_state_dict": {"state": {}},
+            "scaler_state_dict": {"scale": torch.tensor(1.0)},
+            "data_generator_state": torch.Generator().get_state(),
+            "worker_generator_state": torch.Generator().get_state(),
+            "cpu_rng_state": torch.get_rng_state(),
+            "cuda_rng_state": [torch.zeros(16, dtype=torch.uint8)],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sources = []
+            for index, value in enumerate((1.0, 3.0)):
+                path = root / f"epoch_{index}.pt"
+                torch.save(
+                    {"epoch": index, "model_state_dict": {"w": torch.full((2,), value)},
+                     "config": {"architecture": "cnn_mamba"}, **resumable},
+                    path,
+                )
+                sources.append(str(path))
+            output = root / "averaged.pt"
+            with patch("sys.argv", ["average_checkpoints", "--checkpoints", *sources,
+                                    "--output", str(output)]):
+                average_checkpoints_main()
+            averaged = torch.load(output, map_location="cpu", weights_only=False)
+            torch.testing.assert_close(
+                averaged["model_state_dict"]["w"], torch.full((2,), 2.0)
+            )
+            for key in resumable:
+                self.assertNotIn(key, averaged)
 
     def test_model_shapes_without_mamba_layers(self):
         model = SpliceMamba(d_model=16, d_state=8, n_layers=0, dropout=0.0,
