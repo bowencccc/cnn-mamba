@@ -29,6 +29,7 @@ from cnn_mamba.train import (
     ap_or_loss_stop_decision, restore_lr_scheduler, PUDataset, training_batches,
     accumulation_groups, boundary_weighted_cds_loss, CountedWindows, loss_counts,
     candidate_count, candidate_loss, training_sampler_and_generator,
+    restore_rng_state,
     cosine_learning_rate, masked_phase_loss, group_balanced_joint_frame_loss,
     shared_backbone_gradient_norm,
 )
@@ -497,6 +498,49 @@ class CoreTests(unittest.TestCase):
         self.assertTrue(torch.equal(
             worker_generator.get_state(), torch.Generator().manual_seed(42).get_state()
         ))
+
+    def test_restore_keeps_the_shuffle_stream_when_nothing_was_split(self):
+        """--workers 0 shares the shuffling generator: restoring must not reseed it."""
+        data = torch.utils.data.TensorDataset(torch.arange(16))
+        for saved in (
+            {},  # checkpoint written before the generators were split
+            {"worker_generator_state": torch.Generator().manual_seed(7).get_state()},
+        ):
+            generator = torch.Generator().manual_seed(42)
+            sampler, worker_generator = training_sampler_and_generator(
+                data, None, generator, 42, 0
+            )
+            self.assertIs(worker_generator, generator)
+            expected = torch.Generator().manual_seed(42)
+            torch.randperm(16, generator=expected)  # one epoch consumed before the checkpoint
+            state = expected.get_state()
+            restore_rng_state(
+                {"data_generator_state": state, **saved}, generator, worker_generator, 42
+            )
+            self.assertTrue(torch.equal(generator.get_state(), state))
+            self.assertEqual(
+                torch.randperm(16, generator=generator).tolist(),
+                torch.randperm(16, generator=expected).tolist(),
+            )
+
+    def test_restore_reseeds_a_separate_worker_generator(self):
+        """With workers the loader has its own generator, restored or seeded from --seed."""
+        data = torch.utils.data.TensorDataset(torch.arange(16))
+        shuffle_state = torch.Generator().manual_seed(42).get_state()
+        saved_worker = torch.Generator().manual_seed(7).get_state()
+        for saved, expected_worker in (
+            ({}, torch.Generator().manual_seed(42).get_state()),
+            ({"worker_generator_state": saved_worker}, saved_worker),
+        ):
+            generator = torch.Generator().manual_seed(1)
+            _, worker_generator = training_sampler_and_generator(data, None, generator, 42, 2)
+            self.assertIsNot(worker_generator, generator)
+            restore_rng_state(
+                {"data_generator_state": shuffle_state, **saved},
+                generator, worker_generator, 42,
+            )
+            self.assertTrue(torch.equal(generator.get_state(), shuffle_state))
+            self.assertTrue(torch.equal(worker_generator.get_state(), expected_worker))
 
     def test_averaging_drops_every_resumable_state(self):
         """An averaged checkpoint stays an inference artifact: no optimizer or RNG state."""

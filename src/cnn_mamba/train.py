@@ -72,6 +72,39 @@ def training_sampler_and_generator(dataset, custom_sampler, generator, seed, wor
     return sampler, worker_generator
 
 
+def restore_rng_state(saved, generator, worker_generator, seed, logger=None):
+    """Put the RNG streams of a resumed run back where the checkpoint left them.
+
+    ``worker_generator`` is the shuffling ``generator`` itself whenever nothing was separated
+    (``--workers 0`` with no custom sampler). Reseeding it then would discard the shuffle state
+    restored here, which is the state a resumed run has to continue; the identity check also
+    covers resuming a checkpoint written at another worker count, whose saved worker state is not
+    this run's shuffling state.
+    """
+    if "data_generator_state" in saved:
+        generator.set_state(saved["data_generator_state"])
+    if worker_generator is not generator:
+        if "worker_generator_state" in saved:
+            worker_generator.set_state(saved["worker_generator_state"])
+        else:
+            # Checkpoint from before the generators were split: its worker base seed cannot be
+            # recovered, but not drawing one from the shuffling stream is what keeps that stream
+            # aligned with an uninterrupted run. Worker seeds then differ from the original
+            # process, which no dataset here depends on.
+            worker_generator.manual_seed(seed)
+    if "cpu_rng_state" in saved:
+        torch.set_rng_state(saved["cpu_rng_state"])
+    if saved.get("cuda_rng_state") is not None and torch.cuda.is_available():
+        states = saved["cuda_rng_state"]
+        if len(states) == torch.cuda.device_count():
+            torch.cuda.set_rng_state_all(states)
+        elif logger is not None:
+            logger.warning(
+                f"checkpoint holds {len(states)} CUDA RNG states but this host has "
+                f"{torch.cuda.device_count()} devices; not restoring them"
+            )
+
+
 def ap_or_loss_stop_decision(
     history, patience, min_epochs=0, ap_delta=0.001, loss_delta=1e-5,
 ):
@@ -1609,27 +1642,7 @@ def main():
         optimizer.load_state_dict(saved["optimizer_state_dict"])
         if args.amp and "scaler_state_dict" in saved:
             scaler.load_state_dict(saved["scaler_state_dict"])
-        if "data_generator_state" in saved:
-            generator.set_state(saved["data_generator_state"])
-        if "worker_generator_state" in saved:
-            worker_generator.set_state(saved["worker_generator_state"])
-        else:
-            # Checkpoint from before the generators were split: its worker base seed cannot be
-            # recovered, but not drawing one here is what keeps the shuffling stream aligned with
-            # an uninterrupted run. Worker seeds differ from the original process, which no
-            # dataset here depends on.
-            worker_generator.manual_seed(args.seed)
-        if "cpu_rng_state" in saved:
-            torch.set_rng_state(saved["cpu_rng_state"])
-        if saved.get("cuda_rng_state") is not None and torch.cuda.is_available():
-            states = saved["cuda_rng_state"]
-            if len(states) == torch.cuda.device_count():
-                torch.cuda.set_rng_state_all(states)
-            else:
-                logger.warning(
-                    f"checkpoint holds {len(states)} CUDA RNG states but this host has "
-                    f"{torch.cuda.device_count()} devices; not restoring them"
-                )
+        restore_rng_state(saved, generator, worker_generator, args.seed, logger)
         history = saved.get("history", [])
         saved_best = saved.get("best_validation_mean_AP")
         best_score = float(
