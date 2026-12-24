@@ -1,0 +1,3 @@
+best_ep01	/home/bchen103/hmc_old_recipe_dmel_v1/runs/hmc_seed42_ep003/dmelseed42/chrxtrain/w10/epoch_checkpoints/epoch_001.pt
+ap2	/home/bchen103/hmc_old_recipe_dmel_v1/runs/hmc_seed42_ep003/dmelseed42/chrxtrain/w10/checkpoint_averages/ap2_epochs_01_04.pt
+ap3	/home/bchen103/hmc_old_recipe_dmel_v1/runs/hmc_seed42_ep003/dmelseed42/chrxtrain/w10/checkpoint_averages/ap3_epochs_01_02_04.pt

@@ -1,0 +1,22 @@
+processed=504/4,709
+processed=1,000/4,709
+processed=1,504/4,709
+processed=2,000/4,709
+processed=2,504/4,709
+processed=3,000/4,709
+processed=3,504/4,709
+processed=4,000/4,709
+processed=4,504/4,709
+processed=4,709/4,709
+complete: artifacts/joint_frame_predictions/hmc_seed43_ep007_dmel_w10_avg_v1/ap3/chrX_plus_vector_scaled
+written=2,500,000/23,542,271
+written=5,000,000/23,542,271
+written=7,500,000/23,542,271
+written=10,000,000/23,542,271
+written=12,500,000/23,542,271
+written=15,000,000/23,542,271
+written=17,500,000/23,542,271
+written=20,000,000/23,542,271
+written=22,500,000/23,542,271
+written=23,542,271/23,542,271
+complete: artifacts/joint_frame_predictions/hmc_seed43_ep007_dmel_w10_avg_v1/ap3/chrX_plus_vector_scaled/chrX_plus_joint_frame_probabilities_vector.tsv

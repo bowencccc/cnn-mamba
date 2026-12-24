@@ -1,0 +1,20 @@
+run	checkpoint	chrX_mean_AUPRC	UniAnn_sn	UniAnn_pr	UniAnn_f1	EviAnn+UniAnn_sn	EviAnn+UniAnn_pr	EviAnn+UniAnn_f1
+H+M+C seed 42 (15 ep)	best epoch 01	0.8955	69.3	72.9	71.05	82.2	85.5	83.82
+H+M+C seed 42 (15 ep)	top-2 avg	0.9058	73.9	76.7	75.27	84.4	86.3	85.34
+H+M+C seed 42 (15 ep)	top-3 avg	0.9094	75.0	77.1	76.04	84.4	85.9	85.14
+H+M+C seed 43 (12 ep)	best epoch 10	0.8987	69.2	77.1	72.94	81.1	87.8	84.32
+H+M+C seed 43 (12 ep)	top-2 avg	0.9024	69.3	78.4	73.57	80.7	88.2	84.28
+H+M+C seed 43 (12 ep)	top-3 avg	0.9075	73.3	78.8	75.95	82.6	87.8	85.12
+H+M+C seed 45 (11 ep)	best epoch 08	0.8948	64.9	74.5	69.37	78.3	86.7	82.29
+H+M+C seed 45 (11 ep)	top-2 avg	0.9000	68.5	76.1	72.10	79.9	86.4	83.02
+H+M+C seed 45 (11 ep)	top-3 avg	0.9004	68.3	76.1	71.99	80.1	86.8	83.32
+H+M+C seed 46 (15 ep)	best epoch 01	0.9082	73.8	76.8	75.27	83.2	86.2	84.67
+H+M+C seed 46 (15 ep)	top-2 avg	0.9141	76.4	77.6	77.00	84.5	86.0	85.24
+H+M+C seed 46 (15 ep)	top-3 avg	0.9191	75.8	76.5	76.15	84.7	85.8	85.25
+Human annotation (old)	best epoch 06	0.9020	66.6	74.1	70.15	81.2	87.1	84.05
+Human annotation (old)	top-2 avg	0.9112	72.3	77.9	75.00	82.6	87.2	84.84
+Human annotation (old)	top-3 avg	0.9127	72.8	78.5	75.54	82.3	87.1	84.63
+ENSEMBLE: 4 H+M+C seeds, best	prob. average	0.9227	75.0	80.5	77.65	83.4	88.5	85.87
+ENSEMBLE: 4 H+M+C seeds, top-3 avg	prob. average	0.9267	76.9	80.4	78.61	84.7	88.3	86.46
+ENSEMBLE: 4 H+M+C + Human old, best	prob. average	0.9245	74.7	80.4	77.45	83.3	88.3	85.73
+ENSEMBLE: 4 H+M+C + Human old, top-3 avg	prob. average	0.9281	77.5	81.3	79.35	84.9	88.6	86.71
