@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score every plus-strand canonical candidate on Dmel chrX at checkpoint geometry."""
+"""Shared chromosome inference and the site-only scoring CLI."""
 
 from __future__ import annotations
 
@@ -16,7 +16,30 @@ import pysam
 import torch
 
 from .model import model_from_checkpoint
-from .scoring_precision import add_precision_argument, check_complete_precision, forward_precision
+
+
+def add_precision_argument(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--precision", choices=("fp32", "bf16"), default="bf16",
+        help="Forward-pass precision (default: bf16); bf16 uses CUDA autocast.",
+    )
+
+
+def forward_precision(precision: str):
+    return torch.autocast("cuda", dtype=torch.bfloat16, enabled=precision == "bf16")
+
+
+def check_complete_precision(output_dir: Path, precision: str) -> bool:
+    if not (output_dir / ".complete.json").is_file():
+        return False
+    metadata = json.loads((output_dir / "metadata.json").read_text())
+    previous = metadata.get("precision", "fp32")
+    if previous != precision:
+        raise SystemExit(
+            f"{output_dir} is complete at precision {previous}, not {precision}; "
+            "use another output directory"
+        )
+    return True
 
 
 def site_probabilities(logits: torch.Tensor) -> np.ndarray:
@@ -105,6 +128,17 @@ class SiteScoreWriter:
         self.arrays["stop"]["motif_code"] = np.lib.format.open_memmap(output_dir / "stop_motif_codes.npy", mode="w+", dtype=np.uint8, shape=(self.counts["stop"],))
         self.offsets = {name: 0 for name in TASKS}
 
+    def add_batch(self, encoded, splice_logits, start_stop_logits, owned):
+        splice = site_probabilities(splice_logits)
+        start_stop = site_probabilities(start_stop_logits)
+        if self.save_log_probs:
+            splice_log = splice_logits.float().log_softmax(-1).cpu().numpy()
+            start_stop_log = start_stop_logits.float().log_softmax(-1).cpu().numpy()
+        for i, start, left, right in owned:
+            self.add(start, encoded[i], splice[i], start_stop[i], left, right,
+                     splice_log[i] if self.save_log_probs else None,
+                     start_stop_log[i] if self.save_log_probs else None)
+
     def add(self, start, sequence, splice, start_stop, left, right, splice_log=None, start_stop_log=None):
         """Write one window's owned [left, right) candidates; probabilities are (length, 3)."""
         local_masks = masks(sequence)
@@ -161,61 +195,96 @@ def site_metadata(checkpoint, checkpoint_path: Path, fasta_path: Path, display_c
     }
 
 
-def main() -> None:
+def load_scorer(path, *, require_joint=False):
+    if not torch.cuda.is_available():
+        raise RuntimeError("CUDA GPU is required")
+
+    checkpoint = torch.load(path, map_location="cpu", weights_only=False)
+    config = checkpoint["config"]
+    if require_joint and not (
+        float(config.get("joint_frame_aux_weight", 0.0)) > 0
+        or any(
+            name.startswith("joint_frame_head.")
+            for name in checkpoint["model_state_dict"]
+        )
+    ):
+        raise RuntimeError("checkpoint does not contain a four-state joint-frame head")
+
+    window, stride = int(config["window_size"]), int(config["stride"])
+    device = torch.device("cuda")
+    model = model_from_checkpoint(checkpoint, device).eval()
+    return checkpoint, model, device, window, stride
+
+
+@torch.inference_mode()
+def score_windows(model, fasta, chrom, chrom_len, window, stride, batch_size,
+                  device, precision, *, sites=None, write_joint=None):
+    """Run one forward per batch and dispatch the same owned slices to both outputs."""
+    starts = range(0, chrom_len, stride)
+    expected = 0
+    for offset in range(0, len(starts), batch_size):
+        batch = starts[offset:offset + batch_size]
+        encoded = np.stack([
+            encode(fasta.fetch(chrom, start, min(chrom_len, start + window)).upper().ljust(window, "N"))
+            for start in batch
+        ])
+        sequence = torch.from_numpy(encoded).long().to(device)
+        with forward_precision(precision):
+            outputs = model(sequence) if write_joint is None else model(sequence, return_joint_frame=True)
+
+        owned = []
+        for i, start in enumerate(batch):
+            left, right = keep_bounds(offset + i, len(starts), window, stride)
+            right = min(right, chrom_len - start)
+            if right <= left:
+                continue
+            if write_joint is not None and start + left != expected:
+                raise RuntimeError(f"non-contiguous ownership: expected {expected}, got {start + left}")
+            owned.append((i, start, left, right))
+            expected = start + right
+
+        if sites is not None:
+            sites.add_batch(encoded, outputs[0], outputs[1], owned)
+        if write_joint is not None:
+            write_joint(outputs[2], owned)
+        done = offset + len(batch)
+        if done % 500 < batch_size or done == len(starts):
+            print(f"processed={done:,}/{len(starts):,}", flush=True)
+    if write_joint is not None and expected != chrom_len:
+        raise RuntimeError(f"incomplete coverage: {expected}/{chrom_len}")
+
+
+def scoring_parser(*, batch_size=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--fasta", type=Path, required=True)
     parser.add_argument("--chrom", required=True, help="FASTA accession/sequence name")
     parser.add_argument("--display-chrom", default="chrX")
-    parser.add_argument("--batch-size", type=int)
+    parser.add_argument("--batch-size", type=int, default=batch_size)
+    add_precision_argument(parser)
+    return parser
+
+
+def main() -> None:
+    parser = scoring_parser()
     parser.add_argument(
         "--save-log-probs", action="store_true",
         help="Also write <task>_log_probs.npy: float32 [candidates, 3] log-softmax of the "
              "task head (logits up to a per-position constant), for logit averaging",
     )
-    add_precision_argument(parser)
     args = parser.parse_args()
     if check_complete_precision(args.output_dir, args.precision):
         print(f"already complete: {args.output_dir}", flush=True)
         return
-    if not torch.cuda.is_available():
-        raise RuntimeError("CUDA GPU is required")
-    checkpoint = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
-    window = int(checkpoint["config"]["window_size"])
-    stride = int(checkpoint["config"]["stride"])
-    batch_size = args.batch_size or ({5000: 8, 10000: 4, 20000: 2}.get(window, 1))
-    device = torch.device("cuda")
-    model = model_from_checkpoint(checkpoint, device).eval()
+    checkpoint, model, device, window, stride = load_scorer(args.checkpoint)
+    batch_size = args.batch_size or {5000: 8, 10000: 4, 20000: 2}.get(window, 1)
     fasta = pysam.FastaFile(str(args.fasta))
     chrom_len = fasta.get_reference_length(args.chrom)
     writer = SiteScoreWriter(args.output_dir, fasta, args.chrom, chrom_len, args.save_log_probs)
-    starts = list(range(0, chrom_len, stride))
     started = time.time()
-    for batch_start in range(0, len(starts), batch_size):
-        batch_starts = starts[batch_start:batch_start + batch_size]
-        encoded = []
-        for start in batch_starts:
-            text = fasta.fetch(args.chrom, start, min(chrom_len, start + window)).upper()
-            encoded.append(encode(text + "N" * (window - len(text))))
-        encoded = np.stack(encoded)
-        tensor = torch.from_numpy(encoded).long().to(device)
-        with torch.inference_mode():
-            with forward_precision(args.precision):
-                splice_logits, start_stop_logits = model(tensor)
-            splice = site_probabilities(splice_logits)
-            start_stop = site_probabilities(start_stop_logits)
-            if args.save_log_probs:
-                splice_log = splice_logits.float().log_softmax(-1).cpu().numpy()
-                start_stop_log = start_stop_logits.float().log_softmax(-1).cpu().numpy()
-        for local_index, (start, sequence) in enumerate(zip(batch_starts, encoded)):
-            left, right = keep_bounds(batch_start + local_index, len(starts), window, stride)
-            writer.add(start, sequence, splice[local_index], start_stop[local_index], left, right,
-                       splice_log[local_index] if args.save_log_probs else None,
-                       start_stop_log[local_index] if args.save_log_probs else None)
-        done = min(batch_start + batch_size, len(starts))
-        if done % 500 < batch_size or done == len(starts):
-            print(f"processed={done:,}/{len(starts):,}", flush=True)
+    score_windows(model, fasta, args.chrom, chrom_len, window, stride, batch_size,
+                  device, args.precision, sites=writer)
     fasta.close()
     writer.finish(site_metadata(
         checkpoint, args.checkpoint, args.fasta, args.display_chrom, args.chrom,
