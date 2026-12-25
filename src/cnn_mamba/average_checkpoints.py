@@ -73,6 +73,9 @@ def main() -> None:
             "optimizer_state_dict",
             "scaler_state_dict",
             "data_generator_state",
+            "worker_generator_state",
+            "cpu_rng_state",
+            "cuda_rng_state",
         }
     }
     output_checkpoint["model_state_dict"] = averaged
