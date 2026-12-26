@@ -1,0 +1,19 @@
+Human-old	humanonly_epoch10_dmel_w10_avg_v1	best_ep06
+Human-old	humanonly_epoch10_dmel_w10_avg_v1	ap2
+Human-old	humanonly_epoch10_dmel_w10_avg_v1	ap3
+H+M+C seed 42	hmc_seed42_ep003_dmel_w10_avg_v1	best_ep01
+H+M+C seed 42	hmc_seed42_ep003_dmel_w10_avg_v1	ap2
+H+M+C seed 42	hmc_seed42_ep003_dmel_w10_avg_v1	ap3
+H+M+C seed 43	hmc_seed43_ep007_dmel_w10_avg_v1	best_ep10
+H+M+C seed 43	hmc_seed43_ep007_dmel_w10_avg_v1	ap2
+H+M+C seed 43	hmc_seed43_ep007_dmel_w10_avg_v1	ap3
+H+M+C seed 45	hmc_old_recipe_dmel_seed45_avg_v1	best_ep08
+H+M+C seed 45	hmc_old_recipe_dmel_seed45_avg_v1	ap2
+H+M+C seed 45	hmc_old_recipe_dmel_seed45_avg_v1	ap3
+H+M+C seed 46	hmc_seed46_ep003_dmel_w10_avg_v1	best_ep01
+H+M+C seed 46	hmc_seed46_ep003_dmel_w10_avg_v1	ap2
+H+M+C seed 46	hmc_seed46_ep003_dmel_w10_avg_v1	ap3
+ensemble 4 H+M+C best	dmel_w10_old_recipe_seed_ensembles_v1/hmc4_best	-
+ensemble 4 H+M+C ap3	dmel_w10_old_recipe_seed_ensembles_v1/hmc4_ap3	-
+ensemble 4 H+M+C + Human-old best	dmel_w10_old_recipe_seed_ensembles_v1/hmc4_humanold_best	-
+ensemble 4 H+M+C + Human-old ap3	dmel_w10_old_recipe_seed_ensembles_v1/hmc4_humanold_ap3	-

@@ -1,0 +1,16 @@
+/zfs/bchen103/hmc_old_recipe_arachnida_v1/runs/humanold_ep010/dmelseed42/chrxtrain/w10/checkpoint_averages/ap2_epochs_04_06.pt
+/zfs/bchen103/hmc_old_recipe_arachnida_v1/runs/humanold_ep010/dmelseed42/chrxtrain/w10/checkpoint_averages/ap2_epochs_04_06.pt.json
+/zfs/bchen103/hmc_old_recipe_arachnida_v1/runs/humanold_ep010/dmelseed42/chrxtrain/w10/checkpoint_averages/ap3_epochs_04_05_06.pt
+/zfs/bchen103/hmc_old_recipe_arachnida_v1/runs/humanold_ep010/dmelseed42/chrxtrain/w10/checkpoint_averages/ap3_epochs_04_05_06.pt.json
+epoch	val_mean_AP	val_loss
+1	0.883452	0.015147
+2	0.878646	0.015094
+3	0.885832	0.013337
+4	0.891412	0.014218
+5	0.887360	0.013828
+6	0.893063	0.013676
+7	0.874727	0.013903
+8	0.881885	0.013754
+9	0.876866	0.013165
+ap2: epochs 4,6
+ap3: epochs 4,5,6

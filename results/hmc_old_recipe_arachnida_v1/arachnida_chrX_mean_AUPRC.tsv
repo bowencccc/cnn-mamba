@@ -1,0 +1,10 @@
+tag	sub	chrX_mean_AUPRC
+arachnida_humanold_ep010_w10_avg_v1	best_ep06	0.9077
+arachnida_humanold_ep010_w10_avg_v1	ap2	0.9136
+arachnida_humanold_ep010_w10_avg_v1	ap3	0.9120
+arachnida_hmc_seed46_ep003_w10_avg_v1	best_ep02	0.9162
+arachnida_hmc_seed46_ep003_w10_avg_v1	ap2	0.9139
+arachnida_hmc_seed46_ep003_w10_avg_v1	ap3	0.9158
+arachnida_hmc_seed46_ep003_lr5e4_w10_avg_v1	best_ep03	0.9104
+arachnida_hmc_seed46_ep003_lr5e4_w10_avg_v1	ap2	0.9147
+arachnida_hmc_seed46_ep003_lr5e4_w10_avg_v1	ap3	0.9191

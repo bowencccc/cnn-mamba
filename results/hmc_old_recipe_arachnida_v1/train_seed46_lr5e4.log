@@ -1,0 +1,148 @@
+mode=baseline device=NVIDIA RTX A4500 train=36,920 isoform_sampling=False quality_order=None training_labels=eviann train_per_epoch=36,920 val=5,722 test=0 epochs=15 scheduler_epochs=15 scheduler_steps=69225 lr=0.0005 warmup_steps=1 start_epoch=1 early_stopping_patience=3 early_stopping_min_delta=0 candidate_negative_weight=1 candidate_propensity_root=None candidate_propensity_negative_weight=1 use_start_stop_weights=False frame_dilation=3 phase_aux_weight=0 cds_aux_weight=0 cds_boundary_radius=0 cds_far_loss_weight=0.1 joint_frame_aux_weight=0.1 joint_noncoding_weight=0.1 backbone_lr_multiplier=1 freeze_pretrained_layers=0 freeze_pretrained_epochs=0 frozen_parameter_count=0 record_gradient_norms=False shared_backbone_parameters=4,404,416 gradient_probe=None
+initialized model_state_dict_only from /zfs/bchen103/hmc_old_recipe_arachnida_v1/models/human_mouse_chicken_refseq_splicehuman_seed46_chr1held_epoch003_inference.pt epoch=3; optimizer/scheduler/history start fresh
+epoch=1 batch=500/9,230 loss=0.02196 lr=5.00e-04
+epoch=1 batch=1,000/9,230 loss=0.02046 lr=5.00e-04
+epoch=1 batch=1,500/9,230 loss=0.01979 lr=5.00e-04
+epoch=1 batch=2,000/9,230 loss=0.01901 lr=5.00e-04
+epoch=1 batch=2,500/9,230 loss=0.01873 lr=5.00e-04
+epoch=1 batch=3,000/9,230 loss=0.01855 lr=4.99e-04
+epoch=1 batch=3,500/9,230 loss=0.01830 lr=4.99e-04
+epoch=1 batch=4,000/9,230 loss=0.01811 lr=4.99e-04
+epoch=1 batch=4,500/9,230 loss=0.01806 lr=4.99e-04
+epoch=1 batch=5,000/9,230 loss=0.01786 lr=4.99e-04
+epoch=1 batch=5,500/9,230 loss=0.01768 lr=4.98e-04
+epoch=1 batch=6,000/9,230 loss=0.01753 lr=4.98e-04
+epoch=1 batch=6,500/9,230 loss=0.01738 lr=4.98e-04
+epoch=1 batch=7,000/9,230 loss=0.01723 lr=4.97e-04
+epoch=1 batch=7,500/9,230 loss=0.01704 lr=4.97e-04
+epoch=1 batch=8,000/9,230 loss=0.01690 lr=4.96e-04
+epoch=1 batch=8,500/9,230 loss=0.01680 lr=4.96e-04
+epoch=1 batch=9,000/9,230 loss=0.01671 lr=4.95e-04
+Epoch 1: train loss=0.01666; validation loss=0.01499; mean FlyBase AP=0.8472
+    donor    AP=0.9549 F1=0.9174 P=0.9477 R=0.8890 thr=0.2498 pos=7,812/1,486,269
+    acceptor AP=0.9336 F1=0.8893 P=0.9053 R=0.8738 thr=0.1687 pos=7,942/1,593,093
+    start    AP=0.7156 F1=0.7552 P=0.8129 R=0.7051 thr=0.4999 pos=3,001/484,255
+    stop     AP=0.7848 F1=0.8030 P=0.9050 R=0.7217 thr=0.4999 pos=2,997/1,343,606
+    Joint CDS AP=0.9455 F1=0.9231 P=0.9185 R=0.9278 thr=0.9922
+epoch=2 batch=500/9,230 loss=0.01395 lr=4.95e-04
+epoch=2 batch=1,000/9,230 loss=0.01453 lr=4.94e-04
+epoch=2 batch=1,500/9,230 loss=0.01484 lr=4.93e-04
+epoch=2 batch=2,000/9,230 loss=0.01473 lr=4.93e-04
+epoch=2 batch=2,500/9,230 loss=0.01456 lr=4.92e-04
+epoch=2 batch=3,000/9,230 loss=0.01452 lr=4.91e-04
+epoch=2 batch=3,500/9,230 loss=0.01436 lr=4.91e-04
+epoch=2 batch=4,000/9,230 loss=0.01438 lr=4.90e-04
+epoch=2 batch=4,500/9,230 loss=0.01432 lr=4.89e-04
+epoch=2 batch=5,000/9,230 loss=0.01426 lr=4.88e-04
+epoch=2 batch=5,500/9,230 loss=0.01428 lr=4.88e-04
+epoch=2 batch=6,000/9,230 loss=0.01424 lr=4.87e-04
+epoch=2 batch=6,500/9,230 loss=0.01422 lr=4.86e-04
+epoch=2 batch=7,000/9,230 loss=0.01416 lr=4.85e-04
+epoch=2 batch=7,500/9,230 loss=0.01417 lr=4.84e-04
+epoch=2 batch=8,000/9,230 loss=0.01411 lr=4.83e-04
+epoch=2 batch=8,500/9,230 loss=0.01412 lr=4.82e-04
+epoch=2 batch=9,000/9,230 loss=0.01406 lr=4.81e-04
+Epoch 2: train loss=0.01404; validation loss=0.01316; mean FlyBase AP=0.8764
+    donor    AP=0.9622 F1=0.9279 P=0.9544 R=0.9028 thr=0.3065 pos=7,812/1,486,269
+    acceptor AP=0.9492 F1=0.9077 P=0.9377 R=0.8795 thr=0.2635 pos=7,942/1,593,093
+    start    AP=0.7746 F1=0.7870 P=0.8500 R=0.7328 thr=0.4999 pos=3,001/484,255
+    stop     AP=0.8196 F1=0.8204 P=0.8925 R=0.7591 thr=0.4999 pos=2,997/1,343,606
+    Joint CDS AP=0.9771 F1=0.9438 P=0.9355 R=0.9522 thr=0.9805
+epoch=3 batch=500/9,230 loss=0.01328 lr=4.80e-04
+epoch=3 batch=1,000/9,230 loss=0.01293 lr=4.78e-04
+epoch=3 batch=1,500/9,230 loss=0.01270 lr=4.77e-04
+epoch=3 batch=2,000/9,230 loss=0.01269 lr=4.76e-04
+epoch=3 batch=2,500/9,230 loss=0.01280 lr=4.75e-04
+epoch=3 batch=3,000/9,230 loss=0.01290 lr=4.74e-04
+epoch=3 batch=3,500/9,230 loss=0.01279 lr=4.73e-04
+epoch=3 batch=4,000/9,230 loss=0.01276 lr=4.71e-04
+epoch=3 batch=4,500/9,230 loss=0.01279 lr=4.70e-04
+epoch=3 batch=5,000/9,230 loss=0.01280 lr=4.69e-04
+epoch=3 batch=5,500/9,230 loss=0.01279 lr=4.68e-04
+epoch=3 batch=6,000/9,230 loss=0.01282 lr=4.66e-04
+epoch=3 batch=6,500/9,230 loss=0.01282 lr=4.65e-04
+epoch=3 batch=7,000/9,230 loss=0.01279 lr=4.63e-04
+epoch=3 batch=7,500/9,230 loss=0.01282 lr=4.62e-04
+epoch=3 batch=8,000/9,230 loss=0.01281 lr=4.61e-04
+epoch=3 batch=8,500/9,230 loss=0.01281 lr=4.59e-04
+epoch=3 batch=9,000/9,230 loss=0.01276 lr=4.58e-04
+Epoch 3: train loss=0.01275; validation loss=0.01420; mean FlyBase AP=0.8786
+    donor    AP=0.9663 F1=0.9293 P=0.9466 R=0.9126 thr=0.3182 pos=7,812/1,486,269
+    acceptor AP=0.9510 F1=0.9068 P=0.9181 R=0.8957 thr=0.3338 pos=7,942/1,593,093
+    start    AP=0.7627 F1=0.7648 P=0.7536 R=0.7764 thr=0.4999 pos=3,001/484,255
+    stop     AP=0.8343 F1=0.8168 P=0.8696 R=0.7701 thr=0.4999 pos=2,997/1,343,606
+    Joint CDS AP=0.9759 F1=0.9413 P=0.9253 R=0.9580 thr=0.9687
+epoch=4 batch=500/9,230 loss=0.01126 lr=4.56e-04
+epoch=4 batch=1,000/9,230 loss=0.01166 lr=4.54e-04
+epoch=4 batch=1,500/9,230 loss=0.01189 lr=4.52e-04
+epoch=4 batch=2,000/9,230 loss=0.01183 lr=4.51e-04
+epoch=4 batch=2,500/9,230 loss=0.01191 lr=4.49e-04
+epoch=4 batch=3,000/9,230 loss=0.01174 lr=4.48e-04
+epoch=4 batch=3,500/9,230 loss=0.01167 lr=4.46e-04
+epoch=4 batch=4,000/9,230 loss=0.01173 lr=4.44e-04
+epoch=4 batch=4,500/9,230 loss=0.01173 lr=4.43e-04
+epoch=4 batch=5,000/9,230 loss=0.01171 lr=4.41e-04
+epoch=4 batch=5,500/9,230 loss=0.01165 lr=4.39e-04
+epoch=4 batch=6,000/9,230 loss=0.01163 lr=4.37e-04
+epoch=4 batch=6,500/9,230 loss=0.01162 lr=4.36e-04
+epoch=4 batch=7,000/9,230 loss=0.01160 lr=4.34e-04
+epoch=4 batch=7,500/9,230 loss=0.01160 lr=4.32e-04
+epoch=4 batch=8,000/9,230 loss=0.01162 lr=4.30e-04
+epoch=4 batch=8,500/9,230 loss=0.01162 lr=4.28e-04
+epoch=4 batch=9,000/9,230 loss=0.01162 lr=4.26e-04
+Epoch 4: train loss=0.01161; validation loss=0.01435; mean FlyBase AP=0.8739
+    donor    AP=0.9635 F1=0.9266 P=0.9582 R=0.8971 thr=0.3475 pos=7,812/1,486,269
+    acceptor AP=0.9491 F1=0.9090 P=0.9406 R=0.8794 thr=0.2947 pos=7,942/1,593,093
+    start    AP=0.7678 F1=0.7774 P=0.8844 R=0.6934 thr=0.4999 pos=3,001/484,255
+    stop     AP=0.8152 F1=0.8221 P=0.8875 R=0.7658 thr=0.4999 pos=2,997/1,343,606
+    Joint CDS AP=0.9773 F1=0.9430 P=0.9433 R=0.9427 thr=0.9805
+epoch=5 batch=500/9,230 loss=0.01167 lr=4.24e-04
+epoch=5 batch=1,000/9,230 loss=0.01115 lr=4.22e-04
+epoch=5 batch=1,500/9,230 loss=0.01093 lr=4.20e-04
+epoch=5 batch=2,000/9,230 loss=0.01084 lr=4.18e-04
+epoch=5 batch=2,500/9,230 loss=0.01074 lr=4.16e-04
+epoch=5 batch=3,000/9,230 loss=0.01074 lr=4.14e-04
+epoch=5 batch=3,500/9,230 loss=0.01076 lr=4.12e-04
+epoch=5 batch=4,000/9,230 loss=0.01081 lr=4.10e-04
+epoch=5 batch=4,500/9,230 loss=0.01097 lr=4.08e-04
+epoch=5 batch=5,000/9,230 loss=0.01091 lr=4.06e-04
+epoch=5 batch=5,500/9,230 loss=0.01096 lr=4.04e-04
+epoch=5 batch=6,000/9,230 loss=0.01106 lr=4.01e-04
+epoch=5 batch=6,500/9,230 loss=0.01099 lr=3.99e-04
+epoch=5 batch=7,000/9,230 loss=0.01100 lr=3.97e-04
+epoch=5 batch=7,500/9,230 loss=0.01099 lr=3.95e-04
+epoch=5 batch=8,000/9,230 loss=0.01101 lr=3.93e-04
+epoch=5 batch=8,500/9,230 loss=0.01101 lr=3.91e-04
+epoch=5 batch=9,000/9,230 loss=0.01103 lr=3.89e-04
+Epoch 5: train loss=0.01106; validation loss=0.01742; mean FlyBase AP=0.8699
+    donor    AP=0.9629 F1=0.9261 P=0.9440 R=0.9089 thr=0.4374 pos=7,812/1,486,269
+    acceptor AP=0.9496 F1=0.9081 P=0.9259 R=0.8910 thr=0.3768 pos=7,942/1,593,093
+    start    AP=0.7537 F1=0.7612 P=0.8140 R=0.7148 thr=0.4999 pos=3,001/484,255
+    stop     AP=0.8133 F1=0.8113 P=0.9017 R=0.7374 thr=0.4999 pos=2,997/1,343,606
+    Joint CDS AP=0.9724 F1=0.9410 P=0.9231 R=0.9597 thr=0.9609
+epoch=6 batch=500/9,230 loss=0.01119 lr=3.85e-04
+epoch=6 batch=1,000/9,230 loss=0.01108 lr=3.83e-04
+epoch=6 batch=1,500/9,230 loss=0.01119 lr=3.81e-04
+epoch=6 batch=2,000/9,230 loss=0.01115 lr=3.79e-04
+epoch=6 batch=2,500/9,230 loss=0.01118 lr=3.76e-04
+epoch=6 batch=3,000/9,230 loss=0.01115 lr=3.74e-04
+epoch=6 batch=3,500/9,230 loss=0.01106 lr=3.72e-04
+epoch=6 batch=4,000/9,230 loss=0.01097 lr=3.69e-04
+epoch=6 batch=4,500/9,230 loss=0.01095 lr=3.67e-04
+epoch=6 batch=5,000/9,230 loss=0.01092 lr=3.65e-04
+epoch=6 batch=5,500/9,230 loss=0.01092 lr=3.62e-04
+epoch=6 batch=6,000/9,230 loss=0.01087 lr=3.60e-04
+epoch=6 batch=6,500/9,230 loss=0.01086 lr=3.58e-04
+epoch=6 batch=7,000/9,230 loss=0.01082 lr=3.55e-04
+epoch=6 batch=7,500/9,230 loss=0.01077 lr=3.53e-04
+epoch=6 batch=8,000/9,230 loss=0.01073 lr=3.50e-04
+epoch=6 batch=8,500/9,230 loss=0.01068 lr=3.48e-04
+epoch=6 batch=9,000/9,230 loss=0.01063 lr=3.46e-04
+Epoch 6: train loss=0.01060; validation loss=0.01662; mean FlyBase AP=0.8780
+    donor    AP=0.9645 F1=0.9297 P=0.9573 R=0.9037 thr=0.3631 pos=7,812/1,486,269
+    acceptor AP=0.9508 F1=0.9120 P=0.9318 R=0.8931 thr=0.3143 pos=7,942/1,593,093
+    start    AP=0.7827 F1=0.7637 P=0.9117 R=0.6571 thr=0.8789 pos=3,001/484,255
+    stop     AP=0.8140 F1=0.8189 P=0.8626 R=0.7794 thr=0.4999 pos=2,997/1,343,606
+    Joint CDS AP=0.9768 F1=0.9472 P=0.9343 R=0.9604 thr=0.9648
+Early stopping at epoch 6: no validation mean-AP improvement > 0 for 3 consecutive epochs; best=0.878575
+finished in 8.86 h

@@ -1,0 +1,10 @@
+group	tag	sub	uniann_6ee7c92	eviann_uniann_6ee7c92
+humanold_ep010_w10_avg_v1	arachnida_humanold_ep010_w10_avg_v1	best_ep06	74.19	85.84
+humanold_ep010_w10_avg_v1	arachnida_humanold_ep010_w10_avg_v1	ap2	75.00	86.26
+humanold_ep010_w10_avg_v1	arachnida_humanold_ep010_w10_avg_v1	ap3	75.39	85.95
+hmc_seed46_ep003_w10_avg_v1	arachnida_hmc_seed46_ep003_w10_avg_v1	best_ep02	74.02	84.46
+hmc_seed46_ep003_w10_avg_v1	arachnida_hmc_seed46_ep003_w10_avg_v1	ap2	74.23	84.54
+hmc_seed46_ep003_w10_avg_v1	arachnida_hmc_seed46_ep003_w10_avg_v1	ap3	75.84	84.62
+hmc_seed46_ep003_lr5e4_w10_avg_v1	arachnida_hmc_seed46_ep003_lr5e4_w10_avg_v1	best_ep03	74.76	84.09
+hmc_seed46_ep003_lr5e4_w10_avg_v1	arachnida_hmc_seed46_ep003_lr5e4_w10_avg_v1	ap2	74.37	83.27
+hmc_seed46_ep003_lr5e4_w10_avg_v1	arachnida_hmc_seed46_ep003_lr5e4_w10_avg_v1	ap3	75.20	83.92

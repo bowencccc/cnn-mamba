@@ -1,0 +1,3 @@
+best_ep06	/zfs/bchen103/hmc_old_recipe_arachnida_v1/runs/humanold_ep010/dmelseed42/chrxtrain/w10/epoch_checkpoints/epoch_006.pt
+ap2	/zfs/bchen103/hmc_old_recipe_arachnida_v1/runs/humanold_ep010/dmelseed42/chrxtrain/w10/checkpoint_averages/ap2_epochs_04_06.pt
+ap3	/zfs/bchen103/hmc_old_recipe_arachnida_v1/runs/humanold_ep010/dmelseed42/chrxtrain/w10/checkpoint_averages/ap3_epochs_04_05_06.pt

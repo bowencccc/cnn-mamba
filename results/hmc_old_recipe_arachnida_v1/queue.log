@@ -1,0 +1,9 @@
+[2026-12-24T04:15:06-05:00] start seed 46 epoch 003
+[2026-12-24T04:15:08-05:00] start seed 43 epoch 007
+[2026-12-24T04:15:10-05:00] start seed 45 epoch 004
+[2026-12-24T13:49:03-05:00] stopped seeds 43 and 45 by user request (seed 46 continues)
+[2026-12-24T13:51:03-05:00] start humanold epoch 010 (early stopping patience 3); init sha256 f015776646fe9c023b739739149460e43744de7a44044c9d811b2727815ece28
+[2026-12-24T14:13:37-05:00] start seed46 lr5e-4 epoch 003 (early stopping patience 3); init sha256 d304f34db42a1b04d4212a18f2c557038a6dc33d9cc6a49799b1d5a13f171cd2
+[2026-12-24T14:53:27-05:00] seed 46 early-stopped after epoch 5 (no val mean-AP improvement for 3 epochs, best=0.8745; patience 3, emulated by watcher)
+[2026-12-24T23:05:17-05:00] done seed46 lr5e-4
+[2026-12-25T01:54:39-05:00] done humanold

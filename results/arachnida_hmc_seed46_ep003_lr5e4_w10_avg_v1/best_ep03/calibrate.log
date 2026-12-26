@@ -1,0 +1,22 @@
+batches=500/716 sampled=127,979
+batches=716/716 sampled=183,071
+{
+  "temperature": 1.165125420135301,
+  "diagnostic_group_balanced_temperature": 1.0665677389321533,
+  "before": {
+    "nll": 0.13176469504833221,
+    "brier": 0.0671788826584816,
+    "ece": 0.012942441739141941,
+    "mean_max_probability": 0.970806896686554,
+    "fraction_max_ge_0.99": 0.7314484715461731
+  },
+  "after": {
+    "nll": 0.12854279577732086,
+    "brier": 0.06659290194511414,
+    "ece": 0.004501426592469215,
+    "mean_max_probability": 0.9613952040672302,
+    "fraction_max_ge_0.99": 0.5839483141899109
+  },
+  "argmax_changes": 0,
+  "output": "artifacts/joint_frame_predictions/arachnida_hmc_seed46_ep003_lr5e4_w10_avg_v1/best_ep03/calibration/temperature.json"
+}

@@ -1,0 +1,53 @@
+mode=baseline device=NVIDIA RTX A4500 train=36,920 isoform_sampling=False quality_order=None training_labels=eviann train_per_epoch=36,920 val=5,722 test=0 epochs=15 scheduler_epochs=15 scheduler_steps=69225 lr=0.0003 warmup_steps=1 start_epoch=1 early_stopping_patience=0 early_stopping_min_delta=0 candidate_negative_weight=1 candidate_propensity_root=None candidate_propensity_negative_weight=1 use_start_stop_weights=False frame_dilation=3 phase_aux_weight=0 cds_aux_weight=0 cds_boundary_radius=0 cds_far_loss_weight=0.1 joint_frame_aux_weight=0.1 joint_noncoding_weight=0.1 backbone_lr_multiplier=1 freeze_pretrained_layers=0 freeze_pretrained_epochs=0 frozen_parameter_count=0 record_gradient_norms=False shared_backbone_parameters=4,404,416 gradient_probe=None
+initialized model_state_dict_only from /zfs/bchen103/hmc_old_recipe_arachnida_v1/models/human_mouse_chicken_refseq_splicehuman_seed45_chr1held_epoch004_inference.pt epoch=4; optimizer/scheduler/history start fresh
+epoch=1 batch=500/9,230 loss=0.02669 lr=3.00e-04
+epoch=1 batch=1,000/9,230 loss=0.02641 lr=3.00e-04
+epoch=1 batch=1,500/9,230 loss=0.02540 lr=3.00e-04
+epoch=1 batch=2,000/9,230 loss=0.02438 lr=3.00e-04
+epoch=1 batch=2,500/9,230 loss=0.02385 lr=3.00e-04
+epoch=1 batch=3,000/9,230 loss=0.02344 lr=3.00e-04
+epoch=1 batch=3,500/9,230 loss=0.02302 lr=3.00e-04
+epoch=1 batch=4,000/9,230 loss=0.02269 lr=2.99e-04
+epoch=1 batch=4,500/9,230 loss=0.02265 lr=2.99e-04
+epoch=1 batch=5,000/9,230 loss=0.02274 lr=2.99e-04
+epoch=1 batch=5,500/9,230 loss=0.02263 lr=2.99e-04
+epoch=1 batch=6,000/9,230 loss=0.02249 lr=2.99e-04
+epoch=1 batch=6,500/9,230 loss=0.02248 lr=2.99e-04
+epoch=1 batch=7,000/9,230 loss=0.02234 lr=2.98e-04
+epoch=1 batch=7,500/9,230 loss=0.02213 lr=2.98e-04
+epoch=1 batch=8,000/9,230 loss=0.02198 lr=2.98e-04
+epoch=1 batch=8,500/9,230 loss=0.02181 lr=2.97e-04
+epoch=1 batch=9,000/9,230 loss=0.02171 lr=2.97e-04
+Traceback (most recent call last):
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/bchen103/hmc_old_recipe_dmel_v1/repo/src/cnn_mamba/train.py", line 1880, in <module>
+    main()
+  File "/home/bchen103/hmc_old_recipe_dmel_v1/repo/src/cnn_mamba/train.py", line 1713, in main
+    metrics, validation_losses = evaluate(
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/bchen103/hmc_old_recipe_dmel_v1/repo/src/cnn_mamba/train.py", line 523, in evaluate
+    for batch in loader:
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 708, in __next__
+    data = self._next_data()
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1480, in _next_data
+    return self._process_data(data)
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1505, in _process_data
+    data.reraise()
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/site-packages/torch/_utils.py", line 733, in reraise
+    raise exception
+KeyError: Caught KeyError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/site-packages/torch/utils/data/_utils/worker.py", line 349, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/site-packages/torch/utils/data/_utils/fetch.py", line 52, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+  File "/home/bchen103/miniforge3/envs/cnn_mamba_k7/lib/python3.10/site-packages/torch/utils/data/_utils/fetch.py", line 52, in <listcomp>
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+  File "/home/bchen103/hmc_old_recipe_dmel_v1/repo/src/cnn_mamba/train.py", line 272, in __getitem__
+    raise KeyError(
+KeyError: "missing phase array 'phase_labels' in /home/bchen103/cnn-mamba/data/processed/arachnida_eviann_w10_perisoform_v1/w10/val/3L_minus_1000000.npz; regenerate with --include-phase-labels"
+

@@ -10,7 +10,7 @@
 # (cnn_mamba.average_predictions; METHOD=prob|logit), then candidate AUPRC, UniAnn
 # score/frame export (header kept), UniAnn + strict gffcompare + Gap-locus metrics.
 #
-# env: ENSEMBLES_TSV, OUTPUT_TAG, CNN_MAMBA_PYTHON, UNIANN_ROOT, UNIANN_JOBS, METHOD
+# env: EVIANN_CHRX_GFF (chrX plus-strand EviAnn CDS; default Coleoptera), ENSEMBLES_TSV, OUTPUT_TAG, CNN_MAMBA_PYTHON, UNIANN_ROOT, UNIANN_JOBS, METHOD
 
 set -euo pipefail
 
@@ -23,12 +23,13 @@ out_tag="${OUTPUT_TAG:?set OUTPUT_TAG}"
 ens="${ENSEMBLES_TSV:?set ENSEMBLES_TSV}"
 fasta="$repo_dir/data/raw/dmel_genome.fa"
 reference=data/raw/dmel_chrX_plus_CDS_reference.gtf
-eviann=data/processed/coleoptera_eviann_v1/chrX_plus_EviAnn_CDS.gff
+eviann="${EVIANN_CHRX_GFF:-data/processed/coleoptera_eviann_v1/chrX_plus_EviAnn_CDS.gff}"
 
 export PYTHONPATH="$repo_dir/src${PYTHONPATH:+:$PYTHONPATH}"
 cd "$repo_dir"
 log() { echo "[$(date -Is)] $*"; }
 uniann_commit="$(git -C "$uniann_root" rev-parse HEAD)"
+uniann_suffix="${UNIANN_WORK_SUFFIX-_${uniann_commit:0:7}}"
 throttle() { while (( $(jobs -rp | wc -l) >= uniann_jobs )); do wait -n || true; done; }
 
 while IFS=$'\t' read -r -u 3 subtag members; do
@@ -38,7 +39,7 @@ while IFS=$'\t' read -r -u 3 subtag members; do
     score_dir="artifacts/scores/$tag/chrX"
     prediction_dir="artifacts/joint_frame_predictions/$tag/chrX_plus_vector_scaled"
     coding_tsv="$prediction_dir/chrX_plus_joint_frame_probabilities_vector.tsv"
-    work_dir="work/uniann/$tag/chrX/vector_uniann_builtin_header"
+    work_dir="work/uniann/$tag/chrX/vector_uniann_builtin_header${uniann_suffix}"
     mkdir -p "$result_dir"
     [[ -s "$work_dir/gap_locus_metrics.tsv" ]] && continue
     score_in=(); frame_in=()
@@ -73,10 +74,10 @@ while IFS=$'\t' read -r -u 3 subtag members; do
         "$python_bin" -m cnn_mamba.uniann_evaluate --uniann-root "$uniann_root" \
             --fasta data/raw/dmel_chrX.fa --coding-frame "$coding_tsv" --require-cnn-mamba-tsv-header \
             --scores "$score_dir/chrX_plus_scores.tsv" --reference-gtf "$reference" \
-            --eviann-gff "$eviann" --output-dir "$work_dir" > "$result_dir/uniann.log" 2>&1 \
+            --eviann-gff "$eviann" --output-dir "$work_dir" > "$result_dir/uniann${uniann_suffix}.log" 2>&1 \
             && echo "$uniann_commit" > "$work_dir/uniann_commit.txt" \
             && log "$subtag: UniAnn done" \
-            || log "$subtag: UniAnn FAILED (see $result_dir/uniann.log)"
+            || log "$subtag: UniAnn FAILED (see $result_dir/uniann${uniann_suffix}.log)"
     ) &
 done 3< "$ens"
 wait

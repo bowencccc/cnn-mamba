@@ -1,0 +1,58 @@
+best_ep02	/zfs/bchen103/hmc_old_recipe_arachnida_v1/runs/hmc_seed46_ep003/dmelseed42/chrxtrain/w10/epoch_checkpoints/epoch_002.pt
+ap2	/zfs/bchen103/hmc_old_recipe_arachnida_v1/runs/hmc_seed46_ep003/dmelseed42/chrxtrain/w10/checkpoint_averages/ap2_epochs_01_02.pt
+ap3	/zfs/bchen103/hmc_old_recipe_arachnida_v1/runs/hmc_seed46_ep003/dmelseed42/chrxtrain/w10/checkpoint_averages/ap3_epochs_01_02_03.pt
+[2026-12-25T13:35:17-05:00] best_ep02: vector scaling (3L validation windows)
+[2026-12-25T13:37:49-05:00] best_ep02 chrX: site scores
+[2026-12-25T13:40:42-05:00] best_ep02 chrX: joint-frame scores
+[2026-12-25T13:48:21-05:00] best_ep02 chrX: UniAnn (background)
+[2026-12-25T13:48:21-05:00] ap2: vector scaling (3L validation windows)
+[2026-12-25T13:51:25-05:00] ap2 chrX: site scores
+[2026-12-25T13:54:08-05:00] ap2 chrX: joint-frame scores
+[2026-12-25T13:54:58-05:00] best_ep02 chrX: UniAnn done
+[2026-12-25T14:01:54-05:00] ap2 chrX: UniAnn (background)
+[2026-12-25T14:01:54-05:00] ap3: vector scaling (3L validation windows)
+[2026-12-25T14:04:37-05:00] ap3 chrX: site scores
+[2026-12-25T14:07:32-05:00] ap3 chrX: joint-frame scores
+[2026-12-25T14:08:59-05:00] ap2 chrX: UniAnn done
+[2026-12-25T14:13:58-05:00] ap3 chrX: UniAnn (background)
+[2026-12-25T14:19:46-05:00] ap3 chrX: UniAnn done
+[2026-12-25T14:19:46-05:00] gap selection evaluation complete
+best_ep06	/zfs/bchen103/hmc_old_recipe_arachnida_v1/runs/humanold_ep010/dmelseed42/chrxtrain/w10/epoch_checkpoints/epoch_006.pt
+ap2	/zfs/bchen103/hmc_old_recipe_arachnida_v1/runs/humanold_ep010/dmelseed42/chrxtrain/w10/checkpoint_averages/ap2_epochs_04_06.pt
+ap3	/zfs/bchen103/hmc_old_recipe_arachnida_v1/runs/humanold_ep010/dmelseed42/chrxtrain/w10/checkpoint_averages/ap3_epochs_04_05_06.pt
+[2026-12-25T14:19:54-05:00] best_ep06: vector scaling (3L validation windows)
+[2026-12-25T14:22:33-05:00] best_ep06 chrX: site scores
+[2026-12-25T14:25:12-05:00] best_ep06 chrX: joint-frame scores
+[2026-12-25T14:32:06-05:00] best_ep06 chrX: UniAnn (background)
+[2026-12-25T14:32:06-05:00] ap2: vector scaling (3L validation windows)
+[2026-12-25T14:34:46-05:00] ap2 chrX: site scores
+[2026-12-25T14:37:40-05:00] ap2 chrX: joint-frame scores
+[2026-12-25T14:38:57-05:00] best_ep06 chrX: UniAnn done
+[2026-12-25T14:44:29-05:00] ap2 chrX: UniAnn (background)
+[2026-12-25T14:44:29-05:00] ap3: vector scaling (3L validation windows)
+[2026-12-25T14:47:07-05:00] ap3 chrX: site scores
+[2026-12-25T14:49:45-05:00] ap3 chrX: joint-frame scores
+[2026-12-25T14:50:28-05:00] ap2 chrX: UniAnn done
+[2026-12-25T14:56:22-05:00] ap3 chrX: UniAnn (background)
+[2026-12-25T15:01:51-05:00] ap3 chrX: UniAnn done
+[2026-12-25T15:01:51-05:00] gap selection evaluation complete
+best_ep03	/zfs/bchen103/hmc_old_recipe_arachnida_v1/runs/hmc_seed46_ep003_lr5e4/dmelseed42/chrxtrain/w10/epoch_checkpoints/epoch_003.pt
+ap2	/zfs/bchen103/hmc_old_recipe_arachnida_v1/runs/hmc_seed46_ep003_lr5e4/dmelseed42/chrxtrain/w10/checkpoint_averages/ap2_epochs_03_06.pt
+ap3	/zfs/bchen103/hmc_old_recipe_arachnida_v1/runs/hmc_seed46_ep003_lr5e4/dmelseed42/chrxtrain/w10/checkpoint_averages/ap3_epochs_02_03_06.pt
+[2026-12-25T15:02:06-05:00] best_ep03: vector scaling (3L validation windows)
+[2026-12-25T15:04:53-05:00] best_ep03 chrX: site scores
+[2026-12-25T15:07:24-05:00] best_ep03 chrX: joint-frame scores
+[2026-12-25T15:13:55-05:00] best_ep03 chrX: UniAnn (background)
+[2026-12-25T15:13:55-05:00] ap2: vector scaling (3L validation windows)
+[2026-12-25T15:16:26-05:00] ap2 chrX: site scores
+[2026-12-25T15:19:02-05:00] ap2 chrX: joint-frame scores
+[2026-12-25T15:20:41-05:00] best_ep03 chrX: UniAnn done
+[2026-12-25T15:25:57-05:00] ap2 chrX: UniAnn (background)
+[2026-12-25T15:25:57-05:00] ap3: vector scaling (3L validation windows)
+[2026-12-25T15:28:36-05:00] ap3 chrX: site scores
+[2026-12-25T15:31:14-05:00] ap3 chrX: joint-frame scores
+[2026-12-25T15:31:48-05:00] ap2 chrX: UniAnn done
+[2026-12-25T15:37:19-05:00] ap3 chrX: UniAnn (background)
+[2026-12-25T15:43:35-05:00] ap3 chrX: UniAnn done
+[2026-12-25T15:43:35-05:00] gap selection evaluation complete
+ARACHNIDA_EVAL_DONE
