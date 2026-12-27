@@ -19,7 +19,7 @@ from torch.amp import GradScaler, autocast
 AMP_DTYPE = torch.bfloat16  # set from --amp-dtype in main()
 from torch.utils.data import DataLoader, Dataset, Sampler
 
-from .model import SpliceMamba
+from .model import SpliceMamba, outproj_norm_for_resume
 from .common import (
     BinnedPR,
     format_metrics,
@@ -944,6 +944,10 @@ def main():
     )
     parser.add_argument("--cnn-kernel-size", type=int, default=7)
     parser.add_argument(
+        "--outproj-norm", action="store_true",
+        help="Enable Mamba3 output-projection normalization (default: off).",
+    )
+    parser.add_argument(
         "--frame-dilation", type=int, default=0,
         help="Optional codon-scale residual CNN dilation; 0 disables the branch.",
     )
@@ -1364,6 +1368,12 @@ def main():
                 "both CDS classes"
             )
 
+    # Resume must use the saved architecture even when the flag is omitted.
+    resume_checkpoint = output_dir / "last_model.pt"
+    resume_saved = (load_weights_checkpoint(resume_checkpoint)
+                    if args.resume and resume_checkpoint.exists() else None)
+    args.outproj_norm = outproj_norm_for_resume(args.outproj_norm, resume_saved)
+
     model = SpliceMamba(
         d_model=192,
         d_state=64,
@@ -1371,6 +1381,7 @@ def main():
         dropout=args.dropout,
         architecture=args.architecture,
         cnn_kernel_size=args.cnn_kernel_size,
+        outproj_norm=args.outproj_norm,
         frame_dilation=args.frame_dilation,
         phase_auxiliary=args.phase_aux_weight > 0,
         cds_auxiliary=args.cds_aux_weight > 0,
@@ -1565,7 +1576,7 @@ def main():
     epochs_without_improvement = 0
     last_checkpoint = output_dir / "last_model.pt"
     if args.resume and last_checkpoint.exists():
-        saved = load_weights_checkpoint(last_checkpoint)
+        saved = resume_saved
         restored_lr = restore_lr_scheduler(saved, args.lr_scheduler, plateau)
         if plateau is not None:
             plateau_base_lr = restored_lr
