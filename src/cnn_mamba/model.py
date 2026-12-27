@@ -18,10 +18,11 @@ def _direction_stream(device):
 
 
 class BiMamba3Block(nn.Module):
-    def __init__(self, d_model: int, d_state: int, headdim: int):
+    def __init__(self, d_model: int, d_state: int, headdim: int, outproj_norm=False):
         super().__init__()
-        self.fw = Mamba3(d_model=d_model, d_state=d_state, headdim=headdim)
-        self.bw = Mamba3(d_model=d_model, d_state=d_state, headdim=headdim)
+        kwargs = {"is_outproj_norm": True} if outproj_norm else {}
+        self.fw = Mamba3(d_model=d_model, d_state=d_state, headdim=headdim, **kwargs)
+        self.bw = Mamba3(d_model=d_model, d_state=d_state, headdim=headdim, **kwargs)
         # Issue the reverse scan on a second CUDA stream so both directions
         # can occupy the GPU at once. Autograd replays each op's backward on
         # the stream used in forward, so the backward overlaps as well.
@@ -43,7 +44,7 @@ class BiMamba3Block(nn.Module):
 
 
 class CNNBiMamba3Block(nn.Module):
-    def __init__(self, d_model, d_state, headdim, dropout, kernel_size=7):
+    def __init__(self, d_model, d_state, headdim, dropout, kernel_size=7, outproj_norm=False):
         super().__init__()
         if kernel_size < 1 or kernel_size % 2 == 0:
             raise ValueError("cnn_kernel_size must be a positive odd integer")
@@ -55,7 +56,7 @@ class CNNBiMamba3Block(nn.Module):
         self.pointwise = nn.Conv1d(d_model, d_model, kernel_size=1)
         self.cnn_drop = nn.Dropout(dropout)
         self.mamba_norm = nn.LayerNorm(d_model)
-        self.mamba = BiMamba3Block(d_model, d_state, headdim)
+        self.mamba = BiMamba3Block(d_model, d_state, headdim, outproj_norm)
         self.mamba_drop = nn.Dropout(dropout)
         nn.init.ones_(self.cnn_norm.weight)
         nn.init.zeros_(self.cnn_norm.bias)
@@ -108,7 +109,7 @@ class SpliceMamba(nn.Module):
                  architecture="cnn_mamba", cnn_kernel_size=7,
                  frame_dilation=0, phase_auxiliary=False,
                  cds_auxiliary=False, joint_frame_auxiliary=False,
-                 vocab_size=5):
+                 vocab_size=5, outproj_norm=False):
         super().__init__()
         if architecture not in {"mamba", "cnn_mamba"}:
             raise ValueError(f"unsupported architecture: {architecture}")
@@ -122,13 +123,13 @@ class SpliceMamba(nn.Module):
         if architecture == "mamba":
             self.norms = nn.ModuleList([nn.LayerNorm(d_model) for _ in range(n_layers)])
             self.layers = nn.ModuleList([
-                BiMamba3Block(d_model, d_state, min(64, d_model))
+                BiMamba3Block(d_model, d_state, min(64, d_model), outproj_norm)
                 for _ in range(n_layers)
             ])
             self.drops = nn.ModuleList([nn.Dropout(dropout) for _ in range(n_layers)])
         else:
             self.layers = nn.ModuleList([
-                CNNBiMamba3Block(d_model, d_state, min(64, d_model), dropout, cnn_kernel_size)
+                CNNBiMamba3Block(d_model, d_state, min(64, d_model), dropout, cnn_kernel_size, outproj_norm)
                 for _ in range(n_layers)
             ])
         self.final_norm = nn.LayerNorm(d_model)
@@ -202,6 +203,16 @@ class SpliceMamba(nn.Module):
         return outputs
 
 
+def state_dict_has_outproj_norm(state):
+    """Detect norm-enabled checkpoints, including those lacking the config key."""
+    return any(name.endswith(("fw.norm.weight", "bw.norm.weight")) for name in state)
+
+
+def outproj_norm_for_resume(requested, saved):
+    """Preserve the checkpoint architecture on resume, or use the requested flag."""
+    return requested if saved is None else state_dict_has_outproj_norm(saved["model_state_dict"])
+
+
 def model_from_checkpoint(saved, device=None):
     config = saved.get("config", {})
     state = saved["model_state_dict"]
@@ -210,6 +221,7 @@ def model_from_checkpoint(saved, device=None):
         n_layers=config.get("n_layers", 8), dropout=config.get("dropout", 0.1),
         architecture=config.get("architecture", "cnn_mamba"),
         cnn_kernel_size=config.get("cnn_kernel_size", 7),
+        outproj_norm=state_dict_has_outproj_norm(state),
         frame_dilation=config.get("frame_dilation", 0),
         phase_auxiliary=config.get("phase_aux_weight", 0.0) > 0,
         cds_auxiliary=(

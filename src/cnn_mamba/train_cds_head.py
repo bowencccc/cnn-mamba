@@ -18,7 +18,7 @@ from torch.amp import GradScaler, autocast
 from torch.utils.data import DataLoader, Dataset
 
 from .common import BinnedPR
-from .model import SpliceMamba
+from .model import SpliceMamba, state_dict_has_outproj_norm
 
 
 SEED = 42
@@ -64,6 +64,7 @@ def make_model(base):
         dropout=config.get("dropout", 0.1),
         architecture=config.get("architecture", "cnn_mamba"),
         cnn_kernel_size=config.get("cnn_kernel_size", 7),
+        outproj_norm=state_dict_has_outproj_norm(base["model_state_dict"]),
         frame_dilation=config.get("frame_dilation", 0),
         phase_auxiliary=config.get("phase_aux_weight", 0.0) > 0,
         cds_auxiliary=True,
