@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Summarize the no-early-stopping continuation of Human seed 44."""
+"""Summarize the no-early-stopping continuation of Human seed 44 to epoch 30."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ ORIGINAL_RUN = Path(
 CONTINUED_RUN = Path(
     "runs/human/human_rodentia_seed44_continue_noes_to20_v1/seed44/chr1train"
 )
-DEFAULT_OUTPUT = Path("results/human_rodentia_seed44_continue_noes_to20_v1")
+DEFAULT_OUTPUT = Path("results/human_rodentia_seed44_continue_noes_to30_v2")
 ROLES = ("donor", "acceptor", "start", "stop")
 
 
@@ -33,6 +33,18 @@ def sha256(path: Path) -> str:
         for block in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def provenance_path(path: Path) -> str:
+    """Return a repository-style path even when inputs live in another worktree."""
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        for anchor in ("runs", "results", "artifacts"):
+            if anchor in path.parts:
+                index = path.parts.index(anchor)
+                return str(Path(*path.parts[index:]))
+        return str(path)
 
 
 def selected_row(result: dict) -> dict:
@@ -92,8 +104,8 @@ def main() -> None:
     continued = json.loads(continued_json.read_text())
     history = continued["history"]
 
-    if [int(row["epoch"]) for row in history] != list(range(1, 21)):
-        raise RuntimeError("continued history must contain exactly epochs 1--20")
+    if [int(row["epoch"]) for row in history] != list(range(1, 31)):
+        raise RuntimeError("continued history must contain exactly epochs 1--30")
     if any(
         abs(float(history[index]["mean_AP"]) - float(original["history"][index]["mean_AP"]))
         > 1e-12
@@ -104,7 +116,7 @@ def main() -> None:
     original_best = selected_row(original)
     extended_best = selected_row(continued)
     final_row = history[-1]
-    if int(original_best["epoch"]) != 4 or int(extended_best["epoch"]) != 15:
+    if int(original_best["epoch"]) != 4 or int(extended_best["epoch"]) != 22:
         raise RuntimeError("unexpected selected epochs")
 
     epoch_rows = []
@@ -181,42 +193,43 @@ def main() -> None:
     for ax in axes.flat:
         ax.axvline(7.5, color="0.55", ls="--", lw=1)
         ax.axvline(4, color="0.25", ls=":", lw=1)
-        ax.axvline(15, color="0.25", ls=":", lw=1)
+        ax.axvline(22, color="0.25", ls=":", lw=1)
         ax.set_xlabel("Epoch")
-        ax.set_xticks((1, 4, 7, 10, 15, 20))
+        ax.set_xticks((1, 4, 7, 10, 15, 20, 22, 25, 30))
         ax.grid(alpha=0.2)
-    fig.savefig(output_dir / "seed44_continuation.png", dpi=220)
-    fig.savefig(output_dir / "seed44_continuation.pdf")
+    fig.savefig(output_dir / "seed44_continuation_to30.png", dpi=220)
+    fig.savefig(output_dir / "seed44_continuation_to30.pdf")
     plt.close(fig)
 
     checkpoint_paths = {
         "original_best": original_run / "best_model.pt",
         "extended_best": continued_run / "best_model.pt",
-        "extended_epoch15": continued_run / "epoch_checkpoints/epoch_015.pt",
+        "extended_epoch22": continued_run / "epoch_checkpoints/epoch_022.pt",
+        "extended_epoch30": continued_run / "epoch_checkpoints/epoch_030.pt",
         "extended_final": continued_run / "last_model.pt",
     }
     provenance = {
-        "experiment": "human_rodentia_seed44_continue_noes_to20_v1",
-        "purpose": "test whether patience-3 early stopping caused seed 44's poor result",
-        "resume_epoch": 7,
-        "continued_epochs": [8, 20],
+        "experiment": "human_rodentia_seed44_continue_noes_to30_v2",
+        "purpose": "complete the failed Human seed-44 replicate through epoch 30 without early stopping",
+        "resume_epochs": [7, 20],
+        "continued_epoch_ranges": [[8, 20], [21, 30]],
         "early_stopping_patience": 0,
         "selection_metric": "RefSeq validation arithmetic mean AP over donor, acceptor, start, stop",
         "source_results": {
-            "original": {"path": str(original_json.relative_to(ROOT)), "sha256": sha256(original_json)},
-            "continued": {"path": str(continued_json.relative_to(ROOT)), "sha256": sha256(continued_json)},
+            "original": {"path": provenance_path(original_json), "sha256": sha256(original_json)},
+            "continued": {"path": provenance_path(continued_json), "sha256": sha256(continued_json)},
         },
         "checkpoints": {
-            name: {"path": str(path.relative_to(ROOT)), "sha256": sha256(path)}
+            name: {"path": provenance_path(path), "sha256": sha256(path)}
             for name, path in checkpoint_paths.items()
         },
-        "selected_epochs": {"original": 4, "extended": 15, "final": 20},
+        "selected_epochs": {"original": 4, "extended": 22, "final": 30},
     }
     (output_dir / "provenance.json").write_text(json.dumps(provenance, indent=2) + "\n")
 
     delta = float(extended_best["mean_AP"]) - float(original_best["mean_AP"])
     print(f"original best epoch 4 mean AP: {float(original_best['mean_AP']):.9f}")
-    print(f"extended best epoch 15 mean AP: {float(extended_best['mean_AP']):.9f}")
+    print(f"extended best epoch 22 mean AP: {float(extended_best['mean_AP']):.9f}")
     print(f"delta: {delta:+.9f}")
 
 

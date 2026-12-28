@@ -48,13 +48,15 @@ backbone failure, because splice-site AP remains normal and the candidate
 counts are identical.
 
 Early stopping was initially a plausible confound because seed 46 recovered
-at epochs 15--17. The direct follow-up has now resumed seed 44 from epoch 7
-through epoch 20 with early stopping disabled. Its best validation mean AP
-increased only from 0.5768 at epoch 4 to 0.5781 at epoch 15, while stop-codon
-AP decreased from 0.1567 to 0.1355. It remained far below the other four
-seeds. Early stopping therefore changed the selected epoch slightly but was
-not the primary cause of seed 44's failure. See
-`../human_rodentia_seed44_continue_noes_to20_v1/` for the complete trajectory.
+at epochs 15--17. The direct follow-up has now resumed seed 44 through the full
+30 epochs with early stopping disabled. Its best validation mean AP increased
+only from 0.5768 at epoch 4 to 0.5798 at epoch 22, while stop-codon AP decreased
+from 0.1567 to 0.1345. It remained far below the other four seeds. Early
+stopping therefore changed the selected epoch slightly but was not the primary
+cause of seed 44's failure. See
+`../human_rodentia_seed44_continue_noes_to30_v2/` for the complete trajectory
+and `../human_rodentia_seed44_continue_noes_to20_v1/` for the earlier interim
+report.
 A controlled dropout or deterministic-training experiment is still useful to
 separate initialization/data-order effects from dropout and CUDA noise.
 

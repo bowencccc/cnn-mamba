@@ -1,0 +1,57 @@
+{
+  "experiment": "human_rodentia_seed44_continue_noes_to30_v2",
+  "purpose": "complete the failed Human seed-44 replicate through epoch 30 without early stopping",
+  "resume_epochs": [
+    7,
+    20
+  ],
+  "continued_epoch_ranges": [
+    [
+      8,
+      20
+    ],
+    [
+      21,
+      30
+    ]
+  ],
+  "early_stopping_patience": 0,
+  "selection_metric": "RefSeq validation arithmetic mean AP over donor, acceptor, start, stop",
+  "source_results": {
+    "original": {
+      "path": "runs/human/human_rodentia_five_seed_lr1e4_v1/seed44/chr1train/results.json",
+      "sha256": "275833b04e736d89c987a00a06b7278788a288fdcad7029d5cfab0c9f34e22ae"
+    },
+    "continued": {
+      "path": "runs/human/human_rodentia_seed44_continue_noes_to20_v1/seed44/chr1train/results.json",
+      "sha256": "1c532957c0bae276c00289bfa8a05cabc029a87cfe48ccb15073a0c2a1b03e3d"
+    }
+  },
+  "checkpoints": {
+    "original_best": {
+      "path": "runs/human/human_rodentia_five_seed_lr1e4_v1/seed44/chr1train/best_model.pt",
+      "sha256": "0da8caafb316685fb23842b5d28b34e1eb1f71d10093b0d02b34165fe8df0ad8"
+    },
+    "extended_best": {
+      "path": "runs/human/human_rodentia_seed44_continue_noes_to20_v1/seed44/chr1train/best_model.pt",
+      "sha256": "8a267995d37a87b0edd89884c383e837ed3f3e5bab1bfc7654415aca332a3e33"
+    },
+    "extended_epoch22": {
+      "path": "runs/human/human_rodentia_seed44_continue_noes_to20_v1/seed44/chr1train/epoch_checkpoints/epoch_022.pt",
+      "sha256": "8cac900b3ddab9a7c642e611f7821e7233fe413d86002194600fa90e02569810"
+    },
+    "extended_epoch30": {
+      "path": "runs/human/human_rodentia_seed44_continue_noes_to20_v1/seed44/chr1train/epoch_checkpoints/epoch_030.pt",
+      "sha256": "d5a606a83bb4d5fff1f89c4160b30a90352e002ded53891f78245fef4fef995d"
+    },
+    "extended_final": {
+      "path": "runs/human/human_rodentia_seed44_continue_noes_to20_v1/seed44/chr1train/last_model.pt",
+      "sha256": "5aa04a373f1811fbd6cb77bd053de26bf16f95289695939eef77b080bcd0f731"
+    }
+  },
+  "selected_epochs": {
+    "original": 4,
+    "extended": 22,
+    "final": 30
+  }
+}
